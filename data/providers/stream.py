@@ -16,6 +16,10 @@ def tick(row, feed):
     result = dict(symbol=row["S"], timestamp=utc(row["t"]), feed=feed)
     if row["T"] == "q":
         values = dict(bid=row["bp"], ask=row["ap"], bid_size=row["bs"], ask_size=row["as"])
+        # Alpaca includes one-sided quotes with a zero price and zero size.
+        # Invalidate any previous two-sided quote, never synthesize the other side.
+        if (row["ap"], row["as"]) == (0, 0) or (row["bp"], row["bs"]) == (0, 0):
+            return dict(result, type="gap", reason="one-sided quote")
         if values["ask"] < values["bid"]:
             raise ValueError("Crossed market")
         result["type"] = "quote"
