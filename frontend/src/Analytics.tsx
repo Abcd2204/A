@@ -1,8 +1,9 @@
+import { api } from "./api";
 import { useEffect, useRef, useState } from "react";
 import Plotly from "plotly.js-basic-dist-min";
 import { type Report, type Snapshot, names, correlation, pct, n, valid } from "./types";
 import { Curve } from "./Curve";
-import { api, Details } from "./Panels";
+import { Details } from "./Panels";
 
 function Plot({
   title,

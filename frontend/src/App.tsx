@@ -1,3 +1,4 @@
+import { api } from "./api";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -21,7 +22,7 @@ import {
 import "@fontsource-variable/inter/wght.css";
 import "./theme.css";
 import { names, type Report, type Snapshot, type Config, date } from "./types";
-import { api, Overview, Risk, Profitability, Monitor } from "./Panels";
+import { Overview, Risk, Profitability, Monitor } from "./Panels";
 import { Lab } from "./Lab";
 const Analytics = lazy(() => import("./Analytics"));
 
