@@ -1,0 +1,2 @@
+# QuantFlow development
+Use Python 3.12 from the repository root. Run python -m pytest and ruff check . before integration. Use separate branches and worktrees for independent changes. Keep modules importable from the checkout. Document phase gates, failed trials and limitations in PROGRESS.md. No raw market datasets, credentials or fitted models in Git. Never submit broker orders in development. No live or proprietary account execution. Fail closed on ambiguous state. Test offline. Synthetic outputs have no evidential value. Keep holdouts sealed.
