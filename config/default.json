@@ -1,0 +1,6 @@
+{
+  "strategy":"momentum",
+  "symbols":["SPY","QQQ","IWM","DIA","XLF","TLT","GLD"],
+  "start":"2020-01-01","end":"2024-12-31",
+  "capital":30000,"cost_bps":10,"lookback":60,"latency":1,"regime":false
+}
