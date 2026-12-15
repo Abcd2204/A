@@ -1,0 +1,26 @@
+{
+  "name": "Trade The Pool MAX Swing 10k",
+  "version": 1,
+  "kind": "official_partial",
+  "checked_utc": "2026-12-15",
+  "source": "https://tradethepool.com/program-terms/",
+  "sections": ["Account-Specific Parameters and Special Programs", "Consistency/Validity Rules", "Payouts", "Trading Commission", "Automated Trading", "Restrictions for Overnight Positions"],
+  "nominal_usd": 10000,
+  "trader_share": 0.7,
+  "evaluation_calendar_days": 100,
+  "minimum_positions": 5,
+  "best_position_fraction": {"evaluation": 0.30, "funded": 0.70},
+  "minimum_profit_per_share_usd": 0.10,
+  "minimum_duration_seconds": 30,
+  "payout_min_calendar_days": 14,
+  "payout_min_profit_usd": 300,
+  "must_be_flat": true,
+  "commission_per_share_usd": 0.005,
+  "minimum_commission_per_fill_usd": 0.75,
+  "unresolved": [
+    "Current account-specific profit, daily pause and loss parameters and fee schedule",
+    "Full position ledger for duration, price, participation, split, dividend, overnight and earnings constraints",
+    "Intraday projected balance, 3x daily loss floor ratchet and post-withdrawal account resets",
+    "Provider review, current Terms of Use, individual eligibility and automation authorization"
+  ]
+}
