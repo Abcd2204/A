@@ -15,7 +15,8 @@ from execution import monitor, request_stop
 from monitoring import audit
 from research import DEFAULTS, Run
 from research.pipeline import backtest
-from research.registry import history, get
+from research.registry import history, get, trial, digest, code_hash
+from research.program import programme
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(
@@ -91,6 +92,22 @@ def details(run_id: str):
         return get(run_id, demo_only=True)
     except KeyError:
         raise HTTPException(404, "No completed demonstration found") from None
+
+
+@app.post("/api/prop/{run_id}")
+def prop_simulation(run_id: str):
+    report = details(run_id)
+    if not worker.acquire(blocking=False):
+        raise HTTPException(429, "Two trials already running")
+    try:
+        key = digest(("prop/" + run_id + "/" + code_hash()).encode())
+        return trial(
+            "analysis/synthetic", {"replay": run_id}, key, lambda: {"result": programme(report)}
+        )["result"]
+    except ValueError:
+        raise HTTPException(422, "Insufficient sessions or incomplete trading events") from None
+    finally:
+        worker.release()
 
 
 @app.post("/api/run")

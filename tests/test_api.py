@@ -20,6 +20,9 @@ def test_synthetic_api(client):
     assert r.headers["cache-control"] == "no-store"
     rid = r.json()["id"]
     assert client.get("/api/history/" + rid).json() == r.json()
+    prop = client.post("/api/prop/" + rid).json()
+    assert prop["simulation"]["source"] == "synthetic_or_unverified"
+    assert prop["official_screen"]["probabilities"] is None
     hidden = trial("csv", {}, "hidden", lambda: {})
     assert client.get("/api/history/" + hidden["id"]).status_code == 404
     assert len(client.get("/api/history").json()) == 1

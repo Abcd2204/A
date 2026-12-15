@@ -3,12 +3,12 @@
 import argparse
 from pathlib import Path
 
-import pandas as pd
 
 from . import Run, VERDICT
 from .pipeline import dataset, backtest, split, final, study, data_hash
 from .registry import root, history, dump, digest, code_hash, trial, get
-from .statistics import scenarios, returns
+from .statistics import scenarios
+from .program import programme
 
 
 def execute(a, c, df):
@@ -32,24 +32,7 @@ def execute(a, c, df):
         return pairs(dev, *a.pair)
     report = backtest(c, dev, start, "validation")
     if cmd == "prop":
-        from prop import compare, Rules
-
-        r = returns(report)
-        dates = pd.to_datetime([order["date"] for order in report["orders"]])
-        events = pd.DataFrame(
-            {
-                "orders": dates.value_counts().reindex(r.index, fill_value=0),
-                "traded": r.index.isin(pd.to_datetime([t["date"] for t in report["trades"]])),
-                "overnight": [d["exposure"] > 0 or d["pending"] > 0 for d in report["daily"][1:]],
-            },
-            index=r.index,
-        )
-        return compare(
-            r,
-            events=events,
-            rules=Rules.load(a.rules),
-            historical_oos=df.attrs["source"] == "alpaca-iex",
-        )
+        return programme(report, a.rules)
     return report
 
 
