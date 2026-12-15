@@ -163,6 +163,7 @@ def replay(
     participation: float = 0.001,
     fractional: bool = True,
     stop_pct: float = 0.02,
+    observed_spread_bps: float = 0,
     limit_prices: pd.DataFrame | None = None,
 ) -> ReplayResult:
     """Schedule targets at session close, then independently risk-check at a later open.
@@ -174,6 +175,8 @@ def replay(
         type(latency) is not int
         or latency < 1
         or not 0 <= cost_bps < 10_000
+        or not isfinite(observed_spread_bps)
+        or observed_spread_bps < 0
         or not 0 < participation <= 1
         or not 0 < stop_pct <= 1
         or type(fractional) is not bool
@@ -229,6 +232,7 @@ def replay(
         book.release(day)
         equity_open, _ = book.mark(opens[i])
         engine.mark(opening, equity_open)
+        worst = engine.drawdown
 
         # Targets were sized at the earlier close. Today's open can only reduce
         # the allowed quantity, never determine a new target.
@@ -258,6 +262,10 @@ def replay(
                     side="buy" if buy else "sell",
                     requested=requested,
                     qty=0.0,
+                    latency_sessions=1 if intent.emergency else latency,
+                    spread_slippage=0.0,
+                    commission=0.0,
+                    regulatory_fee=0.0,
                     price=None,
                     limit=limit if isfinite(limit) else None,
                     cost=0.0,
@@ -291,7 +299,7 @@ def replay(
                     equity,
                     exposure,
                     float(book.qty[j]),
-                    spread_bps=cost_bps,
+                    spread_bps=observed_spread_bps,
                     stop_pct=stop_pct,
                     client_id=date + "/" + symbols[j],
                 )
@@ -302,12 +310,17 @@ def replay(
                 cost = qty * (abs(price - reference) + fee)
                 pnl = book.fill(day, j, sign * qty, unit, cost)
                 notional += qty * reference
+                engine.mark(opening, book.mark(opens[i])[0])
+                worst = max(worst, engine.drawdown)
                 order.update(
                     status="filled" if qty == requested else "partial",
                     reason="liquidity" if qty == capacity < requested else reason,
                     qty=qty,
                     price=price,
                     cost=cost,
+                    spread_slippage=qty * abs(price - reference),
+                    commission=qty * fees.commission_per_share,
+                    regulatory_fee=qty * (fee - fees.commission_per_share),
                     pnl=pnl,
                 )
         equity, exposure = book.mark(closes[i])
@@ -332,6 +345,8 @@ def replay(
                 unsettled=sum(book.receivables.values()),
                 exposure=exposure / equity if equity else 0,
                 drawdown=engine.drawdown,
+                worst_drawdown=max(worst, engine.drawdown),
+                opening_equity=equity_open,
                 cost=book.costs - prior_costs,
                 turnover=notional / equity_open if equity_open else 0,
                 pending=pending,

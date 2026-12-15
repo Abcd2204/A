@@ -193,3 +193,41 @@ def test_portfolio_identity_under_turnover():
     assert np.allclose(d.equity, d.cash + d.unsettled + d.exposure * d.equity)
     assert np.allclose(d.gross_equity, d.equity + d.cost.cumsum())
     assert d.cost.sum() > 0
+
+
+def test_opening_gap_drawdown_visible_after_recovery():
+    bars = prices([10, 10, 10])
+    bars.loc[2, ["open", "low"]] = 1
+    r = replay(bars, signal(bars, [0.125]), 1000, 0)
+    assert r.daily.drawdown.iat[-1] == 0
+    assert r.daily.worst_drawdown.iat[-1] == pytest.approx(0.1125)
+    assert r.daily.state.iat[-1] == "emergency"
+    assert r.positions == {"SPY": 12.5}  # no future session for an exit
+
+
+def test_cost_stress_is_distinct_from_spread_guard():
+    bars = prices([10, 10])
+    weights = signal(bars, [0.1])
+    stress = replay(bars, weights, 1000, 60)
+    assert stress.trades[0]["cost"] == pytest.approx(0.6)
+    assert stress.trades[0]["spread_slippage"] == pytest.approx(0.6)
+    assert stress.daily.worst_drawdown.iat[1] == pytest.approx(0.0006)
+    blocked = replay(bars, weights, 1000, 10, observed_spread_bps=31)
+    assert blocked.orders[0]["reason"] == "spread"
+    assert not blocked.positions
+
+
+def test_fractional_exit_no_rounding_dust():
+    bars = prices([10, 10, 10])
+    r = replay(bars, signal(bars, [0.01014005, 0]), 1000, 0)
+    assert r.trades[0]["qty"] == 1.014005
+    assert not r.positions
+
+
+def test_reject_signals_outside_replay_and_duplicate_dates():
+    bars = prices([10, 10, 10])
+    weights = signal(bars, [0.1])
+    with pytest.raises(ValueError):
+        replay(bars, pd.concat([weights, weights]), 1000)
+    with pytest.raises(ValueError):
+        replay(bars.iloc[1:], weights, 1000)
