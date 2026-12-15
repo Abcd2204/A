@@ -33,6 +33,7 @@ class ReplayResult:
     trades: list[dict]
     positions: dict[str, float]
     orders: list[dict]
+    average_weights: dict[str, float] = field(default_factory=dict)
 
 
 @lru_cache(maxsize=1)
@@ -212,6 +213,8 @@ def replay(
 
     book = _Book(float(capital), np.zeros(n), np.zeros(n))
     orders, daily = [], []
+    weight_sum = np.zeros(n)
+    cash_sum = 0.0
     schedule: dict[int, _Intent] = {}
     for i, day in enumerate(dates):
         date = day.strftime("%Y-%m-%d")
@@ -325,6 +328,9 @@ def replay(
                 )
         equity, exposure = book.mark(closes[i])
         state = engine.mark(closing, equity)
+        if equity:
+            weight_sum += (book.qty * closes[i]) / equity
+            cash_sum += (book.cash + sum(book.receivables.values())) / equity
         if engine.halted:
             schedule.clear()
             if book.qty.any():
@@ -361,6 +367,10 @@ def replay(
         trades=[order for order in orders if order["qty"] > 0],
         positions={s: float(q) for s, q in zip(symbols, book.qty) if q > 0},
         orders=orders,
+        average_weights={
+            **{s: float(w) / len(dates) for s, w in zip(symbols, weight_sum) if w > 0},
+            "Cash": cash_sum / len(dates),
+        },
     )
 
 

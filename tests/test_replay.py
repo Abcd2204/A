@@ -231,3 +231,11 @@ def test_reject_signals_outside_replay_and_duplicate_dates():
         replay(bars, pd.concat([weights, weights]), 1000)
     with pytest.raises(ValueError):
         replay(bars.iloc[1:], weights, 1000)
+
+
+def test_average_weights_include_receivables_and_closed_positions():
+    bars = prices([100] * 4)
+    r = replay(bars, signal(bars, [0.1, 0]), 1000, 0)
+    assert r.positions == {}
+    assert r.average_weights == pytest.approx({"Cash": 0.975, "SPY": 0.025})
+    assert replay(bars, signal(bars, [0]), 1000, 0).average_weights == {"Cash": 1}
