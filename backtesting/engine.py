@@ -41,7 +41,7 @@ def _settlement_days():
     return calendar().sessions.difference(holidays)
 
 
-def _settle_date(traded):
+def settlement_date(traded):
     # US listed equity regular-way settlement. Count only trading AND bank days.
     lag = (
         1
@@ -90,7 +90,7 @@ class _Book:
                 raise ArithmeticError("short sale")
             sold_basis = float(self.basis[j] * (-shares / self.qty[j]))
             credit = -shares * unit_price
-            self.receivables[_settle_date(day)] += credit
+            self.receivables[settlement_date(day)] += credit
             pnl = credit - sold_basis
             self.realized += pnl
             self.basis[j] -= sold_basis
