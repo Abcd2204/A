@@ -1,3 +1,5 @@
+import { PropSimulation } from "./PropSimulation";
+import { api } from "./api";
 import { useState } from "react";
 import {
   Wallet,
@@ -369,16 +371,6 @@ export function Limits({ report: r, more }: { report: Report; more?: () => void 
     </section>
   );
 }
-export async function api<T>(path: string, options?: RequestInit): Promise<T> {
-  const resp = await fetch("/api/" + path, { ...options, cache: "no-store" });
-  if (!resp.ok) {
-    const problem = await resp.json().catch(() => ({}));
-    throw new Error(
-      typeof problem.detail === "string" ? problem.detail : "Request failed (HTTP " + resp.status + ").",
-    );
-  }
-  return resp.json();
-}
 export function Risk({ report: r }: { report: Report }) {
   const [state, change] = useState<string>("Unknown"),
     [pending, set] = useState(false);
@@ -588,6 +580,7 @@ export function Profitability({ report: r }: { report: Report }) {
           principal in this calculation and cannot establish future income probabilities.
         </p>
       </section>
+      <PropSimulation report={r} />
       <section className="panel">
         <h2>Monthly HKD equivalents</h2>
         <p>Based on assumed net annual returns. No income is guaranteed.</p>

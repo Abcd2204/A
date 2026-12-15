@@ -867,3 +867,16 @@ footer b {
 .allocation > .row {
   font-size: 13px;
 }
+.prop-sim summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #bccade;
+  font-size: 13px;
+}
+.prop-sim summary:hover {
+  color: var(--mint);
+}
+.prop-sim .details {
+  border-block: 1px solid var(--line);
+  padding: 18px 0;
+}

@@ -7,3 +7,7 @@ The overview loads a synthetic replay. The pink strip shows peak-to-close drawdo
 USD values come from the selected report. Profitability uses a linked-rate scenario with FX fees at entry and on repatriated profit. The count of months clearing a target uses a fixed starting principal. Neither these counts nor any synthetic outcomes estimate future income.
 
 The monitor displays offline replay events. The paper halt is a separate operator control. Its local authorization token is entered for one request and is never placed in browser storage or URLs. Independently verify cancellations and account reconciliation. No interface submits trading orders.
+
+In **Profitability**, select **Simulate evaluation** to compare the current synthetic replay with hypothetical prop-firm rules. The simulator uses the saved run ID. Changing the income calculator's capital selector does not change that run. Review the assumptions and limits in [the prop simulator guide](../docs/prop.md) before interpreting any frequencies.
+
+With the production server on local port 3000, an optional browser check is available from this directory. Use a Python environment containing `playwright==1.62.0` and its Chromium browser, or set `QF_CHROMIUM` to a compatible system Chromium path. Run `python tests/prop_browser.py`. For a different local port set `QF_PORT`. The check records an offline synthetic experiment if it is absent.
