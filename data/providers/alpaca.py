@@ -73,12 +73,18 @@ class History:
                     raise RuntimeError("Rate limited, retry later")
                 time.sleep(wait)
             page = resp.json()
+            # All four OpenAPI schemas require an explicit token (null at EOF).
+            # A truncated response cannot establish a complete action ledger.
+            if not isinstance(page, dict) or "next_page_token" not in page:
+                raise ValueError("Missing pagination metadata")
+            token = page["next_page_token"]
+            if token is not None and (not isinstance(token, str) or not token or token in seen):
+                raise ValueError("Invalid or repeated pagination token")
+            if page.get("currency", "USD") != "USD":
+                raise ValueError("Non-USD market data")
             yield page
-            token = page.get("next_page_token")
-            if not token:
+            if token is None:
                 return
-            if token in seen:
-                raise ValueError("Repeated pagination token")
             seen.add(token)
             params = dict(params, page_token=token)
         raise ValueError("Page limit exceeded, request a shorter interval")
@@ -130,6 +136,7 @@ class History:
         params = dict(
             symbols=",".join(symbols),
             limit=1000,
+            data_quality="all",
             start=str((start - pd.Timedelta(days=120)).date()),
             end=str((end + pd.Timedelta(days=120)).date()),
         )
@@ -138,20 +145,26 @@ class History:
         for page in self.pages("v1/corporate-actions", params):
             for category, events in page["corporate_actions"].items():
                 for event in events:
+                    # Process dates can overlap an adjacent backtest. An event
+                    # with an explicit ex-date beyond this window cannot veto it.
+                    date = pd.Timestamp(event.get("ex_date"))
+                    if pd.isna(date):
+                        raise ValueError("Unknown ex-date, review actions manually")
+                    if not start <= date <= end:
+                        continue
                     if category not in {"cash_dividends", "forward_splits", "reverse_splits"}:
                         raise ValueError("Unsupported action, supply independently reviewed CSV")
                     if event["id"] in seen or event.get("currency", "USD") != "USD":
                         raise ValueError("Duplicate or non-USD corporate action")
                     seen.add(event["id"])
-                    date = pd.Timestamp(event["ex_date"])
-                    if pd.isna(date) or event["symbol"] not in symbols:
-                        raise ValueError("Missing ex-date or incorrect symbol")
-                    if not start <= date <= end:
-                        continue
+                    if event["symbol"] not in symbols:
+                        raise ValueError("Incorrect symbol")
                     row = dict(date=date, symbol=event["symbol"], dividend=0.0, split=1.0)
                     if category == "cash_dividends":
                         row["dividend"] = event["rate"]
                     else:
+                        if min(event["new_rate"], event["old_rate"]) <= 0:
+                            raise ValueError("Invalid split ratio")
                         row["split"] = event["new_rate"] / event["old_rate"]
                     rows.append(row)
         return pd.DataFrame(rows, columns=["date", "symbol", "dividend", "split"])
