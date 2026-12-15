@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from math import floor, isfinite
+from decimal import Decimal, ROUND_DOWN
+from math import isfinite
 from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
@@ -183,7 +184,7 @@ class RiskEngine:
             )
         if allowed < 0.000001:
             return 0, "capacity"
-        qty = floor(allowed * 1_000_000) / 1_000_000
+        qty = float(Decimal(str(allowed)).quantize(Decimal("0.000001"), rounding=ROUND_DOWN))
         if client_id is not None:
             self.ids.add(client_id)
         self.recent.append(at)

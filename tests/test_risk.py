@@ -82,3 +82,17 @@ def test_invalid_input_fails_closed():
     with pytest.raises(ValueError):
         e.mark(NOW.replace(tzinfo=None), 10000)
     assert e.halted
+
+
+def test_decimal_sizing_regression():
+    assert order(RiskEngine(10000), shares=1.014005)[0] == 1.014005
+
+
+def test_independent_loss_windows():
+    # Override other stops to isolate one rolling calendar budget.
+    weekly = RiskEngine(10000, Limits(daily_loss=0.99))
+    assert weekly.mark(NOW, 9850) == "pause"
+    assert weekly.mark(NOW + timedelta(days=3), 9850) == "normal"
+    monthly = RiskEngine(10000, Limits(daily_loss=0.99, weekly_loss=0.99))
+    assert monthly.mark(NOW, 9700) == "pause"
+    assert monthly.mark(NOW + timedelta(days=3), 9700) == "pause"
