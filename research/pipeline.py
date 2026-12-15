@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 from data import synthetic, validate
 from . import Run, VERDICT
-from .registry import code_hash, digest, dump, seal, trial
-from .statistics import bootstrap, returns, summarize
+from .registry import code_hash, digest, dump, seal, trial, reserve_dates, trial_count
+from .statistics import bootstrap, returns, summarize, selection_risk
 
 
 def dataset(config: Run, path=None):
@@ -80,17 +80,26 @@ def split(df):
     if len(dates) < 300:
         raise ValueError("Chronological study requires >=300 sessions")
     start, final = dates[len(dates) // 2], dates[len(dates) * 4 // 5]
+    if df.attrs["source"] != "synthetic":
+        reserve_dates(dates[0], final, dates[-1])
     return df[df.date < final], start, final
 
 
 def final(config, df, consume=False):
     _, _, first = split(df)
+    key = data_hash(df) if df.attrs["source"] == "synthetic" else "history:" + str(first.date())
     seal(
-        data_hash(df), digest(dump([code_hash(), config.model_dump(mode="json")]).encode()), consume
+        key,
+        digest(dump([data_hash(df), code_hash(), config.model_dump(mode="json")]).encode()),
+        consume,
     )
     if consume:
         return backtest(config, df, first, "final")
     return {"frozen": True, "first_session": str(first.date()), "verdict": VERDICT}
+
+
+def safe_mean(series):
+    return float(series.mean()) if len(series) else None
 
 
 def study(config, df, robust=False):
@@ -137,10 +146,28 @@ def study(config, df, robust=False):
         from portfolio import compare
 
         sleeves = series[["sma", "momentum", "reversion", "rotation", "factor"]]
+        output["selection_risk"] = selection_risk(sleeves)
         output["end_of_validation_allocations"] = compare(sleeves).to_dict()
     if robust:
         r = series.base
-        stats = bootstrap(r, trials=15)
+        count = max(15, trial_count()) if df.attrs["source"] != "synthetic" else 15
+        stats = bootstrap(r, trials=count)
+        stats["family_size"] = count
+        stats["sensitivity"] = {
+            str(k): bootstrap(r, trials=count, block=k)["annualized_mean_ci95"] for k in (5, 20)
+        }
+        from features import panel, regimes
+
+        regime = regimes(panel(dev)).shift(1).reindex(r.index)
+        output["regimes"] = {
+            k: dict(sessions=int(regime[k].sum()), mean_return=safe_mean(r[regime[k]]))
+            for k in ["bull", "bear", "range", "liquidity_stress", "high_vol"]
+        }
+        exit_weeks = {
+            pd.Timestamp(t["date"]).to_period("W")
+            for t in runs["base"]["trades"]
+            if t["side"] == "sell"
+        }
         output["bootstrap"] = stats
         m = rows["base"]["metrics"]
 
@@ -148,8 +175,8 @@ def study(config, df, robust=False):
             return m[k] is not None and m[k] >= t
 
         output["checks"] = {
-            "historical": df.attrs["source"] != "synthetic",
-            "sample": len(r) >= 504 and m["closed_fills"] >= 100,
+            "historical": df.attrs["source"] == "alpaca-iex",
+            "sample": len(r) >= 504 and m["closed_fills"] >= 100 and len(exit_weeks) >= 52,
             "net_positive": m["hkd_return_after_fx"] > 0,
             "sharpe": meets("sharpe", 1),
             "sortino": meets("sortino", 1.5),

@@ -21,6 +21,7 @@ def scenarios():
                     annual_net=rate,
                     monthly_compound=monthly,
                     month_profit_hkd=cap * CONVERSION**2 * monthly,
+                    first_month_liquidation_hkd=cap * ((1 + monthly) * CONVERSION**2 - 1),
                     year_profit_after_roundtrip_hkd=cap * ((1 + rate) * CONVERSION**2 - 1),
                     required_monthly={str(t): t / (cap * CONVERSION**2) for t in TARGETS},
                 )
@@ -149,7 +150,49 @@ def bootstrap(r, trials, block=10, paths=1000, seed=42):
         annual_hkd_return_p05_p50_p95=np.quantile(year, [0.05, 0.5, 0.95]).tolist(),
         p_drawdown_over_10=float(((1 - paths_usd / high).max(axis=1) > 0.1).mean()),
         p_losing_month=float((month < 0).mean()),
+        p_losing_first_month_liquidated=float((paths_usd[:, 20] * CONVERSION**2 < 1).mean()),
         p_monthly_target={
             str(c): {str(t): float((month * c >= t).mean()) for t in TARGETS} for c in CAPITALS
         },
+    )
+
+
+def selection_risk(sleeves):
+    """CSCV diagnostic on fixed, precomputed development returns. Never used to train."""
+    from itertools import combinations
+
+    x = sleeves.loc[:, sleeves.std() > 1e-10]
+    if len(x) < 240 or len(x.columns) < 3:
+        return {"status": "insufficient nonconstant variants or sessions"}
+    sharpes = x.mean() / x.std()
+    n = len(x.columns)
+    champion = sharpes.idxmax()
+    euler = np.euler_gamma
+    threshold = sharpes.std() * (
+        (1 - euler) * norm.ppf(1 - 1 / n) + euler * norm.ppf(1 - 1 / (n * np.e))
+    )
+    s = sharpes[champion]
+    variance = 1 - skew(x[champion]) * s + (kurtosis(x[champion], fisher=False) - 1) * s * s / 4
+    dsr = (
+        safe(norm.cdf((s - threshold) * sqrt(len(x) - 1) / np.sqrt(variance)))
+        if variance > 0
+        else None
+    )
+    blocks = np.array_split(np.arange(len(x)), 8)
+    percentiles = []
+    for subset in combinations(range(8), 4):
+        mask = np.zeros(len(x), dtype=bool)
+        mask[np.concatenate([blocks[i] for i in subset])] = True
+        a, b = x[mask], x[~mask]
+        if min(a.std().min(), b.std().min()) < 1e-10:
+            continue
+        best = (a.mean() / a.std()).idxmax()
+        rank = (b.mean() / b.std()).rank()[best] / (n + 1)
+        percentiles.append(rank)
+    return dict(
+        variants=n,
+        descriptive_leader=champion,
+        deflated_sharpe_probability=dsr,
+        valid_partitions=len(percentiles),
+        pbo=float(np.mean(np.asarray(percentiles) <= 0.5)) if len(percentiles) == 70 else None,
     )

@@ -48,3 +48,17 @@ def test_screen(config):
     assert out["screen"] == "REJECT"
     assert not out["checks"]["historical"]
     assert len(out["trials"]) == 6
+
+
+def test_historical_holdout_spans_sources(config):
+    df = dataset(config)
+    df.attrs["source"] = "csv"
+    _, _, start = split(df)
+    final(config, df)
+    alt = df[df.symbol != "QQQ"].copy()
+    alt.attrs["source"] = "alpaca-iex"
+    assert split(alt)[2] == start
+    with pytest.raises(ValueError):
+        final(config, alt)
+    with pytest.raises(ValueError):
+        split(alt[alt.date != alt.date.max()])

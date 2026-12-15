@@ -25,3 +25,14 @@ def test_config():
     ):
         with pytest.raises(ValueError):
             Run(**(DEFAULTS | bad))
+
+
+def test_selection_controls():
+    import pandas as pd
+    from research.statistics import selection_risk
+
+    x = pd.DataFrame(np.random.default_rng(5).normal(0, 0.01, (300, 5)))
+    stats = selection_risk(x)
+    assert stats["valid_partitions"] == 70
+    assert 0 <= stats["deflated_sharpe_probability"] <= 1
+    assert 0 <= stats["pbo"] <= 1

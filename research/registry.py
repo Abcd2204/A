@@ -153,3 +153,30 @@ def seal(dataset, fingerprint, consume=False):
             (dataset, fingerprint),
         ).rowcount:
             raise ValueError("Missing, changed or consumed freeze")
+
+
+def reserve_dates(start, first_holdout, end):
+    """One protected time boundary across all historical providers and symbol subsets.
+
+    Register before development. Later runs may share the same split or use strictly
+    disjoint histories. A different partition must never expose protected observations.
+    """
+    a, b, c = (v.date().isoformat() for v in (start, first_holdout, end))
+    with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""CREATE TABLE IF NOT EXISTS partitions(
+            start TEXT, holdout TEXT, end TEXT, PRIMARY KEY(start,holdout,end))""")
+        if db.execute(
+            """SELECT 1 FROM partitions WHERE
+            NOT (end < ? OR start > ?) AND (holdout<>? OR end<>?)""",
+            (a, c, b, c),
+        ).fetchone():
+            raise ValueError("Overlapping historical research requires the same holdout dates")
+        db.execute("INSERT OR IGNORE INTO partitions VALUES (?,?,?)", (a, b, c))
+
+
+def trial_count():
+    with connect() as db:
+        return db.execute(
+            "SELECT count(*) FROM attempts WHERE source NOT LIKE '%synthetic'"
+        ).fetchone()[0]
