@@ -161,6 +161,10 @@ def test_rejection_is_terminal(service):
     b.reject = True
     assert service.order("a", "SPY", 1)["status"] == "rejected"
     assert service.order("a", "SPY", 1)["status"] == "rejected"
+    state = service.refresh()
+    assert state["account"]["positions"] == {}
+    assert state["account"]["cash"] == state["available"] == 10000
+    assert state["pending"] == 0
     assert b.sent == 1
 
 
@@ -336,3 +340,34 @@ def test_mock_paper_http_order_and_cancel(monkeypatch, tmp_path):
     assert len(orders) == 1
     assert oms.stop()["orders"][cid]["status"] == "canceled"
     broker.close()
+
+
+def test_cross_process_stop_blocks_buys_and_liquidation(service):
+    import subprocess
+    import sys
+
+    cid = service.order("hold", "SPY", 1)["intent"]["client_id"]
+    service.broker.fill(cid, 1)
+    service.stop()
+    code = """
+import sys
+from datetime import UTC, datetime
+from unittest.mock import Mock
+from execution import OMS, Account, Suspended
+venue=Mock()
+venue.account.return_value=Account("unit",9900,10000,20000,100,{"SPY":1},(),True,False)
+oms=OMS(venue,sys.argv[1],clock=lambda: datetime(2025,1,3,19,tzinfo=UTC))
+assert oms.refresh()["halted"]
+for key,q in [("addition",1),("liquidation",-1)]:
+    try:
+        oms.order(key,"SPY",q)
+    except Suspended:
+        pass
+    else:
+        raise AssertionError("Latched account must reject new requests")
+venue.quote.assert_not_called()
+venue.submit.assert_not_called()
+"""
+    subprocess.run([sys.executable, "-c", code, str(service.path)], check=True, timeout=30)
+    service.broker.now += timedelta(hours=2)
+    assert service.sync()["account"]["positions"] == {"SPY": 1}
