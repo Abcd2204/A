@@ -168,7 +168,7 @@ function App() {
                   </button>
                   <span>
                     <CalendarDays size={14} />
-                    {date(r.config.start)} – {date(r.config.end)}
+                    {r.phase==="validation" ? "Validation · " : ""}{date(r.daily[0].date)} – {date(r.daily[r.daily.length-1].date)}
                   </span>
                 </div>
               </div>
@@ -200,7 +200,7 @@ function App() {
               {tab === 0 ? (
                 <Overview report={r} monitor={() => go(5)} risk={() => go(4)} />
               ) : tab === 1 ? (
-                <Lab config={r.config} busy={busy} run={load} load={load} history={history} />
+                <Lab locked={r.phase==="validation"} config={r.config} busy={busy} run={load} load={load} history={history} />
               ) : tab === 2 ? (
                 <Suspense fallback={<p>Loading charts…</p>}>
                   <Analytics report={r} history={history} />

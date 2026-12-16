@@ -13,7 +13,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev && mkdir var && chown quantflow var
 COPY . .
 COPY --from=ui /ui/dist ./frontend/dist
-RUN chmod -R a+rX /app && chmod 700 /app/var
+RUN chmod -R a+rX backend backtesting config data execution features frontend models monitoring portfolio prop research risk scripts strategies uv.lock pyproject.toml && chmod 700 var
 USER quantflow
 EXPOSE 3000
 CMD ["python","-m","uvicorn","backend.app:app","--host","0.0.0.0","--port","3000","--no-access-log"]

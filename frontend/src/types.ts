@@ -53,6 +53,7 @@ export type Trade = {
 export type Snapshot = { id: string; config: Config; status: string; metrics: Metrics; source?: string };
 export type Report = Snapshot & {
   source: string;
+  phase: string;
   verdict: string;
   daily: Day[];
   trades: Trade[];

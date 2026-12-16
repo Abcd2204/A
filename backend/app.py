@@ -14,8 +14,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from execution import monitor, request_stop
 from monitoring import audit
 from research import DEFAULTS, Run
-from research.pipeline import backtest
-from research.registry import history, get, trial, digest, code_hash
+from research.pipeline import backtest, dataset, split
+from research.registry import get, trial, digest, code_hash, connect
+import json
 from research.program import programme
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -81,17 +82,56 @@ def stop(request: Request):
     return {"halted": halted}
 
 
+def local_config():
+    path = os.getenv("QF_CONFIG")
+    return Run.model_validate_json(Path(path).read_bytes()) if path else Run(**DEFAULTS)
+
+
+def scope():
+    # The browser never selects a filename, source, journal or holdout phase.
+    path = os.getenv("QF_PANEL")
+    if not path:
+        return "demo"
+    panel = Path(path)
+    return digest(panel.with_suffix(panel.suffix + ".json").read_bytes())
+
+
+def web_index(db):
+    db.execute("CREATE TABLE IF NOT EXISTS dashboard(scope TEXT, id TEXT, PRIMARY KEY(scope,id))")
+
+
 @app.get("/api/history")
 def list_runs():
-    return history(demo_only=True)
+    with connect() as db:
+        web_index(db)
+        rows = db.execute(
+            """SELECT a.id,started,source,config,status,summary
+            FROM attempts a JOIN dashboard d ON a.id=d.id WHERE d.scope=?
+            ORDER BY a.rowid DESC LIMIT 100""",
+            (scope(),),
+        )
+        return [
+            dict(
+                id=i,
+                started=t,
+                source=s,
+                config=json.loads(c),
+                status=status,
+                metrics=json.loads(m),
+            )
+            for i, t, s, c, status, m in rows
+        ]
 
 
 @app.get("/api/history/{run_id}")
 def details(run_id: str):
-    try:
-        return get(run_id, demo_only=True)
-    except KeyError:
-        raise HTTPException(404, "No completed demonstration found") from None
+    with connect() as db:
+        web_index(db)
+        if not db.execute(
+            "SELECT 1 FROM dashboard WHERE id=? AND scope=?", (run_id, scope())
+        ).fetchone():
+            raise HTTPException(404, "No local replay found")
+    return get(run_id)
 
 
 @app.post("/api/prop/{run_id}")
@@ -102,7 +142,10 @@ def prop_simulation(run_id: str):
     try:
         key = digest(("prop/" + run_id + "/" + code_hash()).encode())
         return trial(
-            "analysis/synthetic", {"replay": run_id}, key, lambda: {"result": programme(report)}
+            "analysis/" + report["source"],
+            {"replay": run_id},
+            key,
+            lambda: {"result": programme(report)},
         )["result"]
     except ValueError:
         raise HTTPException(422, "Insufficient sessions or incomplete trading events") from None
@@ -115,7 +158,22 @@ def run(config: Run):
     if not worker.acquire(blocking=False):
         raise HTTPException(429, "Two trials already running")
     try:
-        return backtest(config)
+        path = os.getenv("QF_PANEL")
+        key = scope()
+        if path:
+            initial = local_config()
+            if (config.start, config.end) != (initial.start, initial.end):
+                raise HTTPException(422, "Keep configured historical dates to preserve holdout")
+            dev, start, _ = split(dataset(config, path))
+            report = backtest(config, dev, start, "validation")
+        else:
+            report = backtest(config)
+        if scope() != key:
+            raise HTTPException(409, "Panel changed during replay")
+        with connect() as db:
+            web_index(db)
+            db.execute("INSERT OR IGNORE INTO dashboard VALUES (?,?)", (key, report["id"]))
+        return report
     except ValueError:
         raise HTTPException(422, "Invalid research configuration or insufficient data") from None
     finally:
@@ -124,7 +182,7 @@ def run(config: Run):
 
 @app.get("/api/demo")
 def demo():
-    return run(Run(**DEFAULTS))
+    return run(local_config())
 
 
 if Path("frontend/dist/index.html").exists():

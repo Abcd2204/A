@@ -46,3 +46,24 @@ def test_stop_local_only(client, tmp_path, monkeypatch):
         "halted": True
     }
     assert client.get("/api/status").json() == {"halted": True}
+
+
+def test_operator_selected_panel(client, tmp_path, monkeypatch):
+    from research.pipeline import dataset
+    from research import Run
+    from data.storage import save_daily
+
+    cfg = Run(**(DEFAULTS | dict(end="2021-12-31")))
+    panel = dataset(cfg)
+    data = tmp_path / "fixture.parquet"
+    save_daily(panel, data)
+    path = tmp_path / "config.json"
+    path.write_text(cfg.model_dump_json())
+    monkeypatch.setenv("QF_CONFIG", str(path))
+    monkeypatch.setenv("QF_PANEL", str(data))
+    r = client.get("/api/demo").json()
+    assert r["phase"] == "validation" and r["daily"][-1]["date"] < str(cfg.end)
+    assert client.post("/api/run", json=DEFAULTS).status_code == 422
+    assert client.get("/api/history/" + r["id"]).status_code == 200
+    monkeypatch.delenv("QF_PANEL")
+    assert client.get("/api/history/" + r["id"]).status_code == 404

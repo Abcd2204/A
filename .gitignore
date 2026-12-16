@@ -14,3 +14,9 @@ var/
 *.sqlite*
 *.joblib
 *.pem
+*.csv
+*.parquet.json
+*.pkl
+*.key
+*.pfx
+*.log

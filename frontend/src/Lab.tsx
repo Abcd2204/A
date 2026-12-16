@@ -16,12 +16,14 @@ import { useState } from "react";
 
 export function Lab({
   config,
+  locked,
   history,
   run,
   load,
   busy,
 }: {
   config: Config;
+  locked: boolean;
   history: Snapshot[];
   run: (c: Config) => void;
   load: (id: string) => void;
@@ -57,7 +59,7 @@ export function Lab({
             <SlidersHorizontal size={17} />
             Experiment settings
           </h2>
-          <span className="amber">Synthetic only</span>
+          <span className="amber">{locked ? "Fixed historical split" : "Synthetic only"}</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           <label>
@@ -89,7 +91,7 @@ export function Lab({
               required
               min="2010-01-01"
               max={c.end}
-              type="date"
+              type="date" disabled={locked}
               value={c.start}
               onChange={(e) => set({ start: e.target.value })}
             />
@@ -100,7 +102,7 @@ export function Lab({
               required
               min={c.start}
               max="2025-12-31"
-              type="date"
+              type="date" disabled={locked}
               value={c.end}
               onChange={(e) => set({ end: e.target.value })}
             />

@@ -227,14 +227,14 @@ export function PropSimulation({ report }: { report: Report }) {
             Hide results
           </button>
         ) : (
-          <button className="primary" disabled={busy || report.source !== "synthetic"} onClick={simulate}>
+          <button className="primary" disabled={busy} onClick={simulate}>
             <Play />
             {busy ? "Simulating…" : "Simulate evaluation"}
           </button>
         )}
       </div>
       <p>
-        Hypothetical rules applied to the selected synthetic replay. The nominal balance is a sizing
+        Hypothetical rules applied to the selected {report.source} replay. The nominal balance is a sizing
         reference. Loss limits determine the risk budget. No accounts, purchases or orders are involved.
       </p>
       {failed && (

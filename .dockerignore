@@ -12,6 +12,7 @@
 !models
 !backend
 !monitoring
+!scripts
 !pyproject.toml
 !uv.lock
 !frontend
