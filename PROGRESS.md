@@ -1,0 +1,37 @@
+# Verification and research record
+
+**NO VALIDATED EDGE. The programme is not economically viable.**
+
+The initial GitHub checkout was empty. Work was integrated from independent qf/data, qf/replay, qf/alpha, qf/execution, qf/prop and qf/ui branches. The local test record covers the software gates only. No licensed multi-year historical panel, broker credentials, challenge or paper account was provided or accessed. No order, purchase, registration or live activation occurred.
+
+## Phase results
+
+| Phase | Changed areas and checks | Findings, failures and remaining work |
+|---|---|---|
+| 1 | AGENTS.md, pyproject.toml, uv.lock, .gitignore, data, tests/test_data.py. One foundation test passed. Dependency compatibility check passed | Reproducible synthetic generator. Do not infer actual returns |
+| 2 | data/providers, ingestion, validation, storage, DATA_LIMITATIONS.md, tests/test_data*. 17 tests passed including a published AAPL IEX sample through mocked transport | Fixed empty outlier handling and incomplete pagination. Ingestion CLI wrote and reloaded 8,806 synthetic bars for seven symbols. REST entitlement, WebSocket behavior, historical liquidity, point-in-time membership and action completeness remain unverified |
+| 3 | backtesting, docs/replay.md, tests/test_replay.py. 23 tests passed | Tested settlement, splits, dividends, invalid fills, delay, cash and gap risk. Daily prices cannot reconstruct intraday extremes or queue position |
+| 4 | strategies, features, research, experiments/synthetic.json, RESEARCH_METHODOLOGY.md. Ran backtest, compare, pairs, robust, scenarios, history and a one-use synthetic freeze/holdout exercise | Validation rejected momentum. No real holdout opened. Historical evidence remains unavailable |
+| 5 | models, features, docs/alpha.md. All seven model families evaluated. Combined strategy, ML and portfolio suite passed 29 tests | A short early smoke sample underperformed its mean baselines. In the full default fixture only boosting and ensemble reduced forecast loss. Neither result establishes tradable value. No activated model |
+| 6 | risk, portfolio, RISK_POLICY.md and execution tests. 26 combined risk and OMS tests passed. Six allocation methods compared | Thresholds are assumptions. A 10% limit can be breached. Reconcile and review manually before taking any action |
+| 7 | backend, monitoring, frontend, tests/test_api.py and browser scripts. Three API and three frontend tests passed. Production build passed. Chromium checked six tabs at 1440 and 390 pixels and prop output at 1366 and 380 pixels | Large lazy-loaded Plotly chunk triggers a build warning. npm reported zero production vulnerabilities. Single-user local interface, no remote security assessment. Paper data is inspected via CLI |
+| 8 | execution, docs/paper.md, .env.example. Mock HTTP, ambiguous submission, duplicate intent, partial fill, rejection, cancellation, restart and second-process stop tests passed | Broker authentication and three months of forward observations outstanding. A durable stop requires watcher cancellation and independent position checks. Operator handles any liquidation |
+| 9 | Dockerfile, setup scripts, GitHub Actions, scripts/journal.py, docs/operations.md. Docker image built and replay plus prop decision ran with networking disabled. Isolated restore test passed | First container build lacked the Cloud proxy CA. A temporary trusted bundle fixed it. Disk exhaustion interrupted a model trial and a later rebuild. Fold/trial resume and fewer image layers recovered both. Windows and external CI success require independent verification |
+| Prop | prop, config/prop, docs/prop.md, frontend simulator and tests/test_prop.py. 18 tests passed | Corrected minimum-day counting to use actual fills. Official Trade The Pool MAX Swing terms only partially verified. Product page returned 403. Firm probabilities remain unavailable. No account integration |
+
+## Local checks
+
+Python 3.12 on Linux, Node 24, two CPU cores and approximately 8 GiB of memory. The final offline suite returned **125 passed**. Starlette's test client and the broker SDK produced two upstream deprecation warnings concerning AnyIO and legacy WebSockets. Ruff passed. npm tests returned **3 passed**. The browser exercises created isolated synthetic runs. Credential-free HEAD checks reached both Alpaca hosts and returned HTTP 404 at their roots. This confirms transport only. Authentication and feed permissions remain untested.
+
+The server test, browser walkthrough, synthetic dataset import, protected holdout, optimizer, model folds and container ran separately. The installed package graph passed uv pip check. The cloud session restarted during development. The working tree, lockfiles, registry and experiment report survived. The code fingerprint in the saved snapshot matched the current research implementation.
+
+## Negative results retained
+
+The [snapshot](experiments/synthetic.json) contains synthetic outcomes only. Seed 42, 1,258 sessions, HKD 30,000 converted at the planning rate, 10 bps adverse execution per side and one-session delay. Dates describe the fixture calendar.
+
+- The full demo lost 4.39% in USD after execution costs and ended in cash under the drawdown pause. The chart's long flat segment records inactivity.
+- The separate July 2022 through December 2023 validation slice started flat after warmup. All eight invested alternatives lost money. Cash returned zero in USD. Momentum lost 8.25%, lost 8.97% at doubled costs and reached 10.14% observed drawdown. Volatility-matched excess was −3.69 percentage points. The annualized mean bootstrap interval ran from −17.14% to +4.80%. All ten preliminary checks failed. Only 40 of 70 overfitting partitions had adequate variation, so the probability estimate is withheld.
+- The hypothetical 500-path programme simulation gave a 2.2% pass frequency, 99.4% termination frequency including post-pass termination, and 1.2% payout frequency. Mean net cash flow was approximately −HKD 1,359 over 252 sessions after fees and FX. These diagnostics are **not estimates for a real firm**. Actual pass, termination, payout, income and drawdown probabilities are unknown.
+- Even in the smooth arithmetic scenarios, only HKD 50,000 at 30% annual net reaches the lowest recurring income objective. It fails that objective on first-month liquidation. Do not relax exposure limits to chase the difference.
+
+Production remains blocked pending [the outstanding gates](DEVELOPMENT_PLAN.md). Preserve unsuccessful trials and obtain independent evidence before reconsidering any candidate.
