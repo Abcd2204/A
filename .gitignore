@@ -20,3 +20,6 @@ var/
 *.key
 *.pfx
 *.log
+
+var-backups/
+var-restores/

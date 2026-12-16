@@ -1,0 +1,127 @@
+# QuantFlow V3
+
+**NO VALIDATED EDGE. The programme is not economically viable.**
+
+QuantFlow is a local US equity and ETF research platform with cash-account replay, seven model families, portfolio constraints, independent risk checks and a supervised Alpaca paper adapter. The default terminal uses seeded synthetic prices. No authenticated history, real programme payout or forward paper sample supports deployment. Live trading and external prop account execution are unavailable.
+
+[Verification record](PROGRESS.md) · [Capital and evidence](RESEARCH_METHODOLOGY.md) · [Data rights and coverage](DATA_LIMITATIONS.md) · [Risk policy](RISK_POLICY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_PLAN.md)
+
+## Start locally
+
+Use a clean checkout on a workstation or dedicated server. Install Git, CPython 3.12, Node.js 24 with npm and [uv](https://docs.astral.sh/uv/). A first install needs network access to PyPI and npm. After setup the demo and tests work offline. Run commands from the repository root. On Windows use x64 Python and install the Microsoft Visual C++ runtime required by XGBoost.
+
+```sh
+git clone --branch work https://github.com/Abcd2204/A.git QuantFlow
+cd QuantFlow
+python -m pip install uv==0.12.23
+```
+
+Linux
+
+```sh
+./scripts/setup.sh
+. .venv/bin/activate
+```
+
+Windows PowerShell
+
+```powershell
+.\scripts\setup.ps1
+.\.venv\Scripts\Activate.ps1
+```
+
+Alternatively run the setup steps individually. Without shell activation, prefix Python commands with `uv run --frozen`.
+
+```sh
+uv sync --frozen
+npm --prefix frontend ci
+npm --prefix frontend run build
+uv run --frozen python -m pytest -q
+```
+
+Start the dashboard and open [localhost on port 3000](http://127.0.0.1:3000/).
+
+```sh
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 3000 --no-access-log
+```
+
+The **Research Lab** runs and saves experiments. Open **Analytics** to compare similar periods. **Profitability** calculates target returns and runs a hypothetical prop evaluation with 500 paths. **Risk** distinguishes a simulated drawdown from the separate local paper stop. **Monitor** shows replay events. A flat curve after a drawdown pause can mean the system stayed in cash. Read the [terminal guide](frontend/README.md).
+
+## Reproduce research
+
+Copy [config/default.json](config/default.json) to a new JSON file to change approved symbols, strategy, dates, HKD capital, one-way cost, lookback, execution delay or regime filter. Pass it via `--config`. The default example uses seven instruments, 2020–2024, seed 42 and HKD 30,000. The explicit file below is optional. With no file the CLI generates the same fixture in memory.
+
+```sh
+python -m data.ingestion --source synthetic --symbols SPY QQQ IWM DIA XLF TLT GLD --start 2020-01-01 --end 2024-12-31 --output var/demo.parquet
+python -m research backtest --data var/demo.parquet
+python -m research compare
+python -m research robust
+python -m research pairs --pair SPY QQQ
+python -m research train --model ridge --objective net
+python -m research train --model logistic --objective probability
+python -m research prop --rules config/prop/hypothetical-v1.json
+python -m research scenarios
+python -m research history
+python -m scripts.evidence
+```
+
+The last command regenerates [the synthetic snapshot](experiments/synthetic.json) including seven model evaluations. Detailed local JSON reports and the SQLite registry are in `var/`. Retrieve a saved full report with `python -m research report --id RUN_ID`. Rerun interrupted commands unchanged to reuse validated downloads, model folds and completed trials. See [hypotheses and ML](docs/alpha.md), [execution assumptions](docs/replay.md) and [programme rules](docs/prop.md). The simulator also accepts an independent after-cost series with aligned trading events through `python -m prop --input var/oos.csv`.
+
+## Authorized historical research
+
+First confirm permission, source coverage and the [data contract](DATA_LIMITATIONS.md). Use either licensed raw CSV or Alpaca IEX. For Alpaca only, supply paper data credentials through a local secret manager after the credential-free connectivity check. Environment variables are documented in [.env.example](.env.example). No file is automatically loaded. Never send credentials through chat, browser, logs or Git.
+
+```sh
+python -m scripts.connectivity
+python -m data.ingestion --source alpaca --symbols SPY QQQ IWM DIA XLF TLT GLD --start 2020-01-01 --end 2024-12-31 --output var/iex.parquet
+python -m data.ingestion --source csv --input var/licensed.csv --symbols SPY QQQ IWM DIA XLF TLT GLD --start 2020-01-01 --end 2024-12-31 --output var/import.parquet
+```
+
+Use just the applicable ingestion command. For the IEX path, continue as follows. Substitute the CSV output when appropriate.
+
+```sh
+python -c "from data.storage import liquidity; print(liquidity('var/iex.parquet'))"
+python -m research backtest --data var/iex.parquet
+python -m research compare --data var/iex.parquet
+python -m research robust --data var/iex.parquet
+python -m research train --data var/iex.parquet
+python -m research prop --data var/iex.parquet
+```
+
+For the local dashboard, set `QF_PANEL` to the validated Parquet path and optionally `QF_CONFIG` to matching JSON **before** starting the server. The dashboard needs no network access or broker credentials. It locks the configured period and plots just the validation interval. Use at least 300 sessions and include SPY for the benchmark. The operator chooses the file. The browser can only select symbols present in it. Keep private datasets on a trusted single-user loopback service. Local history is separated by panel manifest. No web route opens the final holdout.
+
+Only after an independently reviewed strategy specification is fixed should a researcher seal the dataset and then perform a single final evaluation. A changed fingerprint or second attempt is refused. These commands apply to fixed rules. ML is evaluated on development folds only.
+
+```sh
+python -m research freeze --config config/default.json --data var/iex.parquet
+python -m research holdout --config config/default.json --data var/iex.parquet
+```
+
+## Docker
+
+Use a current BuildKit-enabled Docker installation. The image runs as an unprivileged user. The named volume retains local research state. The published port binds only to loopback.
+
+```sh
+docker build -t quantflow:v3 .
+docker run --rm -p 127.0.0.1:3000:3000 -v quantflow-state:/app/var quantflow:v3
+docker run --rm --network none quantflow:v3 python -m research robust
+```
+
+For a managed HTTPS proxy use a trusted CA bundle with `docker build --secret id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt -t quantflow:v3 .`. No TLS bypass is required. Do not pass trading credentials into the web container.
+
+## Paper supervision and safety
+
+`python -m execution status` reads only the local journal. For a separately authorized dedicated paper account, read [paper operations](docs/paper.md), run `python -m scripts.connectivity --paper`, then provide the paper-only keys, `QF_MODE=paper` and `QF_AUTHORIZE_PAPER=yes` solely to the paper process. Start with `python -m execution --paper status` and `python -m execution --paper watch`. The watcher reconciles orders and enforces cancellations. A separately invoked rebalance can request at most one paper order. The demo never launches it.
+
+`python -m execution stop` latches the default local paper journal. The web control also requires an operator-supplied random `QF_STOP_TOKEN` of at least 32 characters. The watcher must see the same `var/paper.sqlite`. Verify cancellations and open positions at the broker. **A stop cannot confirm liquidation.** There is no automatic reset. See [incident response](RISK_POLICY.md) and [recovery](docs/operations.md). Use Codex Cloud for development and tests only.
+
+## Test
+
+```sh
+python -m pytest -q
+ruff check .
+npm --prefix frontend test
+npm --prefix frontend run build
+```
+
+Optional browser tests use a running synthetic server, a separate Python environment with `playwright==1.62.0` and Chromium installed via `python -m playwright install chromium` or the executable path in `QF_CHROMIUM`. Run `python scripts/browser_check.py` and `python frontend/tests/prop_browser.py`. Tests never require real broker credentials. GitHub Actions checks Linux and Windows. See [PROGRESS.md](PROGRESS.md) for actual execution results.
