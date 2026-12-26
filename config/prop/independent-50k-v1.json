@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "Independent 50K ten-session research scenario",
+  "firm_rules_verified": false,
+  "nominal_usd": 50000,
+  "target_usd": 3000,
+  "trailing_drawdown_usd": 2000,
+  "sessions_per_cycle": 10,
+  "months": 6,
+  "cycles_required": [8, 10],
+  "assumptions": [
+    "Net realized trading profit before any firm split, evaluation fees or taxes",
+    "Continued single account, no resets, no withdrawals and no overlapping attempts",
+    "Trailing high-water mark including unrealized gains, equality is a breach",
+    "Each window includes idle sessions and no surplus carries forward as a new win",
+    "No external execution"
+  ]
+}

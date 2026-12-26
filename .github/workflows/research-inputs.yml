@@ -1,0 +1,19 @@
+name: Verify research inputs
+on:
+  push:
+    branches: [qf/prop-50k-research]
+    paths:
+      - 'scripts/futures_catalog.py'
+      - '.github/workflows/research-inputs.yml'
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect public dataset metadata only
+        run: python scripts/futures_catalog.py
