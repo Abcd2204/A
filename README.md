@@ -6,6 +6,12 @@ QuantFlow is a local US equity and ETF research platform with cash-account repla
 
 [Verification record](PROGRESS.md) · [Capital and evidence](RESEARCH_METHODOLOGY.md) · [Data rights and coverage](DATA_LIMITATIONS.md) · [Risk policy](RISK_POLICY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_PLAN.md)
 
+## Next study, Phase 1
+
+[中文研究計劃](docs/phase1/README.md) · [Model assessment](docs/phase1/models.md) · [Validation protocol](docs/phase1/validation.md) · [References](docs/phase1/references.md)
+
+This proposal separates futures notional exposure from available funding and planned loss. It limits research to one MNQ contract, treats buying power as unverified and retains cash as the default. The proposed volume-confirmed VWAP recovery test has no new performance results. Prior implementations remain unchanged.
+
 ## Regime and trade selection study
 
 [中文回測報告](docs/regime-study-zh-HK.md) · [Results](experiments/regime-v1.json) · [Simulated trades](experiments/regime-v1-trades.csv)
