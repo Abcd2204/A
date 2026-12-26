@@ -177,3 +177,17 @@ def test_cost_matched_bootstrap_controls():
               "full": np.full(20, 14), "full_double": np.full(20, -10)}
     paired = paired_ranges(values)
     assert paired["full"] == [4] * 5 and paired["full_double"] == [5] * 5
+
+
+def test_simulated_trade_audit_matches_account():
+    days = history_days()[:12]
+    tape = [Session((option(),), SAFE)] * 12
+    rows = []
+    result = replay(days, tape, POLICIES["full"], audit=rows)
+    assert result["pnl"] == sum(x["sim_net_usd"] for x in rows)
+    assert len(rows) == result["trades"] == 12
+    assert rows[0]["entry_label_et"] == "10:01"
+    assert rows[0]["complete_window"] and not rows[-1]["complete_window"]
+    assert rows[-1]["sim_equity_usd"] == 50120
+    with pytest.raises(ValueError):
+        replay(days, tape, POLICIES["full"], sample=list(range(12)), audit=[])

@@ -1,4 +1,5 @@
 """Reproducible regime study. Always run the full replay and all fixed comparisons."""
+import csv
 import json
 from pathlib import Path
 
@@ -81,7 +82,7 @@ def simulate(tapes):
     return distribution, pairs
 
 
-def run(data, ref):
+def run(data, ref, audit=None):
     if (ref["data_sha256"] != HASH or ref["scenario"]["firm_rules_verified"]
             or ref["scenario"]["nominal_usd"] != RULES.balance
             or ref["scenario"]["target_usd"] != RULES.target
@@ -97,7 +98,10 @@ def run(data, ref):
     history = {}
     for name, policy in POLICIES.items():
         for trial in STRESS if name != "cash" else ("base",):
-            results = {k: replay(days, tape, policy, trial) for k, (days, tape) in tapes.items()}
+            results = {}
+            for k, (days, tape) in tapes.items():
+                record = audit if k in PRIMARY and name == "full" and trial == "base" else None
+                results[k] = replay(days, tape, policy, trial, audit=record)
             if name == "recovery":
                 check_reference(results, ref, trial)
             key = name + "_" + trial
@@ -116,9 +120,22 @@ def main():
     ref = json.loads(SNAPSHOT.read_text())
     data = panel(download())
     with threadpool_limits(limits=1):
-        report = run(data, ref)
+        audit = []
+        report = run(data, ref, audit)
     Path("var").mkdir(exist_ok=True)
     Path("var/regime_study.json").write_text(json.dumps(report, indent=2, allow_nan=False))
+    for key in PRIMARY:
+        rows = [r for r in audit if r["period"] == key]
+        expected = report["history"]["full_base"][key]
+        if len(rows) != expected["trades"] or sum(r["sim_net_usd"] for r in rows) != expected["pnl"]:
+            raise ValueError("Audit does not reconcile")
+    with Path("var/regime_trades.csv").open("w", newline="", encoding="utf-8") as stream:
+        if audit:
+            writer = csv.DictWriter(stream, fieldnames=audit[0].keys(), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(audit)
+    for line in Path("var/regime_trades.csv").read_text().splitlines():
+        print("AUDIT", line)
 
 
 if __name__ == "__main__":

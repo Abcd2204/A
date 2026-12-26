@@ -162,7 +162,7 @@ def reason(option, policy, budget, cost, loss, stress):
     return "submit"
 
 
-def choose(session, policy, account, day, trial, counts=None):
+def choose(session, policy, account, day, trial, counts=None, audit=None):
     # First qualifying order only. An unfilled order consumes the session's attempt.
     cost = STRESS[trial][0]
     budget = account.budget(day)
@@ -180,15 +180,38 @@ def choose(session, policy, account, day, trial, counts=None):
             return IDLE
         if counts is not None:
             counts["filled_" + option.family] += 1
+        if audit is not None:
+            minute = 571 + option.slot + STRESS[trial][1]
+            stop = idea.width * POINT + 4 * cost
+            audit.append({
+                "session": str(day),
+                "window": account.days // RULES.sessions + 1,
+                "entry_label_et": f"{minute//60:02}:{minute%60:02}",
+                "family": option.family,
+                "p_up_minus_down": round(option.edge, 6),
+                "ridge_net_usd": round(option.expected, 2),
+                "bootstrap_p10_usd": round(option.lower, 2),
+                "sigma_30m_usd": round(option.sigma, 2),
+                "risk_budget_usd": round(budget, 2),
+                "planned_loss_usd": round(stop, 2),
+                "stress_fraction": session.stress.failure_rate(loss, stop, RULES.drawdown),
+                "sim_net_usd": round(outcome.net, 2),
+                "sim_equity_usd": round(account.equity + outcome.net, 2),
+            })
         return outcome
     return IDLE
 
 
-def replay(days, tape, policy, trial="base", sample=None):
+def replay(days, tape, policy, trial="base", sample=None, audit=None):
+    if audit is not None and sample is not None:
+        raise ValueError("Historical trade audit cannot log resampled sessions")
     account = Account(RULES)
     counts = Counter() if sample is None else None
     for day, index in zip(days, range(len(days)) if sample is None else sample, strict=True):
-        outcome = choose(tape[index], policy, account, day, trial, counts)
+        outcome = choose(tape[index], policy, account, day, trial, counts, audit)
+        if audit is not None and outcome.traded:
+            audit[-1]["period"] = days[0].strftime("%Y-%m")
+            audit[-1]["complete_window"] = audit[-1]["window"] <= len(days)//RULES.sessions
         account.settle(day, outcome)
         if account.breached:
             break

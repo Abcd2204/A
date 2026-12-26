@@ -6,6 +6,7 @@ on:
       - 'prop/regime*.py'
       - 'scripts/regime_study.py'
       - 'tests/test_regime*.py'
+      - 'experiments/regime-v1.json'
       - '.github/workflows/regime-study.yml'
 permissions:
   contents: read
@@ -26,8 +27,21 @@ jobs:
       - run: uv run --frozen python -m pytest tests/test_regime.py tests/test_cycles.py tests/test_linear_recovery.py -q
       - name: Run complete historical, risk and resampling comparison
         run: uv run --frozen python -m scripts.regime_study
+      - name: Compare all outputs with the frozen study
+        run: |
+          uv run --frozen python - <<'PY'
+          import json
+          from pathlib import Path
+          if json.loads(Path("var/regime_study.json").read_text()) != json.loads(
+              Path("experiments/regime-v1.json").read_text()
+          ):
+              raise ValueError("Replay differs from the archived comparison")
+          print("All fitted summaries, historical trials and risk simulations matched.")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: regime-research
-          path: var/regime_study.json
+          path: |
+            var/regime_study.json
+            var/regime_trades.csv
           if-no-files-found: error
