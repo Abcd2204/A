@@ -35,10 +35,23 @@ def _target(method, cov, expected, previous, limits):
         scale = limits.volatility / np.sqrt(equal @ cov @ equal)
         return equal * min(scale, 1.0)
     if method == "risk_parity":
-        # Solve convex risk-budget objective, then normalize to unit gross.
-        loss = lambda x: x @ cov @ x / 2 - np.log(x).mean()  # noqa: E731
+        # Full covariance shrinkage can put the starting point exactly at the optimum.
+        # For diagonal covariance, equal risk contributions imply w_i ∝ 1 / sigma_i.
+        if np.array_equal(cov, np.diag(cov.diagonal())):
+            return inverse / inverse.sum()
+
+        def objective(x):
+            marginal = cov @ x
+            loss = x @ marginal / 2 - np.log(x).mean()
+            return loss, marginal - 1 / (n * x)
+
         result = minimize(
-            loss, inverse / np.sqrt(n), bounds=[(1e-8, None)] * n, method="L-BFGS-B", tol=1e-11
+            objective,
+            inverse / np.sqrt(n),
+            jac=True,
+            bounds=[(1e-8, None)] * n,
+            method="L-BFGS-B",
+            tol=1e-11,
         )
     elif method == "mean_variance":
         # Annual forecasts are clipped and shrunk toward zero for stability.
