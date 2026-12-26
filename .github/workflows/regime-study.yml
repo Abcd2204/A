@@ -1,0 +1,33 @@
+name: Full regime research
+on:
+  push:
+    branches: [qf/regime-portfolio-study]
+    paths:
+      - 'prop/regime*.py'
+      - 'scripts/regime_study.py'
+      - 'tests/test_regime*.py'
+      - '.github/workflows/regime-study.yml'
+permissions:
+  contents: read
+jobs:
+  full-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.12.23
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check prop scripts/regime_study.py tests/test_regime.py
+      - run: uv run --frozen python -m pytest tests/test_regime.py tests/test_cycles.py tests/test_linear_recovery.py -q
+      - name: Run complete historical, risk and resampling comparison
+        run: uv run --frozen python -m scripts.regime_study
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regime-research
+          path: var/regime_study.json
+          if-no-files-found: error
