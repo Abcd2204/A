@@ -104,6 +104,7 @@ class Account:
     def report(self):
         return dict(days=self.days, trades=self.trades, completed=len(self.completed),
                     wins=self.wins, breached=self.breached, worst_dd=round(self.worst, 2),
+                    frozen=not self.breached and self.peak-self.equity >= .90*self.rules.drawdown,
                     best_cycle=round(max(self.completed), 2) if self.completed else None,
                     peak_cycle_gain=round(self.max_gain, 2),
                     pnl=round(self.equity-self.rules.balance, 2),

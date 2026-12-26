@@ -21,6 +21,10 @@ RULES = ("cash", "opening", "pullback", "filtered")
 PERIODS = [(2023, 12), (2025, 11)]
 
 
+GAPS = {"2023-04-05": 102, "2025-08-29": 2}
+PRIMARY = ("2023-07", "2025-01")
+
+
 def panel(raw):
     if hashlib.sha256(raw).hexdigest() != HASH:
         raise ValueError("Source revised. Review before research.")
@@ -56,9 +60,10 @@ def panel(raw):
     gaps = {str(d):expected[d]-570-len(grouped[d]) for d in expected
             if len(grouped[d]) != expected[d]-570}
     print("COVERAGE",len(expected),len(gaps),json.dumps(list(gaps.items())[:10]))
-    if gaps:
-        raise ValueError("Incomplete regular-session data. No missing bars imputed")
-    return {d:tuple(rows[t] for t in range(571,expected[d]+1)) for d,rows in grouped.items()}
+    if gaps != GAPS:
+        raise ValueError("Unexpected gaps. Inspect input before proceeding")
+    return {d:tuple(rows[t] for t in range(571,expected[d]+1))
+            for d,rows in grouped.items() if str(d) not in gaps}
 
 
 def rolls(dates):
@@ -67,6 +72,9 @@ def rolls(dates):
             start = pd.Timestamp(year, m, 1)
             end = start + pd.DateOffset(months=6)
             days = [d for d in dates if start.date() <= d < end.date()]
+            # Exclude the entire cohort containing a missing minute, even if it was idle.
+            if any(start.date() <= date.fromisoformat(d) < end.date() for d in GAPS):
+                continue
             if len(days) < 110:
                 raise ValueError("Insufficient sample")
             yield start.strftime("%Y-%m"), days
@@ -105,16 +113,18 @@ def study(data, rules):
     cohorts = list(rolls(data))
     out = {"gross_ceiling":ceiling(data, cohorts, rules)}
     print("CEILING", json.dumps(out["gross_ceiling"]))
+    eligible = set().union(*(set(days) for _, days in cohorts))
     for name in RULES:
-        ideas = {d:setup(bars,name) for d,bars in data.items()}
+        ideas = {d:setup(bars,name) for d,bars in data.items() if d in eligible}
         for cost in ((1,) if name=="cash" else (1,2)):
             trades = {d:(idea,path(idea,cost) if idea else IDLE) for d,idea in ideas.items()}
             windows = {t:evaluate(trades, dates, rules, cost) for t,dates in cohorts}
             label = f"{name}_{cost}x"
             rec = list(windows.values())
-            main = [windows[t] for t in ("2023-01","2023-07","2025-01")]
+            main = [windows[t] for t in PRIMARY]
             stats = dict(cohorts=len(rec),wins8=sum(a["eight"] for a in rec),
                          wins10=sum(a["ten"] for a in rec),breaches=sum(a["breached"] for a in rec),
+                         freezes=sum(a["frozen"] for a in rec),
                          most_cycles=max(a["wins"] for a in rec),
                          best_window=max((a["best_cycle"] for a in rec if a["best_cycle"] is not None), default=None),
                          disjoint_cycles=sum(a["completed"] for a in main),
@@ -126,8 +136,9 @@ def study(data, rules):
                          disjoint_trades=[a["trades"] for a in main])
             print("RESULT", label, json.dumps(stats))
             out[label]=dict(summary=stats,windows=windows)
+            print("WINDOWS", label, json.dumps(windows))
             if cost==1 and name!="cash":
-                out[label]["resampling"]=simulate(trades,cohorts[0][1],rules)
+                out[label]["resampling"]=simulate(trades,dict(cohorts)[PRIMARY[0]],rules)
                 print("BLOCKS", label, json.dumps(out[label]["resampling"]))
     return out
 
@@ -143,7 +154,7 @@ def simulate(trades,dates,rules):
         while len(source)<len(dates):
             source.extend(rng.choice(pool))
         row = evaluate(trades,dates,rules,1,source[:len(dates)])
-        key = "breach" if row["breached"] else str(row["wins"])
+        key = "breach" if row["breached"] else "frozen" if row["frozen"] else str(row["wins"])
         dist[key]+=1
     return dict(sorted(dist.items()))
 
@@ -155,7 +166,7 @@ def main():
     if rules!=Scenario() or config["firm_rules_verified"] or config["months"]!=6:
         raise ValueError("Only the independent research scenario is supported")
     frame = panel(download())
-    report = {"scenario":config,"data_sha256":HASH,"source":"CC0 NQ prices, MNQ sizing proxy",
+    report = {"scenario":config,"data_sha256":HASH,"excluded_gaps":GAPS,"primary":PRIMARY,"source":"CC0 NQ prices, MNQ sizing proxy",
               "results":study(frame,rules),"verdict":"NO VALIDATED EDGE"}
     Path("var").mkdir(exist_ok=True)
     Path("var/cycles.json").write_text(json.dumps(report,indent=2)+"\n")

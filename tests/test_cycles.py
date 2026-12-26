@@ -3,9 +3,10 @@ from datetime import date, timedelta
 
 import pytest
 
+from data.validation import sessions
 from prop.cycles import Account, IDLE, Outcome, Scenario
-from prop.micro_proxy import Idea, allowed, path, setup
-from scripts.cycle_study import ceiling, evaluate, panel
+from prop.micro_proxy import Idea, allowed, path, setup, order_cap
+from scripts.cycle_study import ceiling, evaluate, panel, rolls
 
 DAY = date(2023, 1, 3)
 
@@ -95,3 +96,20 @@ def test_continuous_replay_and_ex_post_bound():
     assert bound["x"] == dict(windows=1, possible=0, largest=1000)
     with pytest.raises(ValueError, match="Source revised"):
         panel(b"wrong")
+
+
+def test_exclude_whole_cohorts_with_missing_minutes():
+    dates = [x.date() for x in sessions("2023-01-01", "2025-11-30") if x.year != 2024]
+    assert [label for label, days in rolls(dates)] == [
+        "2023-05", "2023-06", "2023-07", "2025-01", "2025-02"
+    ]
+
+
+def test_no_limit_touch_fill_or_reentry_after_freeze():
+    cap = order_cap(50000)
+    assert not allowed(Idea(cap - .50, (), cap, 10), 50000, 125, 1)
+    assert allowed(Idea(cap - .75, (), cap, 10), 50000, 125, 1)
+    acct = Account()
+    acct.settle(day(0), Outcome(-1800, 0, -1800, 1800))
+    assert acct.report()["frozen"] and not acct.breached
+    assert acct.budget(day(45)) == 0

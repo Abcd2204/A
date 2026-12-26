@@ -78,9 +78,15 @@ def path(idea, multiplier=1):
     return Outcome(pnl, max(pnl,best), min(worst,pnl), max(drop,best-pnl))
 
 
+def order_cap(equity):
+    """Standing limit set from prior settled equity, before the next open."""
+    return floor(.95 * equity / POINT / TICK) * TICK
+
+
 def allowed(idea, equity, budget, multiplier):
+    """IOC proxy, only an opening print strictly through the preset limit after friction."""
     if not idea or not all(isfinite(x) and x > 0 for x in
                            (equity,budget,idea.width,idea.entry)):
         return False
-    return (idea.entry * POINT <= .95 * equity
+    return (idea.entry + 2 * TICK * multiplier < order_cap(equity)
             and idea.width * POINT + 4 * multiplier <= budget)
