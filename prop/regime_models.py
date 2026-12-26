@@ -84,7 +84,8 @@ def garch_sigma(prefix, variance):
     v = variance
     for r2 in squared_returns(prefix):
         v = (1 - DECAY) * variance + SHOCK * r2 + (DECAY - SHOCK) * v
-    total = HORIZON * variance + (v - variance) * (1 - DECAY**HORIZON) / (1 - DECAY)
+    # v is the forecast for the skipped minute. Integrate minutes 2 through 31.
+    total = HORIZON * variance + (v - variance) * DECAY * (1 - DECAY**HORIZON) / (1 - DECAY)
     return sqrt(total) * prefix[-1][3] * POINT / 10000
 
 

@@ -37,6 +37,22 @@ def stress_stats(matrix):
     }
 
 
+def paired_ranges(pnl):
+    controls = {"router", "router_double"}
+    if not controls.issubset(pnl) or len(pnl) <= len(controls):
+        raise ValueError("Need controls at both cost levels")
+    count = len(pnl) - len(controls)
+    pairs = {}
+    for key, values in pnl.items():
+        if key in controls:
+            continue
+        control = "router_double" if key.endswith("_double") else "router"
+        diff = values - pnl[control]
+        tails = [2.5 / count, 2.5, 50, 97.5, 100 - 2.5 / count]
+        pairs[key] = np.percentile(diff, tails).round(2).tolist()
+    return pairs
+
+
 def simulate(tapes):
     # Draws are paired across policies and isolated by disjoint period.
     samples = {
@@ -48,7 +64,7 @@ def simulate(tapes):
     for name, policy in POLICIES.items():
         if name == "cash":
             continue
-        for trial in (("base", "double") if name == "full" else ("base",)):
+        for trial in (("base", "double") if name in ("full", "router") else ("base",)):
             key = name if trial == "base" else name + "_double"
             distribution[key] = {}
             pnl[key] = np.zeros(DRAWS)
@@ -60,14 +76,7 @@ def simulate(tapes):
             print("SIM", key, json.dumps(distribution[key]), flush=True)
 
     # Conditional descriptive intervals. No forecast refits inside replays.
-    count = len(pnl) - 1
-    pairs = {}
-    for key, values in pnl.items():
-        if key == "router":
-            continue
-        diff = values - pnl["router"]
-        tails = [2.5 / count, 2.5, 50, 97.5, 100 - 2.5 / count]
-        pairs[key] = np.percentile(diff, tails).round(2).tolist()
+    pairs = paired_ranges(pnl)
     print("PAIRS", json.dumps(pairs), flush=True)
     return distribution, pairs
 

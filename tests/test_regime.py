@@ -16,7 +16,7 @@ from prop.regime_models import (
     fit_models, garch_sigma, signal, slots, transitions,
 )
 from prop.regime_risk import Reserve, block_indices, headroom
-from scripts.regime_study import stress_stats
+from scripts.regime_study import paired_ranges, stress_stats
 
 
 def history_days():
@@ -157,3 +157,23 @@ def test_paired_replay_uses_the_account_clock():
     paths = np.asarray([replay(days, tape, POLICIES["full"], sample=list(range(22)))])
     summary = stress_stats(paths)
     assert summary["one_or_more"] == 1 and summary["eight_or_more"] == 0
+
+
+def test_forecast_starts_after_the_gap():
+    # A single large last shock. Explicitly forecast the skipped bar then 30 trade bars.
+    prefix = [(100., 101., 100., 101.)]
+    long_run = 4
+    shock2 = (10000 * np.log(101/100)) ** 2
+    next_variance = .92 * long_run + .08 * shock2
+    total = 0.
+    for _ in range(30):
+        next_variance = .02 * long_run + .98 * next_variance
+        total += next_variance
+    assert garch_sigma(prefix, long_run) == pytest.approx(np.sqrt(total) * 101 * 2 / 10000)
+
+
+def test_cost_matched_bootstrap_controls():
+    values = {"router": np.full(20, 10), "router_double": np.full(20, -15),
+              "full": np.full(20, 14), "full_double": np.full(20, -10)}
+    paired = paired_ranges(values)
+    assert paired["full"] == [4] * 5 and paired["full_double"] == [5] * 5
