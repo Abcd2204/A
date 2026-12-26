@@ -1,0 +1,433 @@
+{
+  "sha256": "1577e60a7feab411e49da7a56c7052a64738cd1757cfd60aa11fd783ff43b60b",
+  "minimum": 20,
+  "samples": {
+    "2023-07": {
+      "sessions": 126,
+      "signals": 20,
+      "scored": 11,
+      "initial_training": 20,
+      "last_training": 30,
+      "positive_ols": 10,
+      "mean_rmse": 95.7,
+      "ols_rmse": 97.38
+    },
+    "2025-01": {
+      "sessions": 122,
+      "signals": 17,
+      "scored": 17,
+      "initial_training": 31,
+      "last_training": 47,
+      "positive_ols": 9,
+      "mean_rmse": 137.18,
+      "ols_rmse": 138.66
+    }
+  },
+  "trials": {
+    "base": {
+      "periods": {
+        "original": {
+          "2023-07": {
+            "days": 126,
+            "trades": 20,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 407.5,
+            "frozen": false,
+            "best_cycle": 186,
+            "peak_cycle_gain": 186,
+            "pnl": 151.5,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 367,
+            "frozen": false,
+            "best_cycle": 144.5,
+            "peak_cycle_gain": 165.5,
+            "pnl": -59.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "matched": {
+          "2023-07": {
+            "days": 126,
+            "trades": 11,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 407.5,
+            "frozen": false,
+            "best_cycle": 120,
+            "peak_cycle_gain": 120,
+            "pnl": -306.5,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 367,
+            "frozen": false,
+            "best_cycle": 144.5,
+            "peak_cycle_gain": 165.5,
+            "pnl": -59.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "mean": {
+          "2023-07": {
+            "days": 126,
+            "trades": 11,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 407.5,
+            "frozen": false,
+            "best_cycle": 120,
+            "peak_cycle_gain": 120,
+            "pnl": -306.5,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 367,
+            "frozen": false,
+            "best_cycle": 144.5,
+            "peak_cycle_gain": 165.5,
+            "pnl": -59.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "ols": {
+          "2023-07": {
+            "days": 126,
+            "trades": 10,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 373,
+            "frozen": false,
+            "best_cycle": 120,
+            "peak_cycle_gain": 120,
+            "pnl": -272,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 7,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 292,
+            "frozen": false,
+            "best_cycle": 144.5,
+            "peak_cycle_gain": 165.5,
+            "pnl": 85.5,
+            "eight": false,
+            "ten": false
+          }
+        }
+      },
+      "net": {
+        "original": 92,
+        "matched": -366,
+        "mean": -366,
+        "ols": -186.5
+      },
+      "ols_minus_matched": 179.5,
+      "paired_block_range": [
+        -114.06249999999997,
+        515.5124999999998
+      ]
+    },
+    "double": {
+      "periods": {
+        "original": {
+          "2023-07": {
+            "days": 126,
+            "trades": 20,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 439.5,
+            "frozen": false,
+            "best_cycle": 178,
+            "peak_cycle_gain": 178,
+            "pnl": 71.5,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 375,
+            "frozen": false,
+            "best_cycle": 140.5,
+            "peak_cycle_gain": 161.5,
+            "pnl": -115.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "matched": {
+          "2023-07": {
+            "days": 126,
+            "trades": 11,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 439.5,
+            "frozen": false,
+            "best_cycle": 112,
+            "peak_cycle_gain": 112,
+            "pnl": -350.5,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 375,
+            "frozen": false,
+            "best_cycle": 140.5,
+            "peak_cycle_gain": 161.5,
+            "pnl": -115.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "mean": {
+          "2023-07": {
+            "days": 126,
+            "trades": 11,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 439.5,
+            "frozen": false,
+            "best_cycle": 112,
+            "peak_cycle_gain": 112,
+            "pnl": -350.5,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 375,
+            "frozen": false,
+            "best_cycle": 140.5,
+            "peak_cycle_gain": 161.5,
+            "pnl": -115.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "ols": {
+          "2023-07": {
+            "days": 126,
+            "trades": 10,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 401,
+            "frozen": false,
+            "best_cycle": 112,
+            "peak_cycle_gain": 112,
+            "pnl": -312,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 7,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 296,
+            "frozen": false,
+            "best_cycle": 140.5,
+            "peak_cycle_gain": 161.5,
+            "pnl": 57.5,
+            "eight": false,
+            "ten": false
+          }
+        }
+      },
+      "net": {
+        "original": -44,
+        "matched": -466,
+        "mean": -466,
+        "ols": -254.5
+      },
+      "ols_minus_matched": 211.5,
+      "paired_block_range": [
+        -76,
+        550.0374999999995
+      ]
+    },
+    "late": {
+      "periods": {
+        "original": {
+          "2023-07": {
+            "days": 126,
+            "trades": 20,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 380.5,
+            "frozen": false,
+            "best_cycle": 209.5,
+            "peak_cycle_gain": 209.5,
+            "pnl": 202,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 373,
+            "frozen": false,
+            "best_cycle": 148,
+            "peak_cycle_gain": 148,
+            "pnl": -205.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "matched": {
+          "2023-07": {
+            "days": 126,
+            "trades": 11,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 380.5,
+            "frozen": false,
+            "best_cycle": 209.5,
+            "peak_cycle_gain": 209.5,
+            "pnl": -20,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 373,
+            "frozen": false,
+            "best_cycle": 148,
+            "peak_cycle_gain": 148,
+            "pnl": -205.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "mean": {
+          "2023-07": {
+            "days": 126,
+            "trades": 11,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 380.5,
+            "frozen": false,
+            "best_cycle": 209.5,
+            "peak_cycle_gain": 209.5,
+            "pnl": -20,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 14,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 373,
+            "frozen": false,
+            "best_cycle": 148,
+            "peak_cycle_gain": 148,
+            "pnl": -205.5,
+            "eight": false,
+            "ten": false
+          }
+        },
+        "ols": {
+          "2023-07": {
+            "days": 126,
+            "trades": 10,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 380.5,
+            "frozen": false,
+            "best_cycle": 209.5,
+            "peak_cycle_gain": 209.5,
+            "pnl": 14.5,
+            "eight": false,
+            "ten": false
+          },
+          "2025-01": {
+            "days": 122,
+            "trades": 7,
+            "completed": 12,
+            "wins": 0,
+            "breached": false,
+            "worst_dd": 278,
+            "frozen": false,
+            "best_cycle": 148,
+            "peak_cycle_gain": 148,
+            "pnl": 7.5,
+            "eight": false,
+            "ten": false
+          }
+        }
+      },
+      "net": {
+        "original": -3.5,
+        "matched": -225.5,
+        "mean": -225.5,
+        "ols": 22
+      },
+      "ols_minus_matched": 247.5,
+      "paired_block_range": [
+        -77.01249999999999,
+        547.5
+      ]
+    }
+  }
+}

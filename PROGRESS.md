@@ -52,3 +52,11 @@ Do not raise exposure, activate a funded account or buy an evaluation from these
 ### Portfolio regression found during final verification
 
 A [later repeat](https://github.com/Abcd2204/A/actions/runs/51940705184) of the unchanged numerical code failed in the existing sleeve-constraint test on Linux. The risk-parity optimizer reported failure on a diagonal covariance matrix with equal variances. Its initial inverse-volatility estimate already gives the exact optimum in that case. `portfolio/__init__.py` now returns normalized inverse volatility for diagonal covariance and supplies the analytic gradient to the solver for correlated assets. The constraint projection, failure checks and risk limits are unchanged. `tests/test_risk_parity.py` checks equal risk contributions for equal variance, unequal diagonal and correlated matrices. The one-contract research replay never calls this optimizer.
+
+## Linear regression on late recovery
+
+[Report](docs/linear-recovery.md) · [Saved results](experiments/linear-recovery-v1.json) · [Replay](https://github.com/Abcd2204/A/actions/runs/51944348694) · [Verification](https://github.com/Abcd2204/A/actions/runs/51944348609)
+
+- Added `scripts/linear_recovery.py`, `tests/test_linear_recovery.py` and a read-only comparison workflow. The Cloud executor was unavailable. GitHub Actions ran the analysis, 20 targeted tests, and all 148 Python tests on both Linux and Windows. Ruff, the synthetic robustness command, three frontend tests and the build passed. The existing npm dependency warnings remain unresolved.
+- Replayed both prior disjoint samples with identical size and risk limits. The unfiltered summaries matched all six archived period and stress combinations. OLS lost $186.50 versus a matched $366 loss after the same warm-up. The conditional paired range crossed zero. OLS lost $254.50 with doubled fees and slippage. The $22 result with later entry is insufficient to select that timing. All strategies failed the cycle target.
+- **NO VALIDATED EDGE.** Only 28 scored setups. The samples were previously examined, 2024 was excluded and 2025 began with stale training history. Actual MNQ fills and firm eligibility remain unverified. No trading integration changed. Keep cash pending independent evidence.
