@@ -17,7 +17,7 @@ from prop.micro_proxy import setup, path, allowed, POINT
 from scripts.futures_catalog import download
 
 HASH = "1577e60a7feab411e49da7a56c7052a64738cd1757cfd60aa11fd783ff43b60b"
-RULES = ("cash", "opening", "pullback", "filtered")
+RULES = ("cash", "opening", "pullback", "filtered", "timed", "fade", "recovery")
 PERIODS = [(2023, 12), (2025, 11)]
 
 
@@ -88,24 +88,33 @@ def evaluate(trades, dates, rules, cost, source=None):
         acct.settle(day, result if decision else IDLE)
         if acct.breached:
             break
-    return acct.report()
+    return {**acct.report(), "block_pnl": acct.completed}
 
 
 def ceiling(data, cohorts, rules):
     """Ex post bound only. Never used in setup, sizing or execution."""
-    swings = {}
+    swings, at_entry = {}, {}
     for d, bars in data.items():
         minimum, swing = float("inf"), 0.
         for _, hi, lo, _ in bars:
             minimum = min(minimum, lo)
             swing = max(swing, hi - minimum)
         swings[d] = swing * POINT
+        # Even with perfect hindsight, one trade starting at any tested entry time
+        # cannot capture more than the highest subsequent mark minus its entry.
+        at_entry[d] = max(
+            (max(x[1] for x in bars[i:]) - bars[i][0]) * POINT
+            for i in (30, 31, 90, 91) if i < len(bars)
+        ) if len(bars) > 91 else swings[d]
     result = {}
     n = rules.sessions
     for t, days in cohorts:
         gross = [sum(swings[d] for d in days[i:i+n]) for i in range(0, len(days)-n+1, n)]
+        timed = [sum(at_entry[d] for d in days[i:i+n]) for i in range(0, len(days)-n+1, n)]
         result[t] = dict(windows=len(gross), possible=sum(g >= rules.target for g in gross),
-                         largest=round(max(gross), 2))
+                         largest=round(max(gross), 2),
+                         timed_possible=sum(g >= rules.target for g in timed),
+                         timed_maximum=round(max(timed), 2))
     return result
 
 
@@ -115,11 +124,12 @@ def study(data, rules):
     print("CEILING", json.dumps(out["gross_ceiling"]))
     eligible = set().union(*(set(days) for _, days in cohorts))
     for name in RULES:
-        ideas = {d:setup(bars,name) for d,bars in data.items() if d in eligible}
-        for cost in ((1,) if name=="cash" else (1,2)):
-            trades = {d:(idea,path(idea,cost) if idea else IDLE) for d,idea in ideas.items()}
+        trials = [(1, 0)] if name == "cash" else [(1, 0), (2, 0), (1, 1)]
+        for cost, delay in trials:
+            ideas = {d: setup(bars, name, delay) for d, bars in data.items() if d in eligible}
+            trades = {d: (idea, path(idea, cost) if idea else IDLE) for d, idea in ideas.items()}
             windows = {t:evaluate(trades, dates, rules, cost) for t,dates in cohorts}
-            label = f"{name}_{cost}x"
+            label = f"{name}_{cost}x" + ("_late" if delay else "")
             rec = list(windows.values())
             main = [windows[t] for t in PRIMARY]
             stats = dict(cohorts=len(rec),wins8=sum(a["eight"] for a in rec),
@@ -137,7 +147,7 @@ def study(data, rules):
             print("RESULT", label, json.dumps(stats))
             out[label]=dict(summary=stats,windows=windows)
             print("WINDOWS", label, json.dumps(windows))
-            if cost==1 and name!="cash":
+            if cost == 1 and not delay and name != "cash":
                 out[label]["resampling"]=simulate(trades,dict(cohorts)[PRIMARY[0]],rules)
                 print("BLOCKS", label, json.dumps(out[label]["resampling"]))
     return out
@@ -149,21 +159,31 @@ def simulate(trades,dates,rules):
     pool = [short[i:i+10] for i in range(len(short)-9) if short[i].year==short[i+9].year]
     rng = random.Random(42)
     dist = Counter()
+    net = []
+    hits = Counter()
     for _ in range(1000):
         source = []
         while len(source)<len(dates):
             source.extend(rng.choice(pool))
         row = evaluate(trades,dates,rules,1,source[:len(dates)])
-        key = "breach" if row["breached"] else "frozen" if row["frozen"] else str(row["wins"])
-        dist[key]+=1
-    return dict(sorted(dist.items()))
+        key = "breach" if row["breached"] else str(row["wins"])
+        dist[key] += 1
+        for field in ("eight", "ten", "frozen", "breached"):
+            hits[field] += int(row[field])
+        if not row["breached"]:
+            net.append(row["pnl"])
+    net.sort()
+    return {"counts": dict(sorted(dist.items())), "events": dict(hits),
+            "surviving_pnl_p05_p50_p95": [net[int(q*(len(net)-1))] for q in (.05, .5, .95)]
+            if net else []}
 
 
 def main():
     config = json.loads(Path("config/prop/independent-50k-v1.json").read_text())
     rules = Scenario(config["nominal_usd"],config["target_usd"],
                      config["trailing_drawdown_usd"],config["sessions_per_cycle"])
-    if rules!=Scenario() or config["firm_rules_verified"] or config["months"]!=6:
+    if (rules != Scenario() or config["firm_rules_verified"] or config["months"] != 6
+            or config["cycles_required"] != [8, 10]):
         raise ValueError("Only the independent research scenario is supported")
     frame = panel(download())
     report = {"scenario":config,"data_sha256":HASH,"excluded_gaps":GAPS,"primary":PRIMARY,"source":"CC0 NQ prices, MNQ sizing proxy",

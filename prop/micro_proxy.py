@@ -18,9 +18,11 @@ class Idea:
     width: float
 
 
-def setup(bars, rule):
-    """Observation 09:31-09:59. First possible entry 10:01. Skip 10:00."""
-    if rule not in {"opening", "pullback", "filtered", "cash"}:
+def setup(bars, rule, delay=0):
+    """Skip one full bar after the observation period, plus optional latency stress."""
+    if delay not in (0, 1):
+        raise ValueError("Unsupported delay")
+    if rule not in {"opening", "pullback", "filtered", "cash", "timed", "fade", "recovery"}:
         raise ValueError("Unknown rule")
     if rule == "cash":
         return None
@@ -33,19 +35,33 @@ def setup(bars, rule):
     if span <= 0:
         return None
     # Opening strength versus a failed breakdown and recovery above the opening price.
-    if rule == "opening":
+    index = 30 + delay
+    if rule == "timed":
+        active = True
+    elif rule == "opening":
         active = last > high
     elif rule == "pullback":
         active = min(x[2] for x in initial[14:]) < low and last > anchor
+    elif rule == "fade":
+        # Long after sustained selling into a new low, betting on temporary pressure.
+        active = last < low and initial[13][3] < anchor and (anchor - last) / span >= .55
+    elif rule == "recovery":
+        # Wait for evidence of a rebound following early weakness.
+        index = 90 + delay
+        later = bars[60:89]
+        midpoint = (max(x[1] for x in initial) + min(x[2] for x in initial)) / 2
+        active = (last < anchor and later[-1][3] > midpoint
+                  and later[-1][3] > bars[59][3])
+        span = max(x[1] for x in later) - min(x[2] for x in later)
     else:
         # Demand persistent buying across both halves and avoid wide, noisy ranges.
         active = (last > high and initial[13][3] > anchor and
                   (last-anchor) / span >= .55 and span <= .008 * anchor)
-    if not active:
+    if not active or span <= 0:
         return None
-    # No profit target caps the upside. Place the initial stop at half opening range.
+    # No profit target caps the upside. Place the initial stop at half the observed range.
     width = max(10, floor(.5 * span / TICK) * TICK)
-    return Idea(bars[30][0], tuple(bars[30:-1]), bars[-1][0], width)
+    return Idea(bars[index][0], tuple(bars[index:-1]), bars[-1][0], width)
 
 
 def path(idea, multiplier=1):

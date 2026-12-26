@@ -93,7 +93,8 @@ def test_continuous_replay_and_ex_post_bound():
     report = evaluate({d:(idea,path(idea)) for d in dates}, dates, Scenario(target=76), 1)
     assert report["wins"] == 1 and report["trades"] == 2
     bound = ceiling({d:idea.bars for d in dates}, [("x", dates)], Scenario())
-    assert bound["x"] == dict(windows=1, possible=0, largest=1000)
+    assert bound["x"] == dict(windows=1, possible=0, largest=1000,
+                               timed_possible=0, timed_maximum=1000)
     with pytest.raises(ValueError, match="Source revised"):
         panel(b"wrong")
 
@@ -113,3 +114,27 @@ def test_no_limit_touch_fill_or_reentry_after_freeze():
     acct.settle(day(0), Outcome(-1800, 0, -1800, 1800))
     assert acct.report()["frozen"] and not acct.breached
     assert acct.budget(day(45)) == 0
+
+
+def test_delay_fade_and_recovery_use_only_prior_bars():
+    bars = [(100, 102, 97, 99)] * 14 + [(99, 100, 90, 91)] * 15
+    bars += [(92, 94, 90, 93)] * 31 + [(93, 106, 92, 104)] * 29
+    bars += [(110, 112, 102, 105), (105, 116, 104, 115), (115, 119, 113, 116)] * 2
+    assert setup(bars, "fade").entry == 92
+    assert setup(bars, "timed").entry == 92
+    assert setup(bars, "recovery").entry == 105
+    assert setup(bars, "recovery", 1).entry == 115
+    bars[89] = (100, 101, 80, 84)
+    assert setup(bars, "recovery").entry == 105
+    bars[88] = (96, 98, 91, 92)
+    assert setup(bars, "recovery") is None
+    with pytest.raises(ValueError):
+        setup(bars, "fade", -1)
+
+
+def test_hindsight_bound_respects_times():
+    dates = [day(i) for i in range(10)]
+    bars = [(100, 300, 90, 110)] * 30 + [(100, 110, 90, 100)] * 70
+    result = ceiling({d:bars for d in dates}, [("x", dates)], Scenario())["x"]
+    assert result["possible"] == 1 and result["timed_possible"] == 0
+    assert result["timed_maximum"] == 200
