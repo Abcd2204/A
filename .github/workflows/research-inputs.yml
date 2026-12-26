@@ -4,6 +4,9 @@ on:
     branches: [qf/prop-50k-research]
     paths:
       - 'scripts/cycle_study.py'
+      - 'scripts/futures_catalog.py'
+      - 'experiments/independent-50k-v1.json'
+      - 'tests/test_cycles.py'
       - 'prop/micro_proxy.py'
       - 'prop/cycles.py'
       - 'config/prop/independent-50k-v1.json'
@@ -26,6 +29,17 @@ jobs:
       - run: uv run --frozen python -m pytest tests/test_cycles.py -q
       - name: Run fixed research batch on public bars
         run: uv run --frozen python -m scripts.cycle_study
+      - name: Verify every scenario against the research snapshot
+        run: |
+          uv run --frozen python - <<'PY'
+          import json
+          from pathlib import Path
+          expected = json.loads(Path("experiments/independent-50k-v1.json").read_text())
+          observed = json.loads(Path("var/cycles.json").read_text())
+          if observed != expected:
+              raise SystemExit("Replay changed. Investigate before updating the snapshot.")
+          print("Matched all trials, cohorts, drawdowns, 10-session profits and resampling results.")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: cycle-statistics
