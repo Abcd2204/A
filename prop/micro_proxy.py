@@ -1,0 +1,86 @@
+"""Unlevered notional filter for a one-micro *research proxy* on one-minute NQ bars.
+
+Daily models have no order API. Long only. Bar labels in Eastern local time.
+"""
+from dataclasses import dataclass
+from math import floor, isfinite
+from prop.cycles import Outcome
+
+POINT = 2.0
+TICK = 0.25
+
+
+@dataclass(frozen=True)
+class Idea:
+    entry: float
+    bars: tuple
+    exit: float
+    width: float
+
+
+def setup(bars, rule):
+    """Observation 09:31-09:59. First possible entry 10:01. Skip 10:00."""
+    if rule not in {"opening", "pullback", "filtered", "cash"}:
+        raise ValueError("Unknown rule")
+    if rule == "cash":
+        return None
+    initial = bars[:29]
+    anchor = initial[0][0]
+    last = initial[-1][3]
+    high = max(x[1] for x in initial[:14])
+    low = min(x[2] for x in initial[:14])
+    span = max(x[1] for x in initial) - min(x[2] for x in initial)
+    if span <= 0:
+        return None
+    # Opening strength versus a failed breakdown and recovery above the opening price.
+    if rule == "opening":
+        active = last > high
+    elif rule == "pullback":
+        active = min(x[2] for x in initial[14:]) < low and last > anchor
+    else:
+        # Demand persistent buying across both halves and avoid wide, noisy ranges.
+        active = (last > high and initial[13][3] > anchor and
+                  (last-anchor) / span >= .55 and span <= .008 * anchor)
+    if not active:
+        return None
+    # No profit target caps the upside. Place the initial stop at half opening range.
+    width = max(10, floor(.5 * span / TICK) * TICK)
+    return Idea(bars[30][0], tuple(bars[30:-1]), bars[-1][0], width)
+
+
+def path(idea, multiplier=1):
+    """Return the full path until stop or timed exit. No same-bar trailing updates."""
+    if multiplier not in (1, 2):
+        raise ValueError("Unsupported cost test")
+    entry = idea.entry
+    # $2 round-trip fees plus 2 adverse ticks on both legs at base settings.
+    costs = multiplier * (2 + 4 * TICK * POINT)
+    stop = entry - idea.width
+    best, worst, drop = 0., -costs, costs
+    fill = idea.exit
+    for i, (op, hi, lo, close) in enumerate(idea.bars):
+        if op <= stop:
+            fill = op
+            break
+        # Ambiguous bar order: include the high before the low for drawdown,
+        # but do not move a stop using a high from the same bar.
+        best = max(best, (hi-entry)*POINT-costs)
+        trough = (max(lo,stop)-entry)*POINT-costs
+        worst = min(worst, trough)
+        drop = max(drop, best-trough)
+        if lo <= stop:
+            fill = stop
+            break
+        # Lock in part of an extended move from the next bar onward.
+        if i >= 14 and close >= entry + 2*idea.width:
+            stop = max(stop, min(x[2] for x in idea.bars[i-14:i+1]))
+    pnl = (fill-entry)*POINT-costs
+    return Outcome(pnl, max(pnl,best), min(worst,pnl), max(drop,best-pnl))
+
+
+def allowed(idea, equity, budget, multiplier):
+    if not idea or not all(isfinite(x) and x > 0 for x in
+                           (equity,budget,idea.width,idea.entry)):
+        return False
+    return (idea.entry * POINT <= .95 * equity
+            and idea.width * POINT + 4 * multiplier <= budget)
