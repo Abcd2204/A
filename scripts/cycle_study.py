@@ -25,7 +25,8 @@ GAPS = {"2023-04-05": 102, "2025-08-29": 2}
 PRIMARY = ("2023-07", "2025-01")
 
 
-def panel(raw):
+def panel(raw, *, with_volume=False):
+    """Read pinned sessions. Preserve the original OHLC layout by default."""
     if hashlib.sha256(raw).hexdigest() != HASH:
         raise ValueError("Source revised. Review before research.")
     expected = {}
@@ -56,7 +57,7 @@ def panel(raw):
         if (not all(isfinite(v) and v > 0 for v in items) or not isfinite(vol)
                 or vol <= 0 or min(op,close)<lo or max(op,close)>hi):
             raise ValueError(f"Invalid observation {d} {t}")
-        grouped[d][t] = items
+        grouped[d][t] = (*items, vol) if with_volume else items
     gaps = {str(d):expected[d]-570-len(grouped[d]) for d in expected
             if len(grouped[d]) != expected[d]-570}
     print("COVERAGE",len(expected),len(gaps),json.dumps(list(gaps.items())[:10]))
