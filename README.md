@@ -6,12 +6,16 @@ QuantFlow is a local US equity and ETF research platform with cash-account repla
 
 [Verification record](PROGRESS.md) · [Capital and evidence](RESEARCH_METHODOLOGY.md) · [Data rights and coverage](DATA_LIMITATIONS.md) · [Risk policy](RISK_POLICY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_PLAN.md)
 
+## Independent $50,000 research screen
+
+[The six-month report](docs/independent-50k.md) tests $3,000 in ten sessions with a strict $2,000 trailing drawdown. All six rules failed. It uses a research-only NQ price proxy and one micro unit. No Lucid Trading plan is implied. [Review the saved windows](experiments/independent-50k-v1.json) or run `uv run --frozen python -m scripts.cycle_study` on this research branch after installation. It downloads a pinned public file and never contacts a broker.
+
 ## Start locally
 
 Use a clean checkout on a workstation or dedicated server. Install Git, CPython 3.12, Node.js 24 with npm and [uv](https://docs.astral.sh/uv/). A first install needs network access to PyPI and npm. After setup the demo and tests work offline. Run commands from the repository root. On Windows use x64 Python and install the Microsoft Visual C++ runtime required by XGBoost.
 
 ```sh
-git clone --branch work https://github.com/Abcd2204/A.git QuantFlow
+git clone --branch qf/prop-50k-research https://github.com/Abcd2204/A.git QuantFlow
 cd QuantFlow
 python -m pip install uv==0.12.23
 ```

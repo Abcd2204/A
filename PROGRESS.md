@@ -35,3 +35,16 @@ The [snapshot](experiments/synthetic.json) contains synthetic outcomes only. See
 - Even in the smooth arithmetic scenarios, only HKD 50,000 at 30% annual net reaches the lowest recurring income objective. It fails that objective on first-month liquidation. Do not relax exposure limits to chase the difference.
 
 Production remains blocked pending [the outstanding gates](DEVELOPMENT_PLAN.md). Preserve unsuccessful trials and obtain independent evidence before reconsidering any candidate.
+
+## Independent USD 50,000 cycle study
+
+**NO VALIDATED EDGE.** [Findings and reproduction](docs/independent-50k.md) · [All trials](experiments/independent-50k-v1.json) · [Repeat replay](https://github.com/Abcd2204/A/actions/runs/51940530479)
+
+| Gate | Result | Limits and follow-up |
+|---|---|---|
+| Data | Added the pinned public file check in scripts/futures_catalog.py. The [first replay](https://github.com/Abcd2204/A/actions/runs/51939900793) stopped at 104 missing minutes over two days. scripts/cycle_study.py then excluded all eight affected periods. Five complete six-month periods remain, two disjoint. | NQ bars serve as a price proxy for one micro unit. The provider's roll handling, timestamps, MNQ fills and intraminute drawdown paths are unverified. No 2024 prices used for research. |
+| Rules and simulation | Added config/prop/independent-50k-v1.json, prop/cycles.py and prop/micro_proxy.py. A fixed-dollar intraday peak carries across non-overlapping windows. Entry limits use prior equity. Costs, delayed entry and permanent freezes are tracked. | Independent hypothetical research only. No Lucid product or account rules verified. No execution interface. |
+| Research | [First batch](https://github.com/Abcd2204/A/actions/runs/51940045856) rejected three entries. [Second batch](https://github.com/Abcd2204/A/actions/runs/51940242542) added three alternatives and latency stress. All six failed, even before firm fees. Zero successful cycles in either primary sample for any rule. A separate repeat matched all 19 variants including cash. | Late recovery netted $92 combined, then −$44 at double costs and −$3.50 with delayed entry. Two disjoint samples and reused exploratory data cannot establish a probability of payout. The programme is not economically viable on this evidence. |
+| Verification | Added tests/test_cycles.py and .github/workflows/research-inputs.yml. Sixteen targeted tests passed. [Linux and Windows](https://github.com/Abcd2204/A/actions/runs/51940242530) each passed Ruff, 141 Python tests, the synthetic robustness command, three frontend tests and the build. | GitHub Actions provided execution because the selected Cloud machine was unavailable. Prior Python deprecation warnings persist. npm install reported one critical and one low advisory across the existing dashboard dependency tree. Production reachability is unverified. Triage before deployment. Dashboard dependencies unchanged. |
+
+Do not raise exposure, activate a funded account or buy an evaluation from these results. Preserve the failed trials and keep the final holdout sealed.
