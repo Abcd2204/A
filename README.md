@@ -6,11 +6,13 @@ QuantFlow is a local US equity and ETF research platform with cash-account repla
 
 [Verification record](PROGRESS.md) · [Capital and evidence](RESEARCH_METHODOLOGY.md) · [Data rights and coverage](DATA_LIMITATIONS.md) · [Risk policy](RISK_POLICY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_PLAN.md)
 
-## Next study, Phase 1
+## Multi-contract MNQ and VWAP study
 
-[中文研究計劃](docs/phase1/README.md) · [Model assessment](docs/phase1/models.md) · [Validation protocol](docs/phase1/validation.md) · [References](docs/phase1/references.md)
+[中文回測報告](docs/mnq-vwap-zh-HK.md) · [Historical and bootstrap results](experiments/mnq-vwap-v1.json) · [Trade ledger](experiments/mnq-vwap-v1.csv) · [Diagnostics](experiments/mnq-vwap-review-v1.json) · [Original research plan](docs/phase1/README.md)
 
-This proposal separates futures notional exposure from available funding and planned loss. It limits research to one MNQ contract, treats buying power as unverified and retains cash as the default. The proposed volume-confirmed VWAP recovery test has no new performance results. Prior implementations remain unchanged.
+The volume-confirmed long entry lost $396 with risk-based sizing and $339 with one contract across two separate half-years. Zero of 24 complete ten-session windows reached $3,000. Reject the signal. The account simulation uses NQ minute data and hypothetical MNQ fills. The $125 risk ceiling permits up to five whole contracts under the base assumptions. Account-qualified sizing returns zero without verified capacity. No external execution is enabled.
+
+After setup, run `uv run --frozen python -m scripts.vwap_study` with network access for the pinned public data. The full report and ledger are written under `var/`. The experiment excludes 2024. The earlier one-contract studies and equity account limits remain available unchanged.
 
 ## Regime and trade selection study
 
@@ -27,7 +29,7 @@ The independent research module combines monthly Markov state estimates, trend a
 Use a clean checkout on a workstation or dedicated server. Install Git, CPython 3.12, Node.js 24 with npm and [uv](https://docs.astral.sh/uv/). A first install needs network access to PyPI and npm. After setup the demo and tests work offline. Run commands from the repository root. On Windows use x64 Python and install the Microsoft Visual C++ runtime required by XGBoost.
 
 ```sh
-git clone --branch qf/regime-portfolio-study https://github.com/Abcd2204/A.git QuantFlow
+git clone --branch qf/mnq-vwap-position-sizing https://github.com/Abcd2204/A.git QuantFlow
 cd QuantFlow
 python -m pip install uv==0.12.23
 ```
