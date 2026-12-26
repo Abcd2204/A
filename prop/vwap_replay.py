@@ -129,6 +129,8 @@ def replay(days, tape, policy, events=frozenset(), sample=None, randoms=None, ca
 
 def metrics(row, audit, days, benchmark):
     """Daily close metrics except for maximum drawdown (intraday). No cash interest."""
+    if row["breached"]:
+        return {"status": "terminated", "days_until_breach": row["days"]}
     pnl = np.asarray(row["daily"])
     equity = np.r_[50000., 50000. + pnl.cumsum()]
     r = pnl / equity[:-1]
@@ -166,4 +168,7 @@ def metrics(row, audit, days, benchmark):
         info_ratio=ratio(active.mean()*sqrt(252), active.std(ddof=1)), beta=beta,
         alpha_annual=(r.mean()-beta*rb.mean())*252 if beta is not None else None,
     )
+    if not row["trades"]:
+        for name in ("info_ratio", "alpha_annual", "beta"):
+            values[name] = None
     return {k: round(float(v), 8) if v is not None else None for k, v in values.items()}

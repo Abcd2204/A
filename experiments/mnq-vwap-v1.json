@@ -1,0 +1,612 @@
+{
+  "source_commit": "831c23da1091e97906f25c3d0087b767bfea8735",
+  "description": "Exploratory NQ minute proxy, conditional MNQ quantities. Account funding unverified. Five six-month cohorts plus one separate Sep-Nov diagnostic.",
+  "primary": [
+    "2023-07",
+    "2025-01"
+  ],
+  "cost_per_unit_usd": 4,
+  "draws": 5000,
+  "archive_checks": [
+    "EVENTS cpi unconfirmed HTTPError 403",
+    "EVENTS jobs unconfirmed HTTPError 403",
+    "EVENTS fomc unconfirmed HTTPError 403"
+  ],
+  "historical": {
+    "2023-05": {
+      "cash": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "timed": {"pnl":-702,"trades":52,"contracts":67,"worst_dd":1222.5,"wins":0,"best_cycle":412.5,"breached":false,"frozen":false},
+      "recovery": {"pnl":887,"trades":19,"contracts":32,"worst_dd":528,"wins":0,"best_cycle":546.5,"breached":false,"frozen":false},
+      "legacy": {"pnl":-257.5,"trades":9,"contracts":9,"worst_dd":455.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "unverified": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "impact": {"pnl":-400.5,"trades":9,"contracts":12,"worst_dd":514.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "no_events": {"pnl":-392.5,"trades":9,"contracts":12,"worst_dd":512.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "single_raw_base": {"pnl":-657,"trades":30,"contracts":30,"worst_dd":806,"wins":0,"best_cycle":68.5,"breached":false,"frozen":false},
+      "single_raw_double": {"pnl":-777,"trades":30,"contracts":30,"worst_dd":894,"wins":0,"best_cycle":52.5,"breached":false,"frozen":false},
+      "single_raw_late": {"pnl":-273,"trades":30,"contracts":30,"worst_dd":588.5,"wins":0,"best_cycle":101,"breached":false,"frozen":false},
+      "single_raw_both": {"pnl":-393,"trades":30,"contracts":30,"worst_dd":668.5,"wins":0,"best_cycle":81,"breached":false,"frozen":false},
+      "single_low_base": {"pnl":-319,"trades":18,"contracts":18,"worst_dd":577.5,"wins":0,"best_cycle":110.5,"breached":false,"frozen":false},
+      "single_low_double": {"pnl":-391,"trades":18,"contracts":18,"worst_dd":605.5,"wins":0,"best_cycle":98.5,"breached":false,"frozen":false},
+      "single_low_late": {"pnl":-94,"trades":18,"contracts":18,"worst_dd":516,"wins":0,"best_cycle":113,"breached":false,"frozen":false},
+      "single_low_both": {"pnl":-166,"trades":18,"contracts":18,"worst_dd":540,"wins":0,"best_cycle":101,"breached":false,"frozen":false},
+      "single_main_base": {"pnl":-257.5,"trades":9,"contracts":9,"worst_dd":455.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "single_main_double": {"pnl":-293.5,"trades":9,"contracts":9,"worst_dd":473.5,"wins":0,"best_cycle":169.5,"breached":false,"frozen":false},
+      "single_main_late": {"pnl":-231.5,"trades":9,"contracts":9,"worst_dd":450.5,"wins":0,"best_cycle":185.5,"breached":false,"frozen":false},
+      "single_main_both": {"pnl":-267.5,"trades":9,"contracts":9,"worst_dd":466.5,"wins":0,"best_cycle":181.5,"breached":false,"frozen":false},
+      "single_high_base": {"pnl":48.5,"trades":2,"contracts":2,"worst_dd":101,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "single_high_double": {"pnl":40.5,"trades":2,"contracts":2,"worst_dd":105,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "single_high_late": {"pnl":62.5,"trades":2,"contracts":2,"worst_dd":79.5,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "single_high_both": {"pnl":54.5,"trades":2,"contracts":2,"worst_dd":84,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false},
+      "adaptive_raw_base": {"pnl":-833,"trades":30,"contracts":49,"worst_dd":883,"wins":0,"best_cycle":134.5,"breached":false,"frozen":false},
+      "adaptive_raw_double": {"pnl":-1021.5,"trades":30,"contracts":43,"worst_dd":1071.5,"wins":0,"best_cycle":73,"breached":false,"frozen":false},
+      "adaptive_raw_late": {"pnl":-314.5,"trades":30,"contracts":49,"worst_dd":576,"wins":0,"best_cycle":288,"breached":false,"frozen":false},
+      "adaptive_raw_both": {"pnl":-602,"trades":30,"contracts":44,"worst_dd":776,"wins":0,"best_cycle":272,"breached":false,"frozen":false},
+      "adaptive_low_base": {"pnl":-410,"trades":18,"contracts":29,"worst_dd":747.5,"wins":0,"best_cycle":218.5,"breached":false,"frozen":false},
+      "adaptive_low_double": {"pnl":-549.5,"trades":18,"contracts":25,"worst_dd":783.5,"wins":0,"best_cycle":130,"breached":false,"frozen":false},
+      "adaptive_low_late": {"pnl":-204.5,"trades":18,"contracts":29,"worst_dd":636,"wins":0,"best_cycle":209.5,"breached":false,"frozen":false},
+      "adaptive_low_both": {"pnl":-334.5,"trades":18,"contracts":25,"worst_dd":664,"wins":0,"best_cycle":110,"breached":false,"frozen":false},
+      "adaptive_main_base": {"pnl":-392.5,"trades":9,"contracts":12,"worst_dd":512.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "adaptive_main_double": {"pnl":-397.5,"trades":9,"contracts":11,"worst_dd":534.5,"wins":0,"best_cycle":169.5,"breached":false,"frozen":false},
+      "adaptive_main_late": {"pnl":-366.5,"trades":9,"contracts":12,"worst_dd":507.5,"wins":0,"best_cycle":185.5,"breached":false,"frozen":false},
+      "adaptive_main_both": {"pnl":-371.5,"trades":9,"contracts":11,"worst_dd":527.5,"wins":0,"best_cycle":181.5,"breached":false,"frozen":false},
+      "adaptive_high_base": {"pnl":-29.5,"trades":2,"contracts":4,"worst_dd":201,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "adaptive_high_double": {"pnl":-2.5,"trades":2,"contracts":3,"worst_dd":155,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "adaptive_high_late": {"pnl":-15.5,"trades":2,"contracts":4,"worst_dd":161.5,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "adaptive_high_both": {"pnl":11.5,"trades":2,"contracts":3,"worst_dd":127,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false}
+    },
+    "2023-06": {
+      "cash": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "timed": {"pnl":-1008,"trades":38,"contracts":42,"worst_dd":1359,"wins":0,"best_cycle":177.5,"breached":false,"frozen":false},
+      "recovery": {"pnl":380.5,"trades":20,"contracts":34,"worst_dd":440.5,"wins":0,"best_cycle":546.5,"breached":false,"frozen":false},
+      "legacy": {"pnl":-218.5,"trades":8,"contracts":8,"worst_dd":455.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "unverified": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "impact": {"pnl":-277.5,"trades":8,"contracts":9,"worst_dd":514.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "no_events": {"pnl":-275.5,"trades":8,"contracts":9,"worst_dd":512.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "single_raw_base": {"pnl":-872,"trades":31,"contracts":31,"worst_dd":1050.5,"wins":0,"best_cycle":85,"breached":false,"frozen":false},
+      "single_raw_double": {"pnl":-996,"trades":31,"contracts":31,"worst_dd":1162.5,"wins":0,"best_cycle":69,"breached":false,"frozen":false},
+      "single_raw_late": {"pnl":-490.5,"trades":31,"contracts":31,"worst_dd":735.5,"wins":0,"best_cycle":151.5,"breached":false,"frozen":false},
+      "single_raw_both": {"pnl":-614.5,"trades":31,"contracts":31,"worst_dd":847.5,"wins":0,"best_cycle":135.5,"breached":false,"frozen":false},
+      "single_low_base": {"pnl":-291,"trades":16,"contracts":16,"worst_dd":628.5,"wins":0,"best_cycle":160,"breached":false,"frozen":false},
+      "single_low_double": {"pnl":-355,"trades":16,"contracts":16,"worst_dd":660.5,"wins":0,"best_cycle":156,"breached":false,"frozen":false},
+      "single_low_late": {"pnl":-68,"trades":16,"contracts":16,"worst_dd":516,"wins":0,"best_cycle":150,"breached":false,"frozen":false},
+      "single_low_both": {"pnl":-132,"trades":16,"contracts":16,"worst_dd":540,"wins":0,"best_cycle":146,"breached":false,"frozen":false},
+      "single_main_base": {"pnl":-218.5,"trades":8,"contracts":8,"worst_dd":455.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "single_main_double": {"pnl":-250.5,"trades":8,"contracts":8,"worst_dd":473.5,"wins":0,"best_cycle":169.5,"breached":false,"frozen":false},
+      "single_main_late": {"pnl":-192.5,"trades":8,"contracts":8,"worst_dd":450.5,"wins":0,"best_cycle":185.5,"breached":false,"frozen":false},
+      "single_main_both": {"pnl":-224.5,"trades":8,"contracts":8,"worst_dd":466.5,"wins":0,"best_cycle":181.5,"breached":false,"frozen":false},
+      "single_high_base": {"pnl":87.5,"trades":1,"contracts":1,"worst_dd":79.5,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "single_high_double": {"pnl":83.5,"trades":1,"contracts":1,"worst_dd":79.5,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "single_high_late": {"pnl":101.5,"trades":1,"contracts":1,"worst_dd":79.5,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "single_high_both": {"pnl":97.5,"trades":1,"contracts":1,"worst_dd":79.5,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false},
+      "adaptive_raw_base": {"pnl":-986.5,"trades":31,"contracts":47,"worst_dd":1220.5,"wins":0,"best_cycle":154.5,"breached":false,"frozen":false},
+      "adaptive_raw_double": {"pnl":-1098.5,"trades":30,"contracts":40,"worst_dd":1265,"wins":0,"best_cycle":138.5,"breached":false,"frozen":false},
+      "adaptive_raw_late": {"pnl":-576.5,"trades":31,"contracts":49,"worst_dd":920.5,"wins":0,"best_cycle":174,"breached":false,"frozen":false},
+      "adaptive_raw_both": {"pnl":-836.5,"trades":31,"contracts":45,"worst_dd":1069.5,"wins":0,"best_cycle":150,"breached":false,"frozen":false},
+      "adaptive_low_base": {"pnl":-315,"trades":16,"contracts":24,"worst_dd":849.5,"wins":0,"best_cycle":320,"breached":false,"frozen":false},
+      "adaptive_low_double": {"pnl":-471,"trades":16,"contracts":22,"worst_dd":893.5,"wins":0,"best_cycle":312,"breached":false,"frozen":false},
+      "adaptive_low_late": {"pnl":-113.5,"trades":16,"contracts":24,"worst_dd":636,"wins":0,"best_cycle":300,"breached":false,"frozen":false},
+      "adaptive_low_both": {"pnl":-258,"trades":16,"contracts":22,"worst_dd":675,"wins":0,"best_cycle":292,"breached":false,"frozen":false},
+      "adaptive_main_base": {"pnl":-275.5,"trades":8,"contracts":9,"worst_dd":512.5,"wins":0,"best_cycle":173.5,"breached":false,"frozen":false},
+      "adaptive_main_double": {"pnl":-311.5,"trades":8,"contracts":9,"worst_dd":534.5,"wins":0,"best_cycle":169.5,"breached":false,"frozen":false},
+      "adaptive_main_late": {"pnl":-249.5,"trades":8,"contracts":9,"worst_dd":507.5,"wins":0,"best_cycle":185.5,"breached":false,"frozen":false},
+      "adaptive_main_both": {"pnl":-285.5,"trades":8,"contracts":9,"worst_dd":527.5,"wins":0,"best_cycle":181.5,"breached":false,"frozen":false},
+      "adaptive_high_base": {"pnl":87.5,"trades":1,"contracts":1,"worst_dd":79.5,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "adaptive_high_double": {"pnl":83.5,"trades":1,"contracts":1,"worst_dd":79.5,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "adaptive_high_late": {"pnl":101.5,"trades":1,"contracts":1,"worst_dd":79.5,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "adaptive_high_both": {"pnl":97.5,"trades":1,"contracts":1,"worst_dd":79.5,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false}
+    },
+    "2023-07": {
+      "cash": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "timed": {"pnl":-1296.5,"trades":42,"contracts":44,"worst_dd":1385.5,"wins":0,"best_cycle":64,"breached":false,"frozen":false},
+      "recovery": {"pnl":284,"trades":20,"contracts":36,"worst_dd":660,"wins":0,"best_cycle":240,"breached":false,"frozen":false},
+      "legacy": {"pnl":-339,"trades":8,"contracts":8,"worst_dd":520.5,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "unverified": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "impact": {"pnl":-398,"trades":8,"contracts":9,"worst_dd":579.5,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "no_events": {"pnl":-396,"trades":8,"contracts":9,"worst_dd":577.5,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "single_raw_base": {"pnl":-974.5,"trades":28,"contracts":28,"worst_dd":1026.5,"wins":0,"best_cycle":119.5,"breached":false,"frozen":false},
+      "single_raw_double": {"pnl":-1086.5,"trades":28,"contracts":28,"worst_dd":1110.5,"wins":0,"best_cycle":115.5,"breached":false,"frozen":false},
+      "single_raw_late": {"pnl":-660,"trades":30,"contracts":30,"worst_dd":833.5,"wins":0,"best_cycle":219,"breached":false,"frozen":false},
+      "single_raw_both": {"pnl":-780,"trades":30,"contracts":30,"worst_dd":921.5,"wins":0,"best_cycle":215,"breached":false,"frozen":false},
+      "single_low_base": {"pnl":-313.5,"trades":15,"contracts":15,"worst_dd":693.5,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "single_low_double": {"pnl":-373.5,"trades":15,"contracts":15,"worst_dd":729.5,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "single_low_late": {"pnl":-84.5,"trades":15,"contracts":15,"worst_dd":516,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "single_low_both": {"pnl":-144.5,"trades":15,"contracts":15,"worst_dd":540,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false},
+      "single_main_base": {"pnl":-339,"trades":8,"contracts":8,"worst_dd":520.5,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "single_main_double": {"pnl":-371,"trades":8,"contracts":8,"worst_dd":540.5,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "single_main_late": {"pnl":-316.5,"trades":8,"contracts":8,"worst_dd":507,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "single_main_both": {"pnl":-348.5,"trades":8,"contracts":8,"worst_dd":527,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false},
+      "single_high_base": {"pnl":140.5,"trades":2,"contracts":2,"worst_dd":146,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "single_high_double": {"pnl":132.5,"trades":2,"contracts":2,"worst_dd":146,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "single_high_late": {"pnl":163,"trades":2,"contracts":2,"worst_dd":146,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "single_high_both": {"pnl":155,"trades":2,"contracts":2,"worst_dd":146,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false},
+      "adaptive_raw_base": {"pnl":-1036,"trades":28,"contracts":41,"worst_dd":1247,"wins":0,"best_cycle":239,"breached":false,"frozen":false},
+      "adaptive_raw_double": {"pnl":-1180,"trades":27,"contracts":38,"worst_dd":1231,"wins":0,"best_cycle":231,"breached":false,"frozen":false},
+      "adaptive_raw_late": {"pnl":-755.5,"trades":30,"contracts":46,"worst_dd":1048.5,"wins":0,"best_cycle":438,"breached":false,"frozen":false},
+      "adaptive_raw_both": {"pnl":-1015.5,"trades":29,"contracts":42,"worst_dd":1049,"wins":0,"best_cycle":430,"breached":false,"frozen":false},
+      "adaptive_low_base": {"pnl":-275,"trades":15,"contracts":22,"worst_dd":914.5,"wins":0,"best_cycle":240.5,"breached":false,"frozen":false},
+      "adaptive_low_double": {"pnl":-467,"trades":15,"contracts":21,"worst_dd":962.5,"wins":0,"best_cycle":228.5,"breached":false,"frozen":false},
+      "adaptive_low_late": {"pnl":-58,"trades":15,"contracts":22,"worst_dd":687.5,"wins":0,"best_cycle":220.5,"breached":false,"frozen":false},
+      "adaptive_low_both": {"pnl":-238.5,"trades":15,"contracts":21,"worst_dd":735.5,"wins":0,"best_cycle":208.5,"breached":false,"frozen":false},
+      "adaptive_main_base": {"pnl":-396,"trades":8,"contracts":9,"worst_dd":577.5,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "adaptive_main_double": {"pnl":-432,"trades":8,"contracts":9,"worst_dd":601.5,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "adaptive_main_late": {"pnl":-373.5,"trades":8,"contracts":9,"worst_dd":564,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "adaptive_main_both": {"pnl":-409.5,"trades":8,"contracts":9,"worst_dd":588,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false},
+      "adaptive_high_base": {"pnl":140.5,"trades":2,"contracts":2,"worst_dd":146,"wins":0,"best_cycle":87.5,"breached":false,"frozen":false},
+      "adaptive_high_double": {"pnl":132.5,"trades":2,"contracts":2,"worst_dd":146,"wins":0,"best_cycle":83.5,"breached":false,"frozen":false},
+      "adaptive_high_late": {"pnl":163,"trades":2,"contracts":2,"worst_dd":146,"wins":0,"best_cycle":101.5,"breached":false,"frozen":false},
+      "adaptive_high_both": {"pnl":155,"trades":2,"contracts":2,"worst_dd":146,"wins":0,"best_cycle":97.5,"breached":false,"frozen":false}
+    },
+    "2025-01": {
+      "cash": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "timed": {"pnl":-1045,"trades":16,"contracts":18,"worst_dd":1050.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "recovery": {"pnl":-294.5,"trades":14,"contracts":20,"worst_dd":717,"wins":0,"best_cycle":144.5,"breached":false,"frozen":false},
+      "legacy": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "unverified": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "impact": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "no_events": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_raw_base": {"pnl":-567.5,"trades":18,"contracts":18,"worst_dd":913.5,"wins":0,"best_cycle":251,"breached":false,"frozen":false},
+      "single_raw_double": {"pnl":-639.5,"trades":18,"contracts":18,"worst_dd":973.5,"wins":0,"best_cycle":235,"breached":false,"frozen":false},
+      "single_raw_late": {"pnl":-592,"trades":18,"contracts":18,"worst_dd":931.5,"wins":0,"best_cycle":241.5,"breached":false,"frozen":false},
+      "single_raw_both": {"pnl":-664,"trades":18,"contracts":18,"worst_dd":991.5,"wins":0,"best_cycle":225.5,"breached":false,"frozen":false},
+      "single_low_base": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_double": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_late": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_both": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_base": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_double": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_late": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_both": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_base": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_double": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_late": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_both": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_raw_base": {"pnl":-707.5,"trades":17,"contracts":23,"worst_dd":1053.5,"wins":0,"best_cycle":177,"breached":false,"frozen":false},
+      "adaptive_raw_double": {"pnl":-799.5,"trades":17,"contracts":23,"worst_dd":1133.5,"wins":0,"best_cycle":153,"breached":false,"frozen":false},
+      "adaptive_raw_late": {"pnl":-732,"trades":17,"contracts":23,"worst_dd":1071.5,"wins":0,"best_cycle":167.5,"breached":false,"frozen":false},
+      "adaptive_raw_both": {"pnl":-824,"trades":17,"contracts":23,"worst_dd":1151.5,"wins":0,"best_cycle":143.5,"breached":false,"frozen":false},
+      "adaptive_low_base": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_double": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_late": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_both": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_base": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_double": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_late": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_both": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_base": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_double": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_late": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_both": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false}
+    },
+    "2025-02": {
+      "cash": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "timed": {"pnl":154,"trades":57,"contracts":62,"worst_dd":758.5,"wins":0,"best_cycle":453.5,"breached":false,"frozen":false},
+      "recovery": {"pnl":-172,"trades":13,"contracts":19,"worst_dd":717,"wins":0,"best_cycle":144.5,"breached":false,"frozen":false},
+      "legacy": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "unverified": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "impact": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "no_events": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_raw_base": {"pnl":-533,"trades":22,"contracts":22,"worst_dd":1025.5,"wins":0,"best_cycle":251,"breached":false,"frozen":false},
+      "single_raw_double": {"pnl":-621,"trades":22,"contracts":22,"worst_dd":1093.5,"wins":0,"best_cycle":235,"breached":false,"frozen":false},
+      "single_raw_late": {"pnl":-687.5,"trades":22,"contracts":22,"worst_dd":1064.5,"wins":0,"best_cycle":241.5,"breached":false,"frozen":false},
+      "single_raw_both": {"pnl":-775.5,"trades":22,"contracts":22,"worst_dd":1136.5,"wins":0,"best_cycle":225.5,"breached":false,"frozen":false},
+      "single_low_base": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_double": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_late": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":67,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_both": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":71,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_base": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_double": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_late": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":67,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_both": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":71,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_base": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_double": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_late": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":67,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_both": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":71,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_raw_base": {"pnl":-577.5,"trades":20,"contracts":31,"worst_dd":1098.5,"wins":0,"best_cycle":236,"breached":false,"frozen":false},
+      "adaptive_raw_double": {"pnl":-740.5,"trades":20,"contracts":27,"worst_dd":1182.5,"wins":0,"best_cycle":153,"breached":false,"frozen":false},
+      "adaptive_raw_late": {"pnl":-787,"trades":20,"contracts":27,"worst_dd":1137.5,"wins":0,"best_cycle":167.5,"breached":false,"frozen":false},
+      "adaptive_raw_both": {"pnl":-895,"trades":20,"contracts":27,"worst_dd":1225.5,"wins":0,"best_cycle":143.5,"breached":false,"frozen":false},
+      "adaptive_low_base": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_double": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_late": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":67,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_both": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":71,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_base": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_double": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_late": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":67,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_both": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":71,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_base": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_double": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":88.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_late": {"pnl":-67,"trades":1,"contracts":1,"worst_dd":67,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_both": {"pnl":-71,"trades":1,"contracts":1,"worst_dd":71,"wins":0,"best_cycle":0,"breached":false,"frozen":false}
+    },
+    "2025-09_short": {
+      "cash": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "timed": {"pnl":-99,"trades":37,"contracts":39,"worst_dd":913.5,"wins":0,"best_cycle":292,"breached":false,"frozen":false},
+      "recovery": {"pnl":-56,"trades":9,"contracts":11,"worst_dd":667,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "legacy": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "unverified": {"pnl":0,"trades":0,"contracts":0,"worst_dd":0,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "impact": {"pnl":-169,"trades":2,"contracts":2,"worst_dd":187,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "no_events": {"pnl":-169,"trades":2,"contracts":2,"worst_dd":187,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_raw_base": {"pnl":-139,"trades":8,"contracts":8,"worst_dd":528.5,"wins":0,"best_cycle":114,"breached":false,"frozen":false},
+      "single_raw_double": {"pnl":-171,"trades":8,"contracts":8,"worst_dd":552.5,"wins":0,"best_cycle":110,"breached":false,"frozen":false},
+      "single_raw_late": {"pnl":-91,"trades":8,"contracts":8,"worst_dd":447.5,"wins":0,"best_cycle":93,"breached":false,"frozen":false},
+      "single_raw_both": {"pnl":-123,"trades":8,"contracts":8,"worst_dd":471.5,"wins":0,"best_cycle":89,"breached":false,"frozen":false},
+      "single_low_base": {"pnl":-347,"trades":4,"contracts":4,"worst_dd":438,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_double": {"pnl":-363,"trades":4,"contracts":4,"worst_dd":450,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_late": {"pnl":-253,"trades":4,"contracts":4,"worst_dd":388,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_low_both": {"pnl":-269,"trades":4,"contracts":4,"worst_dd":400,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_base": {"pnl":-169,"trades":2,"contracts":2,"worst_dd":187,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_double": {"pnl":-177,"trades":2,"contracts":2,"worst_dd":191,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_late": {"pnl":-169,"trades":2,"contracts":2,"worst_dd":184.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_main_both": {"pnl":-177,"trades":2,"contracts":2,"worst_dd":188.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_base": {"pnl":-87.5,"trades":1,"contracts":1,"worst_dd":105.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_double": {"pnl":-91.5,"trades":1,"contracts":1,"worst_dd":105.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_late": {"pnl":-87.5,"trades":1,"contracts":1,"worst_dd":103,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "single_high_both": {"pnl":-91.5,"trades":1,"contracts":1,"worst_dd":103,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_raw_base": {"pnl":-45.5,"trades":8,"contracts":9,"worst_dd":603,"wins":0,"best_cycle":114,"breached":false,"frozen":false},
+      "adaptive_raw_double": {"pnl":-81.5,"trades":8,"contracts":9,"worst_dd":627,"wins":0,"best_cycle":110,"breached":false,"frozen":false},
+      "adaptive_raw_late": {"pnl":-16.5,"trades":8,"contracts":9,"worst_dd":529,"wins":0,"best_cycle":93,"breached":false,"frozen":false},
+      "adaptive_raw_both": {"pnl":-52.5,"trades":8,"contracts":9,"worst_dd":553,"wins":0,"best_cycle":89,"breached":false,"frozen":false},
+      "adaptive_low_base": {"pnl":-347,"trades":4,"contracts":4,"worst_dd":438,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_double": {"pnl":-363,"trades":4,"contracts":4,"worst_dd":450,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_late": {"pnl":-253,"trades":4,"contracts":4,"worst_dd":388,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_low_both": {"pnl":-269,"trades":4,"contracts":4,"worst_dd":400,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_base": {"pnl":-169,"trades":2,"contracts":2,"worst_dd":187,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_double": {"pnl":-177,"trades":2,"contracts":2,"worst_dd":191,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_late": {"pnl":-169,"trades":2,"contracts":2,"worst_dd":184.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_main_both": {"pnl":-177,"trades":2,"contracts":2,"worst_dd":188.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_base": {"pnl":-87.5,"trades":1,"contracts":1,"worst_dd":105.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_double": {"pnl":-91.5,"trades":1,"contracts":1,"worst_dd":105.5,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_late": {"pnl":-87.5,"trades":1,"contracts":1,"worst_dd":103,"wins":0,"best_cycle":0,"breached":false,"frozen":false},
+      "adaptive_high_both": {"pnl":-91.5,"trades":1,"contracts":1,"worst_dd":103,"wins":0,"best_cycle":0,"breached":false,"frozen":false}
+    }
+  },
+  "simulation": {
+    "5": {
+      "2023-07": {
+        "adaptive_main_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 4609,
+          "pnl_p05_p50_p95": [
+            -935,
+            -387.25,
+            55.55
+          ],
+          "dd_p95": 1007
+        },
+        "adaptive_raw_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 1,
+          "loss": 4893,
+          "pnl_p05_p50_p95": [
+            -1344.55,
+            -971.5,
+            -260.25
+          ],
+          "dd_p95": 1459.03
+        },
+        "single_main_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 4551,
+          "pnl_p05_p50_p95": [
+            -809.58,
+            -338,
+            63.5
+          ],
+          "dd_p95": 882.5
+        }
+      },
+      "2025-01": {
+        "adaptive_main_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 0,
+          "pnl_p05_p50_p95": [
+            0,
+            0,
+            0
+          ],
+          "dd_p95": 0
+        },
+        "adaptive_raw_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 4890,
+          "pnl_p05_p50_p95": [
+            -1134.5,
+            -877.75,
+            -183.95
+          ],
+          "dd_p95": 1230.53
+        },
+        "single_main_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 0,
+          "pnl_p05_p50_p95": [
+            0,
+            0,
+            0
+          ],
+          "dd_p95": 0
+        }
+      }
+    },
+    "10": {
+      "2023-07": {
+        "adaptive_main_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 4601,
+          "pnl_p05_p50_p95": [
+            -978.02,
+            -414,
+            55.5
+          ],
+          "dd_p95": 1028.53
+        },
+        "adaptive_raw_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 11,
+          "loss": 4942,
+          "pnl_p05_p50_p95": [
+            -1371.02,
+            -981.75,
+            -303.92
+          ],
+          "dd_p95": 1505.03
+        },
+        "single_main_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 4555,
+          "pnl_p05_p50_p95": [
+            -847.58,
+            -353.5,
+            60.5
+          ],
+          "dd_p95": 928.5
+        },
+        "adaptive_main_double": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 4672,
+          "pnl_p05_p50_p95": [
+            -1006.5,
+            -451,
+            34.18
+          ],
+          "dd_p95": 1047
+        },
+        "adaptive_raw_double": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 11,
+          "loss": 4979,
+          "pnl_p05_p50_p95": [
+            -1432.02,
+            -1058.5,
+            -543.42
+          ],
+          "dd_p95": 1561.5
+        },
+        "adaptive_low_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 3632,
+          "pnl_p05_p50_p95": [
+            -1047.5,
+            -283.75,
+            480.05
+          ],
+          "dd_p95": 1152
+        },
+        "adaptive_high_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 0,
+          "pnl_p05_p50_p95": [
+            0,
+            140.5,
+            315.5
+          ],
+          "dd_p95": 146
+        }
+      },
+      "2025-01": {
+        "adaptive_main_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 0,
+          "pnl_p05_p50_p95": [
+            0,
+            0,
+            0
+          ],
+          "dd_p95": 0
+        },
+        "adaptive_raw_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 4954,
+          "pnl_p05_p50_p95": [
+            -1145.03,
+            -904.25,
+            -302
+          ],
+          "dd_p95": 1238.53
+        },
+        "single_main_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 0,
+          "pnl_p05_p50_p95": [
+            0,
+            0,
+            0
+          ],
+          "dd_p95": 0
+        },
+        "adaptive_main_double": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 0,
+          "pnl_p05_p50_p95": [
+            0,
+            0,
+            0
+          ],
+          "dd_p95": 0
+        },
+        "adaptive_raw_double": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 4983,
+          "pnl_p05_p50_p95": [
+            -1190.53,
+            -964.5,
+            -418.97
+          ],
+          "dd_p95": 1274.03
+        },
+        "adaptive_low_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 0,
+          "pnl_p05_p50_p95": [
+            0,
+            0,
+            0
+          ],
+          "dd_p95": 0
+        },
+        "adaptive_high_base": {
+          "one_or_more": 0,
+          "eight_or_more": 0,
+          "ten_or_more": 0,
+          "breach": 0,
+          "freeze": 0,
+          "loss": 0,
+          "pnl_p05_p50_p95": [
+            0,
+            0,
+            0
+          ],
+          "dd_p95": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "5": {
+      "vs_price_only": [
+        -260.01,
+        236.99,
+        1321,
+        2159,
+        2360.53
+      ],
+      "vs_one": [
+        -228,
+        -171,
+        -57,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "vs_price_only": [
+        -19.52,
+        313.98,
+        1358.25,
+        2191.54,
+        2391.03
+      ],
+      "vs_one": [
+        -228,
+        -171,
+        -57,
+        0,
+        3
+      ],
+      "vs_price_double": [
+        208.43,
+        538.4,
+        1493.5,
+        2278.52,
+        2498.52
+      ],
+      "low_vs_price": [
+        142.5,
+        544.45,
+        1489,
+        2307.51,
+        2544.55
+      ],
+      "high_vs_price": [
+        605.48,
+        992.4,
+        1953.75,
+        2595,
+        2777
+      ]
+    }
+  }
+}

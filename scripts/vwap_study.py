@@ -1,12 +1,14 @@
 """Fixed VWAP signal, funding and quantity comparisons. Never contacts an account."""
 import csv
 import json
-from dataclasses import asdict
+from collections import defaultdict
+from dataclasses import asdict, replace
 from datetime import date
 from pathlib import Path
 
 import numpy as np
 
+from prop.mnq_risk import size
 from prop.regime_risk import block_indices
 from prop.vwap_reclaim import prepare
 from prop.vwap_replay import Policy, replay, metrics
@@ -41,11 +43,47 @@ def plans():
 def ceilings(tape):
     """For each cohort calculate ex-post bounds for complete fixed windows."""
     n = len(tape) // 10
-    groups = np.array([s.bounds for s in tape[:10*n]]).reshape(n, 10, 3).sum(axis=1)
+    names = ("single", "adaptive", "main", "single_late", "adaptive_late", "main_late")
+    groups = np.array([s.bounds for s in tape[:10*n]]).reshape(n, 10, len(names)).sum(axis=1)
     return {
         label: {"possible": int((v >= 3000).sum()), "upper": v.tolist()}
-        for label, v in zip(("single", "adaptive", "main"), groups.T, strict=True)
+        for label, v in zip(names, groups.T, strict=True)
     }
+
+
+def matched_control(days, tape):
+    """Retrospective placebo only. Match accepted counts by hour and nominal risk bucket."""
+    groups = defaultdict(list)
+    for i, session in enumerate(tape):
+        t = session.reclaim
+        if t is not None and t.trigger.relative is not None:
+            units = size(t.trigger.width, 125., mode="adaptive")
+            if units:
+                groups[t.trigger.slot, units].append(i)
+    plan = []
+    for indices in groups.values():
+        n = sum(tape[i].reclaim.trigger.relative >= 1.25 for i in indices)
+        if n:
+            plan.append((indices, n))
+    if not plan:
+        return {"status": "no eligible candidates"}
+    rng = np.random.default_rng(912)
+    control = Policy(threshold=0.)
+    empty = [replace(s, reclaim=None) for s in tape]
+    pnls, counts, lots = [], [], []
+    for _ in range(1000):
+        shuffled = list(empty)
+        for indices, n in plan:
+            for i in rng.choice(indices, n, replace=False):
+                shuffled[i] = tape[i]
+        row, _ = replay(days, shuffled, control)
+        pnls.append(row["pnl"])
+        counts.append(row["trades"])
+        lots.append(row["contracts"])
+    return {"status": "retrospective", "realizations": len(pnls),
+            "pnl_p025_p50_p975": np.percentile(pnls, [2.5,50,97.5]).round(2).tolist(),
+            "median_trades": float(np.median(counts)), "median_lots": float(np.median(lots)),
+            "distinct_pnl": len(set(pnls))}
 
 
 def random_control(days, tape):
@@ -56,7 +94,7 @@ def random_control(days, tape):
         pnl.append(row["pnl"])
         count.append(row["trades"])
     return {"realizations": len(pnl), "pnl_p025_p50_p975": np.percentile(pnl, [2.5,50,97.5]).tolist(),
-            "median_trades": float(np.median(count))}
+            "median_trades": float(np.median(count)), "matched": matched_control(days, tape)}
 
 
 def compare(tapes, trials, width):
@@ -127,6 +165,12 @@ def run(data):
         for name, row in rows.items():
             row["metrics"] = metrics(row, trades[name], days, rows["timed"]["daily"])
         report["historical"][k] = rows
+        if k in PRIMARY:
+            for day, session in zip(days, tape, strict=True):
+                ticket = session.reclaim
+                if ticket and ticket.trigger.relative is not None and ticket.trigger.relative >= 1.25:
+                    print("QUALIFIED", k, day, ticket.trigger.width,
+                          size(ticket.trigger.width, 125., mode="adaptive"))
         report["volume_comparison"][k] = overlap(rows)
         if k in PRIMARY:
             report["random"][k] = random_control(days, tape)

@@ -10,6 +10,8 @@ on:
       - 'scripts/verify_release_days.py'
       - 'tests/test_vwap.py'
       - 'config/prop/macro-days-v1.json'
+      - 'experiments/mnq-vwap-v1.json'
+      - 'experiments/mnq-vwap-v1.csv'
       - '.github/workflows/vwap.yml'
 permissions:
   contents: read
@@ -28,10 +30,26 @@ jobs:
       - run: uv sync --frozen
       - run: uv run --frozen ruff check prop scripts tests/test_vwap.py
       - run: uv run --frozen python -m pytest -q tests/test_vwap.py tests/test_cycles.py tests/test_regime.py
-      - name: Check optional event-day archive links
-        run: uv run --frozen python -m scripts.verify_release_days
       - name: Replay all sizing and signal controls
         run: uv run --frozen python -m scripts.vwap_study
+      - name: Reconcile historical summaries, stress samples and trade ledger
+        run: |
+          uv run --frozen python - <<'PY'
+          from pathlib import Path
+          import json
+          ref = json.loads(Path("experiments/mnq-vwap-v1.json").read_text())
+          cur = json.loads(Path("var/vwap_study.json").read_text())
+          for period, policies in ref["historical"].items():
+              for policy, expected in policies.items():
+                  actual = cur["historical"][period][policy]
+                  if any(actual[key] != value for key, value in expected.items()):
+                      raise ValueError((period, policy))
+          for width in ("5", "10"):
+              assert cur["bootstrap_" + width]["counts"] == ref["simulation"][width]
+              assert cur["bootstrap_" + width]["paired_ranges"] == ref["paired"][width]
+          assert Path("var/vwap_trades.csv").read_text() == Path("experiments/mnq-vwap-v1.csv").read_text()
+          print("Matched all historical summaries, paired distributions and trades.")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: mnq-conditional-study

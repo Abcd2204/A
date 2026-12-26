@@ -88,12 +88,12 @@ def price_ticket(ohlc, trigger):
     return Ticket(trigger, fills)
 
 
-def upside(bars, options, mode):
+def upside(bars, options, mode, delay=0):
     """Gross hindsight upper bound only. No stop enforcement or fees on exits."""
     gains = [0.]
     for signal in options:
         qty = size(signal.width, 125., mode=mode)
-        i = signal.slot
+        i = signal.slot + delay
         gains.append(qty * POINT * (max(x[1] for x in bars[i:]) - bars[i][0]))
     return max(gains)
 
@@ -129,8 +129,12 @@ def prepare(data):
         old = setup(ohlc, "recovery")
         control = Trigger(90, old.width, None) if old else None
         qualified = [first] if first and first.relative is not None and first.relative >= 1.25 else []
-        bounds = (upside(bars, options, "single"), upside(bars, options, "adaptive"),
-                  upside(bars, qualified, "adaptive"))
+        bounds = tuple(
+            upside(bars, triggers, mode, delay)
+            for delay in (0, 1)
+            for triggers, mode in ((options, "single"), (options, "adaptive"),
+                                   (qualified, "adaptive"))
+        )
         rate = 0.
         if first and first.relative is not None:
             # Prior completed signals in this time slot, smoothed by a Beta(1,1) prior.

@@ -10,7 +10,7 @@ from prop.vwap_reclaim import (
     Session, Ticket, Trigger, decide, prepare, quarter, reclaimed, vwap,
 )
 from prop.vwap_replay import Policy, execute, metrics, replay, select
-from scripts.vwap_study import ceilings, plans
+from scripts.vwap_study import ceilings, plans, matched_control
 
 
 DAY = date(2025, 1, 2)
@@ -26,7 +26,7 @@ def bars(n=375):
 def record(gain=15, width=10., price=25000., vol=1.25):
     one = Outcome(gain, gain, 0, 0)
     ticket = Ticket(Trigger(30, width, vol), {(1, 0): (price, one)})
-    return Session(ticket, None, ticket, (10., 50., 50.), .5)
+    return Session(ticket, None, ticket, (10., 50., 50., 8., 40., 40.), .5)
 
 
 @pytest.mark.parametrize("width,qty", [(10,5), (13.75,3), (20,2), (40,1), (60.5,1), (61,0)])
@@ -131,3 +131,24 @@ def test_study_controls_and_no_data_evidence():
     stats = metrics(row, log, days, row["daily"])
     assert stats["sharpe"] is None and stats["expectancy"] is None
     assert len(plans()) == 39
+
+
+def test_rejected_account_has_no_survival_ratios():
+    assert metrics({"breached":True, "days":7}, [], [], []) == {
+        "status":"terminated", "days_until_breach":7,
+    }
+
+
+def test_stratified_placebo_respects_eligibility():
+    days = [s.date() for s in sessions("2025-01-02", "2025-01-06")]
+    tape = [record(gain=5), record(gain=200, vol=.9), record(vol=None)]
+    result = matched_control(days, tape)
+    assert result["median_trades"] == 1 and result["median_lots"] == 5
+    assert result["distinct_pnl"] == 2
+    assert "no eligible" in matched_control(days, [record(vol=None)]*3)["status"]
+
+
+def test_delayed_bound_and_partial_fill_are_distinct():
+    tape = [record()] * 10
+    assert ceilings(tape)["main_late"]["upper"] == [400.]
+    assert filled_path(Outcome(20, 30, -10, 20), 5, 3).net == 60
