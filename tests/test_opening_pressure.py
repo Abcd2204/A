@@ -7,6 +7,7 @@ from prop.opening_pressure import (
     capacity_bucket, ceiling_windows, daily_ceiling, gate, late_session, prepare_late,
 )
 from prop.vwap_replay import replay
+from scripts.audit_pressure import net_envelope
 from scripts.opening_pressure_study import (
     BASE, historical, paired_histories, sign_diagnostics,
 )
@@ -96,3 +97,13 @@ def test_paired_draws_and_control_accounting():
     assert result["pooled_delta"]["cash"] == [160] * 5
     assert result["pooled_delta"]["timed"] == [-160] * 5
     assert result["pooled_delta"]["negative"] == [0] * 5
+
+
+def test_independent_envelope_trailing_stop_and_intraday_gap():
+    bars = fixture_bars()
+    bars[330:346] = [(100, 145, 98, 141)] * 16
+    bars[346] = (80, 135, 80, 115)
+    for sample in (bars, bars[:195]):
+        main = daily_ceiling(sample)
+        independent = net_envelope(sample)
+        assert all(main[k] == value for k, value in independent.items())

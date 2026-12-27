@@ -1,0 +1,2745 @@
+{
+  "assumptions": "Exploratory NQ proxy, no verified MNQ fills or margin. No live orders.",
+  "data_sha256": "1577e60a7feab411e49da7a56c7052a64738cd1757cfd60aa11fd783ff43b60b",
+  "periods": {
+    "2023-05": {
+      "ceilings": {
+        "base": {
+          "net_or_gross": [2155, 1618, 1528.5, 1873, 1520.5, 2124, 1290, 1643, 1640, 1783, 2343, 2384],
+          "possible": 0
+        },
+        "both": {
+          "net_or_gross": [1987.5, 1284, 1420, 1888.5, 1246.5, 1890.5, 1110.5, 1692, 1405.5, 1547.5, 2584.5, 2386],
+          "possible": 0
+        },
+        "close_gross": {
+          "net_or_gross": [836, 1894.5, 862.5, 530, 525, 1584.5, 703.5, 890.5, 922, 926, 1879.5, 1163],
+          "possible": 0
+        },
+        "close_only": {
+          "net_or_gross": [379.5, 1046, 272, 145.5, 80, 761, 93, 438.5, 297.5, 88, 754, 448],
+          "possible": 0
+        },
+        "double": {
+          "net_or_gross": [1969, 1386, 1409.5, 1623, 1151.5, 1972.5, 1162, 1588, 1458, 1530, 2168, 2218],
+          "possible": 0
+        },
+        "late": {
+          "net_or_gross": [2175, 1564.5, 1550.5, 2123.5, 1598.5, 2042, 1294.5, 1826, 1621.5, 1800.5, 2826, 2541.5],
+          "possible": 0
+        },
+        "positive_gross": {
+          "net_or_gross": [279.5, 1183.5, 418, 371.5, 338.5, 641.5, 171.5, 627, 522, 103.5, 1126.5, 800.5],
+          "possible": 0
+        },
+        "positive_only": {
+          "net_or_gross": [165, 675, 136, 92.5, 8, 410, 0, 438.5, 140, 0, 326, 267],
+          "possible": 0
+        },
+        "single": {
+          "net_or_gross": [1052, 901.5, 972, 1096, 786.5, 924, 924, 1065.5, 1290.5, 748.5, 1206, 1367.5],
+          "possible": 0
+        }
+      },
+      "history": {
+        "both": {
+          "best_cycle": 357,
+          "block_pnl": [-127.5, 357, -365, -288, -170.5, 67.5, -113, 190, 15.5, -89, -76, -71.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 109,
+          "costs": 872,
+          "counts": {
+            "fill": 59,
+            "no_setup": 60,
+            "risk_or_capacity": 9
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": -178.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 357,
+          "peak_leverage": 2.8707,
+          "pnl": -746,
+          "sizes": {
+            "1": 24,
+            "2": 22,
+            "3": 11,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 59,
+          "wins": 0,
+          "worst_dd": 1178.5
+        },
+        "cash": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "cash": 128
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        },
+        "delay": {
+          "best_cycle": 405,
+          "block_pnl": [-91.5, 405, -391, -311, -206, 101.5, -64.5, 264, 10, -61, -129.5, 2.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 128,
+          "costs": 512,
+          "counts": {
+            "fill": 60,
+            "no_setup": 60,
+            "risk_or_capacity": 8
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": -158.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 405,
+          "peak_leverage": 2.8612,
+          "pnl": -577.5,
+          "sizes": {
+            "1": 16,
+            "2": 22,
+            "3": 20,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 60,
+          "wins": 0,
+          "worst_dd": 1114.5
+        },
+        "double": {
+          "best_cycle": 317.5,
+          "block_pnl": [-146.5, 317.5, -353, -171, -337.5, -4.5, -39.5, 100, -45, -20.5, -6.5, -66.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 93,
+          "costs": 744,
+          "counts": {
+            "fill": 53,
+            "no_setup": 60,
+            "risk_or_capacity": 15
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": -77.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 317.5,
+          "peak_leverage": 2.8756,
+          "pnl": -776.5,
+          "sizes": {
+            "1": 26,
+            "2": 16,
+            "3": 9,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 53,
+          "wins": 0,
+          "worst_dd": 1219.5
+        },
+        "impact": {
+          "best_cycle": 310.5,
+          "block_pnl": [-122.5, 310.5, -363, -206, -309.5, 17.5, -35.5, 191, -110, -30.5, 9.5, -92],
+          "breached": false,
+          "completed": 12,
+          "contracts": 103,
+          "costs": 548,
+          "counts": {
+            "fill": 54,
+            "no_setup": 60,
+            "risk_or_capacity": 14
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": -51.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 310.5,
+          "peak_leverage": 2.8685,
+          "pnl": -732,
+          "sizes": {
+            "1": 22,
+            "2": 17,
+            "3": 13,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1175.5
+        },
+        "negative": {
+          "best_cycle": 269,
+          "block_pnl": [-196.5, 269, -172.5, -115, -239, 77, -321.5, -234.5, -153.5, -113, 129.5, 75],
+          "breached": false,
+          "completed": 12,
+          "contracts": 112,
+          "costs": 448,
+          "counts": {
+            "fill": 54,
+            "no_setup": 69,
+            "risk_or_capacity": 5
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": -37,
+          "news_trades": 5,
+          "peak_cycle_gain": 269,
+          "peak_leverage": 2.9345,
+          "pnl": -1118.5,
+          "sizes": {
+            "1": 18,
+            "2": 18,
+            "3": 14,
+            "4": 4
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1353
+        },
+        "negative_double": {
+          "best_cycle": 103,
+          "block_pnl": [-210, 103, -182, -139, -280.5, 21, -318.5, -132, -152.5, -137, 10.5, 71],
+          "breached": false,
+          "completed": 12,
+          "contracts": 97,
+          "costs": 776,
+          "counts": {
+            "fill": 53,
+            "no_setup": 69,
+            "risk_or_capacity": 6
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0.5,
+          "news_trades": 4,
+          "peak_cycle_gain": 215,
+          "peak_leverage": 2.9496,
+          "pnl": -1481.5,
+          "sizes": {
+            "1": 26,
+            "2": 12,
+            "3": 13,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 53,
+          "wins": 0,
+          "worst_dd": 1570.5
+        },
+        "one": {
+          "best_cycle": 115.5,
+          "block_pnl": [-39.5, 115.5, -223.5, -143, -152, 35, -107.5, -22, 6, -96.5, -121, -119],
+          "breached": false,
+          "completed": 12,
+          "contracts": 65,
+          "costs": 260,
+          "counts": {
+            "fill": 65,
+            "no_setup": 60,
+            "risk_or_capacity": 3
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": -177.5,
+          "news_trades": 7,
+          "peak_cycle_gain": 115.5,
+          "peak_leverage": 0.7346,
+          "pnl": -869,
+          "sizes": {
+            "1": 65
+          },
+          "ten": false,
+          "trades": 65,
+          "wins": 0,
+          "worst_dd": 1070.5
+        },
+        "positive": {
+          "attribution": {
+            "traded_months": {
+              "2023-05": 135,
+              "2023-06": -691,
+              "2023-07": -65.5,
+              "2023-08": -14.5,
+              "2023-09": -64,
+              "2023-10": 27
+            },
+            "without_best_positive_month": -808,
+            "without_top_win": -991
+          },
+          "best_cycle": 346.5,
+          "block_pnl": [-110.5, 346.5, -379, -194, -337, 52.5, -35.5, 40.5, -19.5, -12.5, 9.5, -42.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 96,
+          "costs": 384,
+          "counts": {
+            "fill": 55,
+            "no_setup": 60,
+            "risk_or_capacity": 13
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "metrics": {
+            "alpha_annual": -0.0001243,
+            "annual_mean": -0.02646206,
+            "annual_vol": 0.02087542,
+            "beta": 0.5921528,
+            "cagr": -0.02654169,
+            "calmar_close": -1.30720422,
+            "close_drawdown": 0.02030416,
+            "cumulative": -0.01346,
+            "cvar95": 0.00235129,
+            "expectancy": -12.23636364,
+            "info_ratio": 1.02505384,
+            "mean_loss": -72.91176471,
+            "mean_win": 86,
+            "profit_factor": 0.72851956,
+            "sharpe": -1.26761828,
+            "sortino": -2.00200949,
+            "turnover_proxy": 132.32564538,
+            "underwater_days": 107,
+            "unrecovered_days": 107,
+            "var95": 0.00211781,
+            "win_rate": 0.38181818
+          },
+          "news_net": -45.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 346.5,
+          "peak_leverage": 2.7301,
+          "pnl": -673,
+          "sizes": {
+            "1": 29,
+            "2": 12,
+            "3": 13,
+            "4": 1
+          },
+          "ten": false,
+          "trades": 55,
+          "wins": 0,
+          "worst_dd": 1205
+        },
+        "skip_events": {
+          "best_cycle": 346.5,
+          "block_pnl": [-184.5, 346.5, -379, -194, -211, 192.5, -178.5, 266, -39, -39.5, -217.5, -146.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 119,
+          "costs": 476,
+          "counts": {
+            "event": 16,
+            "fill": 56,
+            "no_setup": 54,
+            "risk_or_capacity": 2
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 390,
+          "peak_leverage": 2.9213,
+          "pnl": -776,
+          "sizes": {
+            "1": 17,
+            "2": 18,
+            "3": 18,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 56,
+          "wins": 0,
+          "worst_dd": 1187.5
+        },
+        "timed": {
+          "best_cycle": 615.5,
+          "block_pnl": [-307, 615.5, -551.5, -338, -254, 99.5, -144, -4, -173, -125.5, 139, 32.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 172,
+          "costs": 688,
+          "counts": {
+            "fill": 107,
+            "no_setup": 1,
+            "risk_or_capacity": 20
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": 22,
+          "news_trades": 9,
+          "peak_cycle_gain": 615.5,
+          "peak_leverage": 2.747,
+          "pnl": -1125.5,
+          "sizes": {
+            "1": 65,
+            "2": 22,
+            "3": 17,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 107,
+          "wins": 0,
+          "worst_dd": 1648.5
+        },
+        "timed_double": {
+          "best_cycle": 420.5,
+          "block_pnl": [-356.5, 420.5, -535, -331, -335, 120.5, -172, -32, -149.5, -157.5, -83, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 144,
+          "costs": 1152,
+          "counts": {
+            "fill": 90,
+            "no_setup": 1,
+            "risk_or_capacity": 37
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": true,
+          "news_net": -103.5,
+          "news_trades": 7,
+          "peak_cycle_gain": 420.5,
+          "peak_leverage": 2.7562,
+          "pnl": -1610.5,
+          "sizes": {
+            "1": 53,
+            "2": 22,
+            "3": 13,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 90,
+          "wins": 0,
+          "worst_dd": 1800.5
+        },
+        "unverified": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "no_setup": 60,
+            "unverified": 68
+          },
+          "days": 128,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        }
+      }
+    },
+    "2023-06": {
+      "ceilings": {
+        "base": {
+          "net_or_gross": [1406, 1715, 1715, 2079, 1254.5, 1744, 1750, 2005.5, 2605, 1711, 1535.5, 1928.5],
+          "possible": 0
+        },
+        "both": {
+          "net_or_gross": [1287, 1653, 1529, 1593, 1318, 1768.5, 1419.5, 1622.5, 3076.5, 1726, 1237, 1575],
+          "possible": 1
+        },
+        "close_gross": {
+          "net_or_gross": [854, 583.5, 848, 1317.5, 560.5, 1025.5, 1018, 1534, 1223.5, 1136, 1056.5, 1228],
+          "possible": 0
+        },
+        "close_only": {
+          "net_or_gross": [290.5, 127, 470, 371, 93, 468.5, 267.5, 516, 345.5, 428.5, 327, 540.5],
+          "possible": 0
+        },
+        "double": {
+          "net_or_gross": [1206.5, 1478.5, 1413, 1883, 1175, 1689, 1440.5, 1765, 2541, 1549, 1218.5, 1616.5],
+          "possible": 0
+        },
+        "late": {
+          "net_or_gross": [1510, 1860.5, 1816, 1829, 1413.5, 1902.5, 1754.5, 1832, 3246.5, 1877.5, 1552.5, 1859.5],
+          "possible": 1
+        },
+        "positive_gross": {
+          "net_or_gross": [376, 401.5, 739.5, 374.5, 20.5, 741, 437, 215.5, 1176.5, 683.5, 762.5, 870],
+          "possible": 0
+        },
+        "positive_only": {
+          "net_or_gross": [136, 92.5, 398, 20, 0, 468.5, 110, 0, 345.5, 247.5, 327, 329],
+          "possible": 0
+        },
+        "single": {
+          "net_or_gross": [927.5, 1023, 763.5, 1119, 850.5, 1248, 1083.5, 818.5, 1480.5, 1069.5, 990, 882.5],
+          "possible": 0
+        }
+      },
+      "history": {
+        "both": {
+          "best_cycle": 294.5,
+          "block_pnl": [-256, -375, 294.5, -189, -185, 245.5, 123, -201.5, -82.5, -107, -212.5, 65.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 129,
+          "costs": 1032,
+          "counts": {
+            "fill": 63,
+            "no_setup": 60,
+            "risk_or_capacity": 4
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": -356.5,
+          "news_trades": 7,
+          "peak_cycle_gain": 351.5,
+          "peak_leverage": 2.9265,
+          "pnl": -1001.5,
+          "sizes": {
+            "1": 16,
+            "2": 31,
+            "3": 13,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 63,
+          "wins": 0,
+          "worst_dd": 1078
+        },
+        "cash": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "cash": 127
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        },
+        "delay": {
+          "best_cycle": 368,
+          "block_pnl": [-290, -429.5, 312.5, -161, -169, 368, 121.5, -177.5, -65.5, -67.5, -67.5, 106.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 147,
+          "costs": 588,
+          "counts": {
+            "fill": 65,
+            "no_setup": 60,
+            "risk_or_capacity": 2
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": -239.5,
+          "news_trades": 8,
+          "peak_cycle_gain": 466,
+          "peak_leverage": 2.932,
+          "pnl": -628.5,
+          "sizes": {
+            "1": 15,
+            "2": 24,
+            "3": 20,
+            "4": 6
+          },
+          "ten": false,
+          "trades": 65,
+          "wins": 0,
+          "worst_dd": 946.5
+        },
+        "double": {
+          "best_cycle": 128,
+          "block_pnl": [-244, -258, -8.5, -177.5, -185, 128, -88.5, -156, -2.5, -113, 6.5, 45.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 96,
+          "costs": 768,
+          "counts": {
+            "fill": 57,
+            "no_setup": 60,
+            "risk_or_capacity": 10
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": -335.5,
+          "news_trades": 7,
+          "peak_cycle_gain": 130,
+          "peak_leverage": 2.9317,
+          "pnl": -1093.5,
+          "sizes": {
+            "1": 30,
+            "2": 18,
+            "3": 6,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 57,
+          "wins": 0,
+          "worst_dd": 1249
+        },
+        "impact": {
+          "best_cycle": 160,
+          "block_pnl": [-260, -287, 25.5, -157.5, -175, 160, -68.5, -204, 17.5, -91, -8, 71.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 101,
+          "costs": 522,
+          "counts": {
+            "fill": 58,
+            "no_setup": 60,
+            "risk_or_capacity": 9
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": -334,
+          "news_trades": 7,
+          "peak_cycle_gain": 160,
+          "peak_leverage": 2.9329,
+          "pnl": -1013,
+          "sizes": {
+            "1": 28,
+            "2": 20,
+            "3": 7,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 58,
+          "wins": 0,
+          "worst_dd": 1235
+        },
+        "negative": {
+          "best_cycle": 149,
+          "block_pnl": [-65, -255.5, -117, 77, -408.5, -264.5, -149, 149, -84.5, 26.5, -127, -24.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 96,
+          "costs": 384,
+          "counts": {
+            "fill": 53,
+            "no_setup": 69,
+            "risk_or_capacity": 5
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": -37,
+          "news_trades": 5,
+          "peak_cycle_gain": 255,
+          "peak_leverage": 2.9335,
+          "pnl": -1377,
+          "sizes": {
+            "1": 24,
+            "2": 18,
+            "3": 8,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 53,
+          "wins": 0,
+          "worst_dd": 1447.5
+        },
+        "negative_double": {
+          "best_cycle": 22,
+          "block_pnl": [-70.5, -257, -177, 21, -495.5, -141, -152, 22, -92.5, 18.5, -143, -7],
+          "breached": false,
+          "completed": 12,
+          "contracts": 85,
+          "costs": 680,
+          "counts": {
+            "fill": 52,
+            "no_setup": 69,
+            "risk_or_capacity": 6
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": -65,
+          "news_trades": 5,
+          "peak_cycle_gain": 215,
+          "peak_leverage": 2.9375,
+          "pnl": -1596,
+          "sizes": {
+            "1": 29,
+            "2": 14,
+            "3": 8,
+            "4": 1
+          },
+          "ten": false,
+          "trades": 52,
+          "wins": 0,
+          "worst_dd": 1654.5
+        },
+        "one": {
+          "best_cycle": 55.5,
+          "block_pnl": [-173, -182.5, -55, -94.5, -98, 55.5, -15, -142, -113, -118, 12.5, 34],
+          "breached": false,
+          "completed": 12,
+          "contracts": 63,
+          "costs": 252,
+          "counts": {
+            "fill": 63,
+            "no_setup": 60,
+            "risk_or_capacity": 4
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": -216.5,
+          "news_trades": 7,
+          "peak_cycle_gain": 87.5,
+          "peak_leverage": 0.7432,
+          "pnl": -925.5,
+          "sizes": {
+            "1": 63
+          },
+          "ten": false,
+          "trades": 63,
+          "wins": 0,
+          "worst_dd": 1014
+        },
+        "positive": {
+          "attribution": {
+            "traded_months": {
+              "2023-06": -691,
+              "2023-07": -210.5,
+              "2023-08": 67.5,
+              "2023-09": -158,
+              "2023-10": 27,
+              "2023-11": -50
+            },
+            "without_best_positive_month": -1082.5,
+            "without_top_win": -1210
+          },
+          "best_cycle": 227,
+          "block_pnl": [-278, -312.5, -223.5, -87.5, -35.5, 227, -142, -140, 17.5, -41.5, -6, 43.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 92,
+          "costs": 368,
+          "counts": {
+            "fill": 53,
+            "no_setup": 60,
+            "risk_or_capacity": 14
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "metrics": {
+            "alpha_annual": -0.00272036,
+            "annual_mean": -0.04056603,
+            "annual_vol": 0.01590412,
+            "beta": 0.55980201,
+            "cagr": -0.04010723,
+            "calmar_close": -1.86371895,
+            "close_drawdown": 0.02152,
+            "cumulative": -0.0203,
+            "cvar95": 0.00237013,
+            "expectancy": -19.1509434,
+            "info_ratio": 1.86973268,
+            "mean_loss": -71.48387097,
+            "mean_win": 57.19047619,
+            "profit_factor": 0.54196751,
+            "sharpe": -2.55066185,
+            "sortino": -3.25189773,
+            "turnover_proxy": 131.10578759,
+            "underwater_days": 127,
+            "unrecovered_days": 127,
+            "var95": 0.00206293,
+            "win_rate": 0.39622642
+          },
+          "news_net": -305.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 227,
+          "peak_leverage": 2.8813,
+          "pnl": -1015,
+          "sizes": {
+            "1": 28,
+            "2": 13,
+            "3": 10,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 53,
+          "wins": 0,
+          "worst_dd": 1223.5
+        },
+        "skip_events": {
+          "best_cycle": 296,
+          "block_pnl": [-278, -312.5, 177.5, -149.5, -106.5, 296, -87, -124.5, -292.5, -98.5, 51, -43],
+          "breached": false,
+          "completed": 12,
+          "contracts": 112,
+          "costs": 448,
+          "counts": {
+            "event": 16,
+            "fill": 55,
+            "no_setup": 54,
+            "risk_or_capacity": 2
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 297.5,
+          "peak_leverage": 2.9404,
+          "pnl": -1004,
+          "sizes": {
+            "1": 20,
+            "2": 17,
+            "3": 14,
+            "4": 4
+          },
+          "ten": false,
+          "trades": 55,
+          "wins": 0,
+          "worst_dd": 1137.5
+        },
+        "timed": {
+          "best_cycle": 91,
+          "block_pnl": [-343, -568, 1.5, -119.5, -187.5, 2, -189.5, 91, -67, -15, -133, 19],
+          "breached": false,
+          "completed": 12,
+          "contracts": 146,
+          "costs": 584,
+          "counts": {
+            "fill": 103,
+            "no_setup": 2,
+            "risk_or_capacity": 22
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": true,
+          "news_net": -82.5,
+          "news_trades": 9,
+          "peak_cycle_gain": 162.5,
+          "peak_leverage": 2.8331,
+          "pnl": -1679.5,
+          "sizes": {
+            "1": 73,
+            "2": 20,
+            "3": 7,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 103,
+          "wins": 0,
+          "worst_dd": 1813
+        },
+        "timed_double": {
+          "best_cycle": 0,
+          "block_pnl": [-314.5, -515, -145.5, -94.5, -219.5, -30, -170, -44, -95, -43, -100, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 115,
+          "costs": 920,
+          "counts": {
+            "fill": 85,
+            "no_setup": 2,
+            "risk_or_capacity": 40
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": true,
+          "news_net": -88,
+          "news_trades": 7,
+          "peak_cycle_gain": 150.5,
+          "peak_leverage": 2.7483,
+          "pnl": -1771,
+          "sizes": {
+            "1": 63,
+            "2": 15,
+            "3": 6,
+            "4": 1
+          },
+          "ten": false,
+          "trades": 85,
+          "wins": 0,
+          "worst_dd": 1852
+        },
+        "unverified": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "no_setup": 60,
+            "unverified": 67
+          },
+          "days": 127,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        }
+      }
+    },
+    "2023-07": {
+      "ceilings": {
+        "base": {
+          "net_or_gross": [1828, 1863, 1461.5, 1747, 1836, 1791.5, 2762, 1733, 1425.5, 1777.5, 1229, 2298],
+          "possible": 0
+        },
+        "both": {
+          "net_or_gross": [1625.5, 1397.5, 1536, 1664.5, 1567, 1356.5, 3506.5, 1558.5, 1088.5, 1627.5, 1446.5, 1714],
+          "possible": 1
+        },
+        "close_gross": {
+          "net_or_gross": [1191.5, 870.5, 776.5, 887.5, 949, 1540, 1293.5, 1235.5, 989, 1224, 486.5, 812.5],
+          "possible": 0
+        },
+        "close_only": {
+          "net_or_gross": [686, 155, 300, 333.5, 195.5, 516, 375.5, 550, 175.5, 540.5, 40, 243.5],
+          "possible": 0
+        },
+        "double": {
+          "net_or_gross": [1518, 1683, 1371, 1605.5, 1608, 1559, 2698, 1567, 1116.5, 1469.5, 1165, 2064.5],
+          "possible": 0
+        },
+        "late": {
+          "net_or_gross": [1916.5, 1621.5, 1631.5, 1921, 1791.5, 1550, 3684.5, 1714, 1400, 1916, 1521.5, 1910],
+          "possible": 1
+        },
+        "positive_gross": {
+          "net_or_gross": [627, 374.5, 245.5, 516, 455, 197.5, 1270.5, 783, 695, 744, 49.5, 647.5],
+          "possible": 0
+        },
+        "positive_only": {
+          "net_or_gross": [398, 20, 207, 261.5, 110, 0, 375.5, 369, 175.5, 329, 0, 173],
+          "possible": 0
+        },
+        "single": {
+          "net_or_gross": [828, 981, 1050.5, 1164.5, 1041, 785.5, 1559, 1037, 1054, 731.5, 738.5, 1155],
+          "possible": 0
+        }
+      },
+      "diagnostics": {
+        "early_close": 2,
+        "eligible_positive_by_size": {
+          "1": 13,
+          "2": 23,
+          "3": 18,
+          "4": 7,
+          "5": 4
+        },
+        "full_signs": {
+          "1": 67,
+          "-1": 57
+        },
+        "one_lot_if_eligible": {
+          "1": {
+            "mean": -7.5154,
+            "n": 65
+          },
+          "-1": {
+            "mean": -17.3036,
+            "n": 56
+          }
+        },
+        "placebo_draws": 1000,
+        "pnl_trades_contracts": [
+          [-1561.04, 53.98, 82],
+          [-1083.25, 57, 103],
+          [-275.34, 65, 159]
+        ]
+      },
+      "history": {
+        "both": {
+          "best_cycle": 191,
+          "block_pnl": [191, -189, -44, 104.5, 116, -194.5, -84.5, -226.5, -209.5, 183, -145.5, -99.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 144,
+          "costs": 1152,
+          "counts": {
+            "fill": 64,
+            "no_setup": 59,
+            "risk_or_capacity": 3
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": -390.5,
+          "news_trades": 9,
+          "peak_cycle_gain": 243,
+          "peak_leverage": 3.0816,
+          "pnl": -604.5,
+          "sizes": {
+            "1": 14,
+            "2": 26,
+            "3": 18,
+            "4": 6
+          },
+          "ten": false,
+          "trades": 64,
+          "wins": 0,
+          "worst_dd": 999
+        },
+        "cash": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "cash": 126
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        },
+        "delay": {
+          "best_cycle": 213,
+          "block_pnl": [197, -161, 54.5, 144.5, 122.5, -178.5, -59.5, -183, -64.5, 213, -125.5, -37],
+          "breached": false,
+          "completed": 12,
+          "contracts": 159,
+          "costs": 636,
+          "counts": {
+            "fill": 65,
+            "no_setup": 59,
+            "risk_or_capacity": 2
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": -254.5,
+          "news_trades": 10,
+          "peak_cycle_gain": 279,
+          "peak_leverage": 3.8115,
+          "pnl": 2,
+          "sizes": {
+            "1": 14,
+            "2": 22,
+            "3": 18,
+            "4": 8,
+            "5": 3
+          },
+          "ten": false,
+          "trades": 65,
+          "wins": 0,
+          "worst_dd": 766.5
+        },
+        "double": {
+          "best_cycle": 104,
+          "block_pnl": [104, -177.5, -55, 49, -109.5, -203, -123, -17.5, -245, 39.5, -143, -80],
+          "breached": false,
+          "completed": 12,
+          "contracts": 121,
+          "costs": 968,
+          "counts": {
+            "fill": 63,
+            "no_setup": 59,
+            "risk_or_capacity": 4
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": -379,
+          "news_trades": 9,
+          "peak_cycle_gain": 205.5,
+          "peak_leverage": 2.8955,
+          "pnl": -934,
+          "sizes": {
+            "1": 21,
+            "2": 28,
+            "3": 12,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 63,
+          "wins": 0,
+          "worst_dd": 1186
+        },
+        "impact": {
+          "best_cycle": 142.5,
+          "block_pnl": [132, -157.5, 26, 77, -124, -189, -118, -26.5, -42.5, 142.5, -152.5, -237],
+          "breached": false,
+          "completed": 12,
+          "contracts": 150,
+          "costs": 852,
+          "counts": {
+            "fill": 65,
+            "no_setup": 59,
+            "risk_or_capacity": 2
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": -196.5,
+          "news_trades": 10,
+          "peak_cycle_gain": 214,
+          "peak_leverage": 3.0865,
+          "pnl": -688.5,
+          "sizes": {
+            "1": 14,
+            "2": 24,
+            "3": 20,
+            "4": 7
+          },
+          "ten": false,
+          "trades": 65,
+          "wins": 0,
+          "worst_dd": 981.5
+        },
+        "negative": {
+          "best_cycle": 114.5,
+          "block_pnl": [99, -223, -386.5, -228.5, -185, 114.5, -50, 26.5, -127, -80.5, -247, 23.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 89,
+          "costs": 356,
+          "counts": {
+            "fill": 51,
+            "no_setup": 69,
+            "risk_or_capacity": 6
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": 42,
+          "news_trades": 3,
+          "peak_cycle_gain": 149,
+          "peak_leverage": 2.9163,
+          "pnl": -1199.5,
+          "sizes": {
+            "1": 24,
+            "2": 19,
+            "3": 5,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 51,
+          "wins": 0,
+          "worst_dd": 1623
+        },
+        "negative_double": {
+          "best_cycle": 23,
+          "block_pnl": [23, -271, -388.5, -188, -184, -16.5, -54, 18.5, -143, -39, -186.5, 19.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 78,
+          "costs": 624,
+          "counts": {
+            "fill": 50,
+            "no_setup": 69,
+            "risk_or_capacity": 7
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": 30,
+          "news_trades": 3,
+          "peak_cycle_gain": 108.5,
+          "peak_leverage": 2.9182,
+          "pnl": -1357,
+          "sizes": {
+            "1": 31,
+            "2": 11,
+            "3": 7,
+            "4": 1
+          },
+          "ten": false,
+          "trades": 50,
+          "wins": 0,
+          "worst_dd": 1692.5
+        },
+        "one": {
+          "best_cycle": 101,
+          "block_pnl": [-21.5, -94.5, -29, -13.5, -21.5, -135.5, -98, -82.5, 101, 40.5, -54, -38],
+          "breached": false,
+          "completed": 12,
+          "contracts": 65,
+          "costs": 260,
+          "counts": {
+            "fill": 65,
+            "no_setup": 59,
+            "risk_or_capacity": 2
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": -54,
+          "news_trades": 10,
+          "peak_cycle_gain": 165,
+          "peak_leverage": 0.7681,
+          "pnl": -488.5,
+          "sizes": {
+            "1": 65
+          },
+          "ten": false,
+          "trades": 65,
+          "wins": 0,
+          "worst_dd": 661.5
+        },
+        "positive": {
+          "attribution": {
+            "traded_months": {
+              "2023-07": -77.5,
+              "2023-08": 58,
+              "2023-09": -348.5,
+              "2023-10": 19,
+              "2023-11": -15,
+              "2023-12": -222
+            },
+            "without_best_positive_month": -644,
+            "without_top_win": -976
+          },
+          "best_cycle": 140.5,
+          "block_pnl": [72, -149.5, 38, 89, -100, -187, -98, -4.5, -55, 140.5, -144.5, -231],
+          "breached": false,
+          "completed": 12,
+          "contracts": 159,
+          "costs": 636,
+          "counts": {
+            "fill": 65,
+            "no_setup": 59,
+            "risk_or_capacity": 2
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "metrics": {
+            "alpha_annual": 0.01750259,
+            "annual_mean": -0.02325166,
+            "annual_vol": 0.02564567,
+            "beta": 0.70562731,
+            "cagr": -0.02363842,
+            "calmar_close": -1.36688911,
+            "close_drawdown": 0.01729359,
+            "cumulative": -0.01172,
+            "cvar95": 0.00239895,
+            "expectancy": -9.01538462,
+            "info_ratio": 1.59725166,
+            "mean_loss": -79,
+            "mean_win": 107.25,
+            "profit_factor": 0.81455696,
+            "sharpe": -0.90665039,
+            "sortino": -1.48487753,
+            "turnover_proxy": 228.10652284,
+            "underwater_days": 118,
+            "unrecovered_days": 118,
+            "var95": 0.0023345,
+            "win_rate": 0.36923077
+          },
+          "news_net": -241,
+          "news_trades": 10,
+          "peak_cycle_gain": 226,
+          "peak_leverage": 3.855,
+          "pnl": -586,
+          "sizes": {
+            "1": 14,
+            "2": 22,
+            "3": 18,
+            "4": 8,
+            "5": 3
+          },
+          "ten": false,
+          "trades": 65,
+          "wins": 0,
+          "worst_dd": 915.5
+        },
+        "skip_events": {
+          "best_cycle": 278,
+          "block_pnl": [278, -149.5, 100.5, 89, -100, -111.5, -117.5, -4.5, -115.5, 87.5, -144.5, -201],
+          "breached": false,
+          "completed": 12,
+          "contracts": 133,
+          "costs": 532,
+          "counts": {
+            "event": 16,
+            "fill": 55,
+            "no_setup": 54,
+            "risk_or_capacity": 1
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 398,
+          "peak_leverage": 3.8363,
+          "pnl": -345,
+          "sizes": {
+            "1": 11,
+            "2": 20,
+            "3": 16,
+            "4": 6,
+            "5": 2
+          },
+          "ten": false,
+          "trades": 55,
+          "wins": 0,
+          "worst_dd": 880.5
+        },
+        "timed": {
+          "best_cycle": 171,
+          "block_pnl": [171, -372.5, -418.5, -31, -232, 63, -17.5, 20.5, -219, -1.5, -301, -90.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 145,
+          "costs": 580,
+          "counts": {
+            "fill": 93,
+            "no_setup": 2,
+            "risk_or_capacity": 31
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": true,
+          "news_net": -248,
+          "news_trades": 9,
+          "peak_cycle_gain": 171,
+          "peak_leverage": 2.9209,
+          "pnl": -1429,
+          "sizes": {
+            "1": 56,
+            "2": 26,
+            "3": 7,
+            "4": 4
+          },
+          "ten": false,
+          "trades": 93,
+          "wins": 0,
+          "worst_dd": 1824
+        },
+        "timed_double": {
+          "best_cycle": 127,
+          "block_pnl": [127, -448.5, -359, -63, -212.5, -72, -45.5, -7.5, -222.5, 46, -193, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 122,
+          "costs": 976,
+          "counts": {
+            "fill": 86,
+            "no_setup": 2,
+            "risk_or_capacity": 38
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": true,
+          "news_net": -94,
+          "news_trades": 7,
+          "peak_cycle_gain": 139.5,
+          "peak_leverage": 2.9121,
+          "pnl": -1450.5,
+          "sizes": {
+            "1": 61,
+            "2": 16,
+            "3": 7,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 86,
+          "wins": 0,
+          "worst_dd": 1801.5
+        },
+        "unverified": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "no_setup": 59,
+            "unverified": 67
+          },
+          "days": 126,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        }
+      }
+    },
+    "2025-01": {
+      "ceilings": {
+        "base": {
+          "net_or_gross": [1859.5, 1358.5, 1449.5, 797.5, 1946, 1495.5, 1131, 1618.5, 2086, 1396.5, 1263.5, 950],
+          "possible": 0
+        },
+        "both": {
+          "net_or_gross": [1799, 1333, 1797, 940.5, 1451.5, 1271, 1009.5, 1584.5, 1745.5, 1210, 1111.5, 809],
+          "possible": 0
+        },
+        "close_gross": {
+          "net_or_gross": [892, 642, 1399, 534.5, 671.5, 1153, 1124, 1127.5, 909.5, 1049.5, 1072, 1044.5],
+          "possible": 0
+        },
+        "close_only": {
+          "net_or_gross": [299.5, 15, 457.5, 179, 76.5, 544, 775.5, 539, 236, 0, 245.5, 134],
+          "possible": 0
+        },
+        "double": {
+          "net_or_gross": [1731, 1219.5, 1373, 743, 1641.5, 1447.5, 1115, 1533.5, 2000, 1356.5, 1209.5, 719],
+          "possible": 0
+        },
+        "late": {
+          "net_or_gross": [1910.5, 1468.5, 1872, 983.5, 1703.5, 1315, 1025.5, 1672, 1832, 1279, 1255.5, 980],
+          "possible": 0
+        },
+        "positive_gross": {
+          "net_or_gross": [717.5, 224.5, 1399, 184.5, 229, 688.5, 804, 321.5, 336.5, 400.5, 481, 932],
+          "possible": 0
+        },
+        "positive_only": {
+          "net_or_gross": [294.5, 15, 457.5, 179, 0, 395.5, 584.5, 0, 121.5, 0, 0, 134],
+          "possible": 0
+        },
+        "single": {
+          "net_or_gross": [1737.5, 1064.5, 1145.5, 645.5, 1593, 1319.5, 1131, 1550.5, 1652, 1316.5, 1107, 573.5],
+          "possible": 0
+        }
+      },
+      "diagnostics": {
+        "early_close": 0,
+        "eligible_positive_by_size": {
+          "1": 20,
+          "2": 19,
+          "3": 13,
+          "4": 4,
+          "5": 2
+        },
+        "full_signs": {
+          "1": 68,
+          "-1": 54
+        },
+        "one_lot_if_eligible": {
+          "1": {
+            "mean": -1.3879,
+            "n": 58
+          },
+          "-1": {
+            "mean": -14.1848,
+            "n": 46
+          }
+        },
+        "placebo_draws": 1000,
+        "pnl_trades_contracts": [
+          [-1670.05, 39, 65.97],
+          [-1276.5, 47, 80],
+          [-575.78, 56, 111]
+        ]
+      },
+      "history": {
+        "both": {
+          "best_cycle": 417.5,
+          "block_pnl": [109.5, -150, 44, 174, -263.5, 103.5, 417.5, -404.5, -20, -561, -191, -188.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 89,
+          "costs": 712,
+          "counts": {
+            "fill": 54,
+            "no_setup": 54,
+            "risk_or_capacity": 14
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": -340.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 417.5,
+          "peak_leverage": 3.703,
+          "pnl": -930,
+          "sizes": {
+            "1": 29,
+            "2": 17,
+            "3": 6,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1456.5
+        },
+        "cash": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "cash": 122
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        },
+        "delay": {
+          "best_cycle": 433.5,
+          "block_pnl": [156.5, -161, 45, 178, -247.5, 152, 433.5, -438.5, 38.5, -550.5, -201.5, -154.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 101,
+          "costs": 404,
+          "counts": {
+            "fill": 54,
+            "no_setup": 54,
+            "risk_or_capacity": 14
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": -362.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 433.5,
+          "peak_leverage": 4.526,
+          "pnl": -750,
+          "sizes": {
+            "1": 23,
+            "2": 19,
+            "3": 9,
+            "4": 2,
+            "5": 1
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1415.5
+        },
+        "double": {
+          "best_cycle": 457.5,
+          "block_pnl": [93.5, -155, -148, 175, -255.5, 238, 457.5, -401.5, -60, -494, -183, -108],
+          "breached": false,
+          "completed": 12,
+          "contracts": 87,
+          "costs": 696,
+          "counts": {
+            "fill": 54,
+            "no_setup": 54,
+            "risk_or_capacity": 14
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": -368.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 478,
+          "peak_leverage": 3.7008,
+          "pnl": -841,
+          "sizes": {
+            "1": 30,
+            "2": 17,
+            "3": 5,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1441.5
+        },
+        "impact": {
+          "best_cycle": 473.5,
+          "block_pnl": [54, -180.5, -96, 179, -241.5, 279.5, 473.5, -377.5, -5.5, -533, -163, -54.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 95,
+          "costs": 492,
+          "counts": {
+            "fill": 54,
+            "no_setup": 54,
+            "risk_or_capacity": 14
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": -338.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 486,
+          "peak_leverage": 3.7021,
+          "pnl": -665.5,
+          "sizes": {
+            "1": 26,
+            "2": 17,
+            "3": 9,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1364
+        },
+        "negative": {
+          "best_cycle": 95.5,
+          "block_pnl": [-285.5, -293.5, 0, -488, 0, -53, 95.5, 75, -216, -183, 38.5, -33],
+          "breached": false,
+          "completed": 12,
+          "contracts": 47,
+          "costs": 188,
+          "counts": {
+            "fill": 32,
+            "no_setup": 68,
+            "risk_or_capacity": 22
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": -146.5,
+          "news_trades": 2,
+          "peak_cycle_gain": 114.5,
+          "peak_leverage": 4.6124,
+          "pnl": -1343,
+          "sizes": {
+            "1": 22,
+            "2": 7,
+            "3": 2,
+            "5": 1
+          },
+          "ten": false,
+          "trades": 32,
+          "wins": 0,
+          "worst_dd": 1375
+        },
+        "negative_double": {
+          "best_cycle": 95,
+          "block_pnl": [-245.5, -309.5, 0, -422, -24.5, -57, 0, 67, -244, -74.5, 95, -37],
+          "breached": false,
+          "completed": 12,
+          "contracts": 41,
+          "costs": 328,
+          "counts": {
+            "fill": 31,
+            "no_setup": 68,
+            "risk_or_capacity": 23
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": -247.5,
+          "news_trades": 3,
+          "peak_cycle_gain": 110.5,
+          "peak_leverage": 3.6885,
+          "pnl": -1252,
+          "sizes": {
+            "1": 24,
+            "2": 5,
+            "3": 1,
+            "4": 1
+          },
+          "ten": false,
+          "trades": 31,
+          "wins": 0,
+          "worst_dd": 1330
+        },
+        "one": {
+          "best_cycle": 473.5,
+          "block_pnl": [174.5, -101.5, -32.5, 179, -187.5, 182, 473.5, -274, -18, -305.5, -198.5, -154],
+          "breached": false,
+          "completed": 12,
+          "contracts": 56,
+          "costs": 224,
+          "counts": {
+            "fill": 56,
+            "no_setup": 54,
+            "risk_or_capacity": 12
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": -283.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 486,
+          "peak_leverage": 0.9224,
+          "pnl": -262.5,
+          "sizes": {
+            "1": 56
+          },
+          "ten": false,
+          "trades": 56,
+          "wins": 0,
+          "worst_dd": 1140.5
+        },
+        "positive": {
+          "attribution": {
+            "traded_months": {
+              "2025-01": -100.5,
+              "2025-02": 24.5,
+              "2025-03": 50,
+              "2025-04": 38,
+              "2025-05": -487,
+              "2025-06": -244
+            },
+            "without_best_positive_month": -769,
+            "without_top_win": -1006
+          },
+          "best_cycle": 473.5,
+          "block_pnl": [68, -168.5, -154.5, 179, -239.5, 289.5, 473.5, -435.5, 4.5, -491.5, -193.5, -50.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 98,
+          "costs": 392,
+          "counts": {
+            "fill": 54,
+            "no_setup": 54,
+            "risk_or_capacity": 14
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "metrics": {
+            "alpha_annual": 0.02336163,
+            "annual_mean": -0.02967192,
+            "annual_vol": 0.02223192,
+            "beta": 0.79716572,
+            "cagr": -0.02896353,
+            "calmar_close": -1.17295314,
+            "close_drawdown": 0.02469283,
+            "cumulative": -0.01438,
+            "cvar95": 0.0024179,
+            "expectancy": -13.31481481,
+            "info_ratio": 1.93340408,
+            "mean_loss": -77.59722222,
+            "mean_win": 115.25,
+            "profit_factor": 0.74261679,
+            "sharpe": -1.33465417,
+            "sortino": -1.98789418,
+            "turnover_proxy": 172.00914446,
+            "underwater_days": 60,
+            "unrecovered_days": 60,
+            "var95": 0.00227949,
+            "win_rate": 0.33333333
+          },
+          "news_net": -390.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 486,
+          "peak_leverage": 3.7054,
+          "pnl": -719,
+          "sizes": {
+            "1": 23,
+            "2": 20,
+            "3": 9,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1399
+        },
+        "skip_events": {
+          "best_cycle": 473.5,
+          "block_pnl": [32, -168.5, 79.5, 179, -125.5, 289.5, 473.5, -435.5, 32.5, -550.5, -143, -50.5],
+          "breached": false,
+          "completed": 12,
+          "contracts": 89,
+          "costs": 356,
+          "counts": {
+            "event": 16,
+            "fill": 48,
+            "no_setup": 48,
+            "risk_or_capacity": 10
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 486,
+          "peak_leverage": 3.6907,
+          "pnl": -387.5,
+          "sizes": {
+            "1": 21,
+            "2": 16,
+            "3": 8,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 48,
+          "wins": 0,
+          "worst_dd": 1379.5
+        },
+        "timed": {
+          "best_cycle": 95.5,
+          "block_pnl": [-217.5, -462, -157, -134, -52, -16, 95.5, -24.5, -221.5, -398.5, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 81,
+          "costs": 324,
+          "counts": {
+            "fill": 55,
+            "risk_or_capacity": 67
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": true,
+          "news_net": -159.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 155,
+          "peak_leverage": 4.6169,
+          "pnl": -1587.5,
+          "sizes": {
+            "1": 39,
+            "2": 8,
+            "3": 7,
+            "5": 1
+          },
+          "ten": false,
+          "trades": 55,
+          "wins": 0,
+          "worst_dd": 1848.5
+        },
+        "timed_double": {
+          "best_cycle": 0,
+          "block_pnl": [-152, -464.5, -138.5, -79.5, -56, -47.5, 0, -40.5, -249.5, -276.5, -42.5, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 79,
+          "costs": 632,
+          "counts": {
+            "fill": 54,
+            "risk_or_capacity": 68
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": true,
+          "news_net": -301,
+          "news_trades": 6,
+          "peak_cycle_gain": 245.5,
+          "peak_leverage": 3.6878,
+          "pnl": -1547,
+          "sizes": {
+            "1": 39,
+            "2": 7,
+            "3": 6,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1804
+        },
+        "unverified": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "no_setup": 54,
+            "unverified": 68
+          },
+          "days": 122,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        }
+      }
+    },
+    "2025-02": {
+      "ceilings": {
+        "base": {
+          "net_or_gross": [1449.5, 797.5, 1946, 1495.5, 1131, 1618.5, 2086, 1396.5, 1263.5, 950, 1369.5, 1583],
+          "possible": 0
+        },
+        "both": {
+          "net_or_gross": [1797, 940.5, 1451.5, 1271, 1009.5, 1584.5, 1745.5, 1210, 1111.5, 809, 1100.5, 1255],
+          "possible": 0
+        },
+        "close_gross": {
+          "net_or_gross": [1399, 534.5, 671.5, 1153, 1124, 1127.5, 909.5, 1049.5, 1072, 1044.5, 937.5, 951],
+          "possible": 0
+        },
+        "close_only": {
+          "net_or_gross": [457.5, 179, 76.5, 544, 775.5, 539, 236, 0, 245.5, 134, 309.5, 53],
+          "possible": 0
+        },
+        "double": {
+          "net_or_gross": [1373, 743, 1641.5, 1447.5, 1115, 1533.5, 2000, 1356.5, 1209.5, 719, 1224.5, 1380],
+          "possible": 0
+        },
+        "late": {
+          "net_or_gross": [1872, 983.5, 1703.5, 1315, 1025.5, 1672, 1832, 1279, 1255.5, 980, 1256.5, 1424.5],
+          "possible": 0
+        },
+        "positive_gross": {
+          "net_or_gross": [1399, 184.5, 229, 688.5, 804, 321.5, 336.5, 400.5, 481, 932, 760, 350.5],
+          "possible": 0
+        },
+        "positive_only": {
+          "net_or_gross": [457.5, 179, 0, 395.5, 584.5, 0, 121.5, 0, 0, 134, 225, 20],
+          "possible": 0
+        },
+        "single": {
+          "net_or_gross": [1145.5, 645.5, 1593, 1319.5, 1131, 1550.5, 1652, 1316.5, 1107, 573.5, 1079, 848.5],
+          "possible": 0
+        }
+      },
+      "history": {
+        "both": {
+          "best_cycle": 417.5,
+          "block_pnl": [44, 174, -263.5, 103.5, 417.5, -404.5, -20, -561, -191, -188.5, -194, -95],
+          "breached": false,
+          "completed": 12,
+          "contracts": 86,
+          "costs": 688,
+          "counts": {
+            "fill": 54,
+            "no_setup": 56,
+            "risk_or_capacity": 14
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": -340.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 417.5,
+          "peak_leverage": 3.7,
+          "pnl": -1211,
+          "sizes": {
+            "1": 30,
+            "2": 18,
+            "3": 4,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1760.5
+        },
+        "cash": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "cash": 124
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        },
+        "delay": {
+          "best_cycle": 433.5,
+          "block_pnl": [45, 178, -247.5, 152, 433.5, -438.5, 38.5, -550.5, -201.5, -154.5, -174, -105],
+          "breached": false,
+          "completed": 12,
+          "contracts": 97,
+          "costs": 388,
+          "counts": {
+            "fill": 54,
+            "no_setup": 56,
+            "risk_or_capacity": 14
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": -374.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 433.5,
+          "peak_leverage": 4.5256,
+          "pnl": -1081.5,
+          "sizes": {
+            "1": 23,
+            "2": 23,
+            "3": 5,
+            "4": 2,
+            "5": 1
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1716.5
+        },
+        "double": {
+          "best_cycle": 457.5,
+          "block_pnl": [-148, 175, -255.5, 238, 457.5, -401.5, -60, -494, -183, -108, -147, -76],
+          "breached": false,
+          "completed": 12,
+          "contracts": 84,
+          "costs": 672,
+          "counts": {
+            "fill": 54,
+            "no_setup": 56,
+            "risk_or_capacity": 14
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": -392.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 478,
+          "peak_leverage": 3.6963,
+          "pnl": -1035,
+          "sizes": {
+            "1": 31,
+            "2": 18,
+            "3": 3,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1650.5
+        },
+        "impact": {
+          "best_cycle": 473.5,
+          "block_pnl": [-96, 179, -241.5, 279.5, 473.5, -377.5, -5.5, -533, -163, -54.5, -129, -60],
+          "breached": false,
+          "completed": 12,
+          "contracts": 90,
+          "costs": 454,
+          "counts": {
+            "fill": 54,
+            "no_setup": 56,
+            "risk_or_capacity": 14
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": -368.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 486,
+          "peak_leverage": 3.6927,
+          "pnl": -787,
+          "sizes": {
+            "1": 27,
+            "2": 20,
+            "3": 5,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1530
+        },
+        "negative": {
+          "best_cycle": 333.5,
+          "block_pnl": [0, -488, -90, -57, 191, 333.5, -374.5, -462.5, 124.5, -102.5, -137.5, -171],
+          "breached": false,
+          "completed": 12,
+          "contracts": 77,
+          "costs": 308,
+          "counts": {
+            "fill": 48,
+            "no_setup": 69,
+            "risk_or_capacity": 7
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": -162,
+          "news_trades": 3,
+          "peak_cycle_gain": 333.5,
+          "peak_leverage": 4.7967,
+          "pnl": -1331.5,
+          "sizes": {
+            "1": 25,
+            "2": 19,
+            "3": 3,
+            "5": 1
+          },
+          "ten": false,
+          "trades": 48,
+          "wins": 0,
+          "worst_dd": 1345.5
+        },
+        "negative_double": {
+          "best_cycle": 309.5,
+          "block_pnl": [0, -422, -106, -77, 91.5, 309.5, -414.5, -435.5, 30.5, -37, -94, -203],
+          "breached": false,
+          "completed": 12,
+          "contracts": 58,
+          "costs": 464,
+          "counts": {
+            "fill": 43,
+            "no_setup": 69,
+            "risk_or_capacity": 12
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": -179,
+          "news_trades": 2,
+          "peak_cycle_gain": 309.5,
+          "peak_leverage": 1.9544,
+          "pnl": -1399,
+          "sizes": {
+            "1": 28,
+            "2": 15
+          },
+          "ten": false,
+          "trades": 43,
+          "wins": 0,
+          "worst_dd": 1399
+        },
+        "one": {
+          "best_cycle": 473.5,
+          "block_pnl": [-32.5, 179, -187.5, 182, 473.5, -274, -18, -305.5, -198.5, -154, -103, -43],
+          "breached": false,
+          "completed": 12,
+          "contracts": 56,
+          "costs": 224,
+          "counts": {
+            "fill": 56,
+            "no_setup": 56,
+            "risk_or_capacity": 12
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": -295.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 486,
+          "peak_leverage": 0.9676,
+          "pnl": -510,
+          "sizes": {
+            "1": 56
+          },
+          "ten": false,
+          "trades": 56,
+          "wins": 0,
+          "worst_dd": 1273
+        },
+        "positive": {
+          "attribution": {
+            "traded_months": {
+              "2025-02": 24.5,
+              "2025-03": 50,
+              "2025-04": 38,
+              "2025-05": -487,
+              "2025-06": -244,
+              "2025-07": -270
+            },
+            "without_best_positive_month": -938.5,
+            "without_top_win": -1175.5
+          },
+          "best_cycle": 473.5,
+          "block_pnl": [-154.5, 179, -239.5, 289.5, 473.5, -435.5, 4.5, -491.5, -193.5, -50.5, -127, -86],
+          "breached": false,
+          "completed": 12,
+          "contracts": 94,
+          "costs": 376,
+          "counts": {
+            "fill": 54,
+            "no_setup": 56,
+            "risk_or_capacity": 14
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "metrics": {
+            "alpha_annual": 0.00823109,
+            "annual_mean": -0.03622225,
+            "annual_vol": 0.02073639,
+            "beta": 0.71058698,
+            "cagr": -0.0359246,
+            "calmar_close": -1.25353049,
+            "close_drawdown": 0.02865874,
+            "cumulative": -0.01777,
+            "cvar95": 0.00236443,
+            "expectancy": -16.4537037,
+            "info_ratio": 1.47485286,
+            "mean_loss": -70.34210526,
+            "mean_win": 111.53125,
+            "profit_factor": 0.66760195,
+            "sharpe": -1.74679674,
+            "sortino": -2.59348719,
+            "turnover_proxy": 166.23330248,
+            "underwater_days": 82,
+            "unrecovered_days": 82,
+            "var95": 0.00219038,
+            "win_rate": 0.2962963
+          },
+          "news_net": -426.5,
+          "news_trades": 5,
+          "peak_cycle_gain": 486,
+          "peak_leverage": 3.6979,
+          "pnl": -888.5,
+          "sizes": {
+            "1": 23,
+            "2": 24,
+            "3": 5,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 54,
+          "wins": 0,
+          "worst_dd": 1585
+        },
+        "skip_events": {
+          "best_cycle": 473.5,
+          "block_pnl": [79.5, 179, -125.5, 289.5, 473.5, -435.5, 32.5, -550.5, -143, -50.5, -127, -86],
+          "breached": false,
+          "completed": 12,
+          "contracts": 88,
+          "costs": 352,
+          "counts": {
+            "event": 16,
+            "fill": 49,
+            "no_setup": 50,
+            "risk_or_capacity": 9
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 486,
+          "peak_leverage": 3.6807,
+          "pnl": -521,
+          "sizes": {
+            "1": 21,
+            "2": 20,
+            "3": 5,
+            "4": 3
+          },
+          "ten": false,
+          "trades": 49,
+          "wins": 0,
+          "worst_dd": 1565.5
+        },
+        "timed": {
+          "best_cycle": 95.5,
+          "block_pnl": [-154.5, -309, -277.5, -16, 95.5, -113, -221.5, -398.5, -124.5, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 80,
+          "costs": 320,
+          "counts": {
+            "fill": 57,
+            "no_setup": 1,
+            "risk_or_capacity": 66
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": true,
+          "news_net": -501.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 245,
+          "peak_leverage": 3.6979,
+          "pnl": -1519,
+          "sizes": {
+            "1": 42,
+            "2": 9,
+            "3": 4,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 57,
+          "wins": 0,
+          "worst_dd": 1837.5
+        },
+        "timed_double": {
+          "best_cycle": 0,
+          "block_pnl": [-148, -247, -361.5, -47.5, 0, -40.5, -249.5, -276.5, -88, -39.5, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 69,
+          "costs": 552,
+          "counts": {
+            "fill": 52,
+            "no_setup": 1,
+            "risk_or_capacity": 71
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": true,
+          "news_net": -467.5,
+          "news_trades": 6,
+          "peak_cycle_gain": 245.5,
+          "peak_leverage": 3.6963,
+          "pnl": -1498,
+          "sizes": {
+            "1": 41,
+            "2": 7,
+            "3": 2,
+            "4": 2
+          },
+          "ten": false,
+          "trades": 52,
+          "wins": 0,
+          "worst_dd": 1821
+        },
+        "unverified": {
+          "best_cycle": 0,
+          "block_pnl": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "breached": false,
+          "completed": 12,
+          "contracts": 0,
+          "costs": 0,
+          "counts": {
+            "no_setup": 56,
+            "unverified": 68
+          },
+          "days": 124,
+          "eight": false,
+          "frozen": false,
+          "news_net": 0,
+          "news_trades": 0,
+          "peak_cycle_gain": 0,
+          "peak_leverage": 0,
+          "pnl": 0,
+          "sizes": {},
+          "ten": false,
+          "trades": 0,
+          "wins": 0,
+          "worst_dd": 0
+        }
+      }
+    }
+  },
+  "plans": {
+    "both": {
+      "execution": {
+        "cost": 2,
+        "delay": 1,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 1
+    },
+    "cash": {
+      "execution": {
+        "cost": 1,
+        "delay": 0,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "cash",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 0
+    },
+    "delay": {
+      "execution": {
+        "cost": 1,
+        "delay": 1,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 1
+    },
+    "double": {
+      "execution": {
+        "cost": 2,
+        "delay": 0,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 1
+    },
+    "impact": {
+      "execution": {
+        "cost": 1,
+        "delay": 0,
+        "impact": true,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 1
+    },
+    "negative": {
+      "execution": {
+        "cost": 1,
+        "delay": 0,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": -1
+    },
+    "negative_double": {
+      "execution": {
+        "cost": 2,
+        "delay": 0,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": -1
+    },
+    "one": {
+      "execution": {
+        "cost": 1,
+        "delay": 0,
+        "impact": false,
+        "mode": "single",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 1
+    },
+    "positive": {
+      "execution": {
+        "cost": 1,
+        "delay": 0,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 1
+    },
+    "skip_events": {
+      "execution": {
+        "cost": 1,
+        "delay": 0,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": true,
+        "threshold": 1.25
+      },
+      "sign": 1
+    },
+    "timed": {
+      "execution": {
+        "cost": 1,
+        "delay": 0,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 0
+    },
+    "timed_double": {
+      "execution": {
+        "cost": 2,
+        "delay": 0,
+        "impact": false,
+        "mode": "adaptive",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 0
+    },
+    "unverified": {
+      "execution": {
+        "cost": 1,
+        "delay": 0,
+        "impact": false,
+        "mode": "funded",
+        "signal": "timed",
+        "skip_events": false,
+        "threshold": 1.25
+      },
+      "sign": 1
+    }
+  },
+  "primary": [
+    "2023-07",
+    "2025-01"
+  ],
+  "protocol": "e160f23494b9ccfb80acadbadd73b45a2fd4d7c2",
+  "resampled": {
+    "5": {
+      "counts": {
+        "2023-07": {
+          "double": {
+            "breach": 0,
+            "dd_p95": 1427.5,
+            "eight_or_more": 0,
+            "freeze": 1,
+            "loss": 4820,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1256.53, -922, -112.45],
+            "ten_or_more": 0
+          },
+          "negative": {
+            "breach": 0,
+            "dd_p95": 1835.5,
+            "eight_or_more": 0,
+            "freeze": 1238,
+            "loss": 4952,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1799, -1309, -527.47],
+            "ten_or_more": 0
+          },
+          "positive": {
+            "breach": 0,
+            "dd_p95": 1391,
+            "eight_or_more": 0,
+            "freeze": 1,
+            "loss": 4146,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1172.05, -641, 479.1],
+            "ten_or_more": 0
+          },
+          "timed": {
+            "breach": 0,
+            "dd_p95": 1841.5,
+            "eight_or_more": 0,
+            "freeze": 2307,
+            "loss": 4975,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1803.5, -1377, -580.45],
+            "ten_or_more": 0
+          }
+        },
+        "2025-01": {
+          "double": {
+            "breach": 0,
+            "dd_p95": 1830,
+            "eight_or_more": 0,
+            "freeze": 805,
+            "loss": 4732,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1762, -1252, 42.6],
+            "ten_or_more": 0
+          },
+          "negative": {
+            "breach": 0,
+            "dd_p95": 1787.5,
+            "eight_or_more": 0,
+            "freeze": 215,
+            "loss": 4889,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1651.05, -1133.75, -281.42],
+            "ten_or_more": 0
+          },
+          "positive": {
+            "breach": 0,
+            "dd_p95": 1823.53,
+            "eight_or_more": 0,
+            "freeze": 525,
+            "loss": 4644,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1705.02, -1134.75, 218.53],
+            "ten_or_more": 0
+          },
+          "timed": {
+            "breach": 0,
+            "dd_p95": 1846.5,
+            "eight_or_more": 0,
+            "freeze": 3713,
+            "loss": 4973,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1814.02, -1558.75, -817],
+            "ten_or_more": 0
+          }
+        }
+      },
+      "draws": 5000,
+      "pooled_delta": {
+        "cash": [-2853.17, -2727.56, -1642.5, 336.77, 819.73],
+        "negative": [-1406.89, -1010.51, 745, 2950.56, 3522.43],
+        "timed": [-185.9, 75.95, 1188.5, 2875.51, 3399.67]
+      }
+    },
+    "10": {
+      "counts": {
+        "2023-07": {
+          "double": {
+            "breach": 0,
+            "dd_p95": 1364.03,
+            "eight_or_more": 0,
+            "freeze": 0,
+            "loss": 4947,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1222.53, -960.25, -332.92],
+            "ten_or_more": 0
+          },
+          "negative": {
+            "breach": 0,
+            "dd_p95": 1837.5,
+            "eight_or_more": 0,
+            "freeze": 1324,
+            "loss": 4993,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1794.5, -1352.5, -685.5],
+            "ten_or_more": 0
+          },
+          "positive": {
+            "breach": 0,
+            "dd_p95": 1327.53,
+            "eight_or_more": 0,
+            "freeze": 0,
+            "loss": 4392,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1140.03, -671.25, 265.5],
+            "ten_or_more": 0
+          },
+          "timed": {
+            "breach": 0,
+            "dd_p95": 1842,
+            "eight_or_more": 0,
+            "freeze": 2459,
+            "loss": 4993,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1802.5, -1410, -767.4],
+            "ten_or_more": 0
+          }
+        },
+        "2025-01": {
+          "double": {
+            "breach": 0,
+            "dd_p95": 1833,
+            "eight_or_more": 0,
+            "freeze": 1031,
+            "loss": 4705,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1778, -1282.75, 94.53],
+            "ten_or_more": 0
+          },
+          "negative": {
+            "breach": 0,
+            "dd_p95": 1809.03,
+            "eight_or_more": 0,
+            "freeze": 321,
+            "loss": 4757,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1691.55, -1113.75, -24.82],
+            "ten_or_more": 0
+          },
+          "positive": {
+            "breach": 0,
+            "dd_p95": 1828,
+            "eight_or_more": 0,
+            "freeze": 766,
+            "loss": 4615,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1742.58, -1182.25, 268.63],
+            "ten_or_more": 0
+          },
+          "timed": {
+            "breach": 0,
+            "dd_p95": 1847,
+            "eight_or_more": 0,
+            "freeze": 3739,
+            "loss": 4922,
+            "one_or_more": 0,
+            "pnl_p05_p50_p95": [-1814.02, -1567.5, -553.37],
+            "ten_or_more": 0
+          }
+        }
+      },
+      "draws": 5000,
+      "pooled_delta": {
+        "cash": [-2845.87, -2741.02, -1732.25, 286.64, 935.75],
+        "negative": [-1608.26, -1164.55, 700.75, 2877.02, 3508.03],
+        "timed": [-190.72, 60.43, 1125, 2709.7, 3264.85]
+      }
+    }
+  }
+}

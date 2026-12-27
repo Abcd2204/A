@@ -5,6 +5,7 @@ on:
     paths:
       - 'prop/opening_pressure.py'
       - 'scripts/opening_pressure_study.py'
+      - 'scripts/audit_pressure.py'
       - 'tests/test_opening_pressure.py'
       - '.github/workflows/opening-pressure.yml'
       - 'experiments/opening-pressure-v1.*'

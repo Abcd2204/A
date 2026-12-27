@@ -13,6 +13,7 @@ from prop.opening_pressure import (
 )
 from prop.regime_risk import block_indices
 from prop.vwap_replay import Policy, metrics, replay
+from scripts.audit_pressure import audit_limits
 from scripts.cycle_study import HASH, PRIMARY, panel, rolls
 from scripts.futures_catalog import download
 from scripts.regime_study import stress_stats
@@ -151,7 +152,9 @@ def run(data):
 
 
 def main():
-    result, ledger = run(panel(download()))
+    data = panel(download())
+    result, ledger = run(data)
+    print("Independent net bounds checked:", audit_limits(data, result["periods"]))
     path = Path("var")
     path.mkdir(exist_ok=True)
     raw = json.dumps(result, allow_nan=False, sort_keys=True, separators=(",", ":"))
