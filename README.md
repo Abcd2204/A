@@ -6,6 +6,14 @@ QuantFlow is a local US equity and ETF research platform with cash-account repla
 
 [Verification record](PROGRESS.md) · [Capital and evidence](RESEARCH_METHODOLOGY.md) · [Data rights and coverage](DATA_LIMITATIONS.md) · [Risk policy](RISK_POLICY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_PLAN.md)
 
+## First-break signal audit
+
+[中文訊號解析](docs/breakout-zh-HK.md) · [Frozen protocol](docs/breakout-protocol.md) · [Daily decisions](experiments/breakout-v1.csv) · [All results](experiments/breakout-v1.json)
+
+The five-minute breakout and relative-volume rule lost $951.50 after costs across two disjoint half-years. Zero of 24 complete ten-session windows qualified. Reject it. The daily record explains both the 23 hypothetical trades and the 225 days without trades.
+
+Use `python -m scripts.signal_viewer` at the repository root, then open `var/signals.html` locally. This uses the standard library and the archived decisions. After installing the research dependencies, run `uv run --frozen python -m scripts.breakout_study --explain 2023-07-20` to inspect a single day, or omit `--explain 2023-07-20` for a complete replay using the public data source.
+
 ## Opening pressure and ten-session feasibility
 
 [中文回測及可達性分析](docs/opening-pressure-zh-HK.md) · [Frozen protocol](docs/opening-pressure-protocol.md) · [Results](experiments/opening-pressure-v1.json) · [Trade ledger](experiments/opening-pressure-v1.csv)
@@ -37,7 +45,7 @@ The independent research module combines monthly Markov state estimates, trend a
 Use a clean checkout on a workstation or dedicated server. Install Git, CPython 3.12, Node.js 24 with npm and [uv](https://docs.astral.sh/uv/). A first install needs network access to PyPI and npm. After setup the demo and tests work offline. Run commands from the repository root. On Windows use x64 Python and install the Microsoft Visual C++ runtime required by XGBoost.
 
 ```sh
-git clone --branch qf/mnq-opening-pressure https://github.com/Abcd2204/A.git QuantFlow
+git clone --branch qf/mnq-signal-audit https://github.com/Abcd2204/A.git QuantFlow
 cd QuantFlow
 python -m pip install uv==0.12.23
 ```
