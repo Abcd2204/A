@@ -40,6 +40,7 @@ jobs:
           assert Path("var/entries.csv").read_text() == Path("experiments/entries-v1.csv").read_text()
           print("All policies, attribution, resamples and ledger entries matched.")
           PY
+          uv run --frozen python -m scripts.entry_audit
       - uses: actions/upload-artifact@v4
         with:
           name: mnq-entry-quality

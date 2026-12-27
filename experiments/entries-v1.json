@@ -1,0 +1,459 @@
+{
+  "assumptions": "Previously viewed NQ history, hypothetical MNQ, funding unverified.",
+  "data_sha256": "1577e60a7feab411e49da7a56c7052a64738cd1757cfd60aa11fd783ff43b60b",
+  "periods": {
+    "2023-05": {
+      "history": {
+        "all": {"best_cycle":0,"breached":false,"contracts":15,"costs":60,"cycles":0,"gains":0,"losses":780,"per_risk":-1,"per_trade":-97.5,"planned":780,"pnl":-780,"profitable":0,"trades":8,"worst_dd":810},
+        "all_double": {"best_cycle":0,"breached":false,"contracts":15,"costs":120,"cycles":0,"gains":0,"losses":840,"per_risk":-1,"per_trade":-105,"planned":840,"pnl":-840,"profitable":0,"trades":8,"worst_dd":862},
+        "both": {"best_cycle":341.5,"breached":false,"contracts":14,"costs":112,"cycles":0,"gains":430,"losses":746.5,"per_risk":-0.364841,"per_trade":-35.1667,"planned":867.5,"pnl":-316.5,"profitable":1,"trades":9,"worst_dd":841.5},
+        "cash": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "double": {"best_cycle":142.5,"breached":false,"contracts":14,"costs":112,"cycles":0,"gains":231,"losses":746.5,"per_risk":-0.594236,"per_trade":-57.2778,"planned":867.5,"pnl":-515.5,"profitable":1,"trades":9,"worst_dd":795.5},
+        "garch": {"best_cycle":217,"breached":false,"contracts":13,"costs":52,"cycles":0,"gains":217,"losses":654,"per_risk":-0.585791,"per_trade":-54.625,"planned":746,"pnl":-437,"profitable":1,"trades":8,"worst_dd":719},
+        "garch_double": {"best_cycle":209,"breached":false,"contracts":13,"costs":104,"cycles":0,"gains":209,"losses":698,"per_risk":-0.612782,"per_trade":-61.125,"planned":798,"pnl":-489,"profitable":1,"trades":8,"worst_dd":755},
+        "hmm": {"best_cycle":154.5,"breached":false,"contracts":15,"costs":60,"cycles":0,"gains":239,"losses":732,"per_risk":-0.583432,"per_trade":-54.7778,"planned":845,"pnl":-493,"profitable":1,"trades":9,"worst_dd":781},
+        "hmm_double": {"best_cycle":142.5,"breached":false,"contracts":15,"costs":120,"cycles":0,"gains":231,"losses":784,"per_risk":-0.61105,"per_trade":-61.4444,"planned":905,"pnl":-553,"profitable":1,"trades":9,"worst_dd":833},
+        "impact": {"best_cycle":152.5,"breached":false,"contracts":14,"costs":66,"cycles":0,"gains":237,"losses":706.5,"per_risk":-0.571516,"per_trade":-52.1667,"planned":821.5,"pnl":-469.5,"profitable":1,"trades":9,"worst_dd":755.5},
+        "kalman": {"best_cycle":154.5,"breached":false,"contracts":18,"costs":72,"cycles":0,"gains":239,"losses":838.5,"per_risk":-0.630058,"per_trade":-59.95,"planned":951.5,"pnl":-599.5,"profitable":1,"trades":10,"worst_dd":887.5},
+        "kalman_double": {"best_cycle":142.5,"breached":false,"contracts":18,"costs":144,"cycles":0,"gains":231,"losses":902.5,"per_risk":-0.656082,"per_trade":-67.15,"planned":1023.5,"pnl":-671.5,"profitable":1,"trades":10,"worst_dd":951.5},
+        "late": {"best_cycle":353.5,"breached":false,"contracts":14,"costs":56,"cycles":0,"gains":438,"losses":698.5,"per_risk":-0.32101,"per_trade":-28.9444,"planned":811.5,"pnl":-260.5,"profitable":1,"trades":9,"worst_dd":793.5},
+        "mean": {"best_cycle":0,"breached":false,"contracts":7,"costs":28,"cycles":0,"gains":0,"losses":409,"per_risk":-1,"per_trade":-102.25,"planned":409,"pnl":-409,"profitable":0,"trades":4,"worst_dd":439},
+        "meta": {"best_cycle":154.5,"breached":false,"contracts":14,"costs":56,"cycles":0,"gains":239,"losses":698.5,"per_risk":-0.566235,"per_trade":-51.0556,"planned":811.5,"pnl":-459.5,"profitable":1,"trades":9,"worst_dd":747.5},
+        "no_events": {"best_cycle":154.5,"breached":false,"contracts":14,"costs":56,"cycles":0,"gains":239,"losses":698.5,"per_risk":-0.566235,"per_trade":-51.0556,"planned":811.5,"pnl":-459.5,"profitable":1,"trades":9,"worst_dd":747.5},
+        "price": {"best_cycle":682,"breached":false,"contracts":96,"costs":384,"cycles":0,"gains":2910.5,"losses":3331,"per_risk":-0.087769,"per_trade":-7.25,"planned":4791,"pnl":-420.5,"profitable":19,"trades":58,"worst_dd":1209.5},
+        "price_double": {"best_cycle":525.5,"breached":false,"contracts":85,"costs":680,"cycles":0,"gains":2601.5,"losses":3181,"per_risk":-0.126515,"per_trade":-10.7315,"planned":4580.5,"pnl":-579.5,"profitable":17,"trades":54,"worst_dd":1259},
+        "ready_price": {"best_cycle":73,"breached":false,"contracts":60,"costs":240,"cycles":0,"gains":1329.5,"losses":2490,"per_risk":-0.338043,"per_trade":-30.5395,"planned":3433,"pnl":-1160.5,"profitable":10,"trades":38,"worst_dd":1221.5},
+        "ready_price_both": {"best_cycle":34.5,"breached":false,"contracts":45,"costs":360,"cycles":0,"gains":1039,"losses":2019,"per_risk":-0.370791,"per_trade":-33.7931,"planned":2643,"pnl":-980,"profitable":8,"trades":29,"worst_dd":1117},
+        "ready_price_double": {"best_cycle":17,"breached":false,"contracts":52,"costs":416,"cycles":0,"gains":1159,"losses":2266,"per_risk":-0.355206,"per_trade":-33.5455,"planned":3116.5,"pnl":-1107,"profitable":10,"trades":33,"worst_dd":1148},
+        "ready_price_impact": {"best_cycle":61,"breached":false,"contracts":57,"costs":276,"cycles":0,"gains":1241.5,"losses":2361,"per_risk":-0.342617,"per_trade":-31.0972,"planned":3267.5,"pnl":-1119.5,"profitable":10,"trades":36,"worst_dd":1176.5},
+        "ready_price_late": {"best_cycle":13.5,"breached":false,"contracts":48,"costs":192,"cycles":0,"gains":997.5,"losses":2011,"per_risk":-0.389134,"per_trade":-32.6935,"planned":2604.5,"pnl":-1013.5,"profitable":8,"trades":31,"worst_dd":1130},
+        "ready_price_no_events": {"best_cycle":73,"breached":false,"contracts":62,"costs":248,"cycles":0,"gains":1449,"losses":2511.5,"per_risk":-0.30262,"per_trade":-27.9605,"planned":3511,"pnl":-1062.5,"profitable":10,"trades":38,"worst_dd":1147.5},
+        "ready_volume": {"best_cycle":0,"breached":false,"contracts":19,"costs":76,"cycles":0,"gains":32,"losses":1144.5,"per_risk":-0.881188,"per_trade":-79.4643,"planned":1262.5,"pnl":-1112.5,"profitable":1,"trades":14,"worst_dd":1142.5},
+        "ready_volume_both": {"best_cycle":0,"breached":false,"contracts":17,"costs":136,"cycles":0,"gains":58,"losses":1077,"per_risk":-0.854149,"per_trade":-78.3846,"planned":1193,"pnl":-1019,"profitable":2,"trades":13,"worst_dd":1066.5},
+        "ready_volume_double": {"best_cycle":0,"breached":false,"contracts":16,"costs":128,"cycles":0,"gains":12,"losses":1066.5,"per_risk":-0.933599,"per_trade":-87.875,"planned":1129.5,"pnl":-1054.5,"profitable":1,"trades":12,"worst_dd":1076.5},
+        "ready_volume_impact": {"best_cycle":0,"breached":false,"contracts":19,"costs":86,"cycles":0,"gains":30,"losses":1152.5,"per_risk":-0.882122,"per_trade":-80.1786,"planned":1272.5,"pnl":-1122.5,"profitable":1,"trades":14,"worst_dd":1150.5},
+        "ready_volume_late": {"best_cycle":0,"breached":false,"contracts":20,"costs":80,"cycles":0,"gains":77,"losses":1155,"per_risk":-0.815431,"per_trade":-77,"planned":1322,"pnl":-1078,"profitable":2,"trades":14,"worst_dd":1095},
+        "ready_volume_no_events": {"best_cycle":0,"breached":false,"contracts":19,"costs":76,"cycles":0,"gains":32,"losses":1067.5,"per_risk":-0.873471,"per_trade":-86.2917,"planned":1185.5,"pnl":-1035.5,"profitable":1,"trades":12,"worst_dd":1065.5},
+        "stacked": {"best_cycle":0,"breached":false,"contracts":2,"costs":8,"cycles":0,"gains":0,"losses":104,"per_risk":-1,"per_trade":-104,"planned":104,"pnl":-104,"profitable":0,"trades":1,"worst_dd":134},
+        "strong": {"best_cycle":682,"breached":false,"contracts":96,"costs":384,"cycles":0,"gains":2910.5,"losses":3331,"per_risk":-0.087769,"per_trade":-7.25,"planned":4791,"pnl":-420.5,"profitable":19,"trades":58,"worst_dd":1209.5},
+        "strong_double": {"best_cycle":525.5,"breached":false,"contracts":85,"costs":680,"cycles":0,"gains":2601.5,"losses":3181,"per_risk":-0.126515,"per_trade":-10.7315,"planned":4580.5,"pnl":-579.5,"profitable":17,"trades":54,"worst_dd":1259},
+        "unknown": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "volume": {"best_cycle":16,"breached":false,"contracts":25,"costs":100,"cycles":0,"gains":245,"losses":1316.5,"per_risk":-0.704471,"per_trade":-59.5278,"planned":1521,"pnl":-1071.5,"profitable":3,"trades":18,"worst_dd":1241.5},
+        "volume_double": {"best_cycle":0,"breached":false,"contracts":21,"costs":168,"cycles":0,"gains":221,"losses":1241.5,"per_risk":-0.731541,"per_trade":-63.7812,"planned":1395,"pnl":-1020.5,"profitable":2,"trades":16,"worst_dd":1186.5}
+      },
+      "quality": {
+        "all": {"accepted":9,"auc":0.41498,"brier":0.203601,"eligible_accepted":8,"mae_r":1.090631,"mean_p":0.308341},
+        "eligible": 47,
+        "garch": {"accepted":8,"auc":0.493927,"brier":0.198841,"eligible_accepted":8,"mae_r":1.069613,"mean_p":0.303435},
+        "hmm": {"accepted":9,"auc":0.421053,"brier":0.200322,"eligible_accepted":9,"mae_r":1.078457,"mean_p":0.303669},
+        "kalman": {"accepted":10,"auc":0.481781,"brier":0.199657,"eligible_accepted":10,"mae_r":1.081376,"mean_p":0.308342},
+        "mean": {"accepted":5,"auc":0.368421,"brier":0.196678,"eligible_accepted":4,"mae_r":1.087104,"mean_p":0.313809},
+        "meta": {"accepted":9,"auc":0.502024,"brier":0.197364,"eligible_accepted":9,"mae_r":1.069614,"mean_p":0.304073},
+        "observed_win_rate": 0.254902,
+        "predictions": 51
+      }
+    },
+    "2023-06": {
+      "history": {
+        "all": {"best_cycle":0,"breached":false,"contracts":23,"costs":92,"cycles":0,"gains":0,"losses":994,"per_risk":-0.925512,"per_trade":-90.3636,"planned":1074,"pnl":-994,"profitable":0,"trades":11,"worst_dd":1024},
+        "all_double": {"best_cycle":0,"breached":false,"contracts":22,"costs":176,"cycles":0,"gains":0,"losses":1038.5,"per_risk":-0.928476,"per_trade":-94.4091,"planned":1118.5,"pnl":-1038.5,"profitable":0,"trades":11,"worst_dd":1060.5},
+        "both": {"best_cycle":430,"breached":false,"contracts":24,"costs":192,"cycles":0,"gains":430,"losses":1117.5,"per_risk":-0.533566,"per_trade":-52.8846,"planned":1288.5,"pnl":-687.5,"profitable":1,"trades":13,"worst_dd":841.5},
+        "cash": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "double": {"best_cycle":231,"breached":false,"contracts":24,"costs":192,"cycles":0,"gains":231,"losses":1087.5,"per_risk":-0.664726,"per_trade":-65.8846,"planned":1288.5,"pnl":-856.5,"profitable":1,"trades":13,"worst_dd":878.5},
+        "garch": {"best_cycle":367,"breached":false,"contracts":28,"costs":112,"cycles":0,"gains":584,"losses":971.5,"per_risk":-0.287356,"per_trade":-27.6786,"planned":1348.5,"pnl":-387.5,"profitable":3,"trades":14,"worst_dd":920.5},
+        "garch_double": {"best_cycle":351,"breached":false,"contracts":28,"costs":224,"cycles":0,"gains":560,"losses":1059.5,"per_risk":-0.342006,"per_trade":-35.6786,"planned":1460.5,"pnl":-499.5,"profitable":3,"trades":14,"worst_dd":976.5},
+        "hmm": {"best_cycle":239,"breached":false,"contracts":26,"costs":104,"cycles":0,"gains":351.5,"losses":946,"per_risk":-0.476744,"per_trade":-45.7308,"planned":1247,"pnl":-594.5,"profitable":2,"trades":13,"worst_dd":781},
+        "hmm_double": {"best_cycle":231,"breached":false,"contracts":26,"costs":208,"cycles":0,"gains":331.5,"losses":1030,"per_risk":-0.517024,"per_trade":-53.7308,"planned":1351,"pnl":-698.5,"profitable":2,"trades":13,"worst_dd":833},
+        "impact": {"best_cycle":237,"breached":false,"contracts":24,"costs":124,"cycles":0,"gains":237,"losses":1025.5,"per_risk":-0.646047,"per_trade":-60.6538,"planned":1220.5,"pnl":-788.5,"profitable":1,"trades":13,"worst_dd":816.5},
+        "kalman": {"best_cycle":239,"breached":false,"contracts":26,"costs":104,"cycles":0,"gains":239,"losses":1052.5,"per_risk":-0.653151,"per_trade":-62.5769,"planned":1245.5,"pnl":-813.5,"profitable":1,"trades":13,"worst_dd":887.5},
+        "kalman_double": {"best_cycle":231,"breached":false,"contracts":26,"costs":208,"cycles":0,"gains":231,"losses":1148.5,"per_risk":-0.679881,"per_trade":-70.5769,"planned":1349.5,"pnl":-917.5,"profitable":1,"trades":13,"worst_dd":951.5},
+        "late": {"best_cycle":438,"breached":false,"contracts":24,"costs":96,"cycles":0,"gains":438,"losses":1029.5,"per_risk":-0.496017,"per_trade":-45.5,"planned":1192.5,"pnl":-591.5,"profitable":1,"trades":13,"worst_dd":793.5},
+        "mean": {"best_cycle":0,"breached":false,"contracts":7,"costs":28,"cycles":0,"gains":0,"losses":409,"per_risk":-1,"per_trade":-102.25,"planned":409,"pnl":-409,"profitable":0,"trades":4,"worst_dd":439},
+        "meta": {"best_cycle":239,"breached":false,"contracts":24,"costs":96,"cycles":0,"gains":239,"losses":999.5,"per_risk":-0.637736,"per_trade":-58.5,"planned":1192.5,"pnl":-760.5,"profitable":1,"trades":13,"worst_dd":790.5},
+        "no_events": {"best_cycle":239,"breached":false,"contracts":22,"costs":88,"cycles":0,"gains":239,"losses":912.5,"per_risk":-0.609227,"per_trade":-56.125,"planned":1105.5,"pnl":-673.5,"profitable":1,"trades":12,"worst_dd":747.5},
+        "price": {"best_cycle":426.5,"breached":false,"contracts":100,"costs":400,"cycles":0,"gains":2521,"losses":3612,"per_risk":-0.209445,"per_trade":-16.5303,"planned":5209,"pnl":-1091,"profitable":20,"trades":66,"worst_dd":1304.5},
+        "price_double": {"best_cycle":416.5,"breached":false,"contracts":73,"costs":584,"cycles":0,"gains":1721.5,"losses":2919.5,"per_risk":-0.300477,"per_trade":-22.1852,"planned":3987,"pnl":-1198,"profitable":15,"trades":54,"worst_dd":1303.5},
+        "ready_price": {"best_cycle":363.5,"breached":false,"contracts":82,"costs":328,"cycles":0,"gains":1840,"losses":3039.5,"per_risk":-0.279116,"per_trade":-21.8091,"planned":4297.5,"pnl":-1199.5,"profitable":16,"trades":55,"worst_dd":1347.5},
+        "ready_price_both": {"best_cycle":631,"breached":false,"contracts":78,"costs":624,"cycles":0,"gains":2059,"losses":2887,"per_risk":-0.198633,"per_trade":-17.617,"planned":4168.5,"pnl":-828,"profitable":15,"trades":47,"worst_dd":1135},
+        "ready_price_double": {"best_cycle":416.5,"breached":false,"contracts":74,"costs":592,"cycles":0,"gains":1704.5,"losses":2890,"per_risk":-0.287394,"per_trade":-23.2451,"planned":4125,"pnl":-1185.5,"profitable":16,"trades":51,"worst_dd":1274},
+        "ready_price_impact": {"best_cycle":454.5,"breached":false,"contracts":81,"costs":392,"cycles":0,"gains":1813,"losses":2953,"per_risk":-0.267731,"per_trade":-21.1111,"planned":4258,"pnl":-1140,"profitable":16,"trades":54,"worst_dd":1290.5},
+        "ready_price_late": {"best_cycle":382.5,"breached":false,"contracts":81,"costs":324,"cycles":0,"gains":1850,"losses":2867.5,"per_risk":-0.257758,"per_trade":-20.7653,"planned":3947.5,"pnl":-1017.5,"profitable":15,"trades":49,"worst_dd":1177.5},
+        "ready_price_no_events": {"best_cycle":517,"breached":false,"contracts":90,"costs":360,"cycles":0,"gains":2113,"losses":3199.5,"per_risk":-0.233857,"per_trade":-20.1204,"planned":4646,"pnl":-1086.5,"profitable":16,"trades":54,"worst_dd":1222.5},
+        "ready_volume": {"best_cycle":69.5,"breached":false,"contracts":20,"costs":80,"cycles":0,"gains":101.5,"losses":1144.5,"per_risk":-0.796791,"per_trade":-69.5333,"planned":1309,"pnl":-1043,"profitable":2,"trades":15,"worst_dd":1153},
+        "ready_volume_both": {"best_cycle":35.5,"breached":false,"contracts":18,"costs":144,"cycles":0,"gains":93.5,"losses":1077,"per_risk":-0.790913,"per_trade":-70.25,"planned":1243.5,"pnl":-983.5,"profitable":3,"trades":14,"worst_dd":1066.5},
+        "ready_volume_double": {"best_cycle":65.5,"breached":false,"contracts":17,"costs":136,"cycles":0,"gains":77.5,"losses":1066.5,"per_risk":-0.838136,"per_trade":-76.0769,"planned":1180,"pnl":-989,"profitable":2,"trades":13,"worst_dd":1091},
+        "ready_volume_impact": {"best_cycle":69.5,"breached":false,"contracts":20,"costs":90,"cycles":0,"gains":99.5,"losses":1152.5,"per_risk":-0.798332,"per_trade":-70.2,"planned":1319,"pnl":-1053,"profitable":2,"trades":15,"worst_dd":1161},
+        "ready_volume_late": {"best_cycle":39.5,"breached":false,"contracts":21,"costs":84,"cycles":0,"gains":116.5,"losses":1155,"per_risk":-0.75886,"per_trade":-69.2333,"planned":1368.5,"pnl":-1038.5,"profitable":3,"trades":15,"worst_dd":1124.5},
+        "ready_volume_no_events": {"best_cycle":69.5,"breached":false,"contracts":20,"costs":80,"cycles":0,"gains":101.5,"losses":1067.5,"per_risk":-0.784091,"per_trade":-74.3077,"planned":1232,"pnl":-966,"profitable":2,"trades":13,"worst_dd":1076},
+        "stacked": {"best_cycle":0,"breached":false,"contracts":2,"costs":8,"cycles":0,"gains":0,"losses":104,"per_risk":-1,"per_trade":-104,"planned":104,"pnl":-104,"profitable":0,"trades":1,"worst_dd":134},
+        "strong": {"best_cycle":426.5,"breached":false,"contracts":100,"costs":400,"cycles":0,"gains":2521,"losses":3612,"per_risk":-0.209445,"per_trade":-16.5303,"planned":5209,"pnl":-1091,"profitable":20,"trades":66,"worst_dd":1304.5},
+        "strong_double": {"best_cycle":416.5,"breached":false,"contracts":73,"costs":584,"cycles":0,"gains":1721.5,"losses":2919.5,"per_risk":-0.300477,"per_trade":-22.1852,"planned":3987,"pnl":-1198,"profitable":15,"trades":54,"worst_dd":1303.5},
+        "unknown": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "volume": {"best_cycle":69.5,"breached":false,"contracts":20,"costs":80,"cycles":0,"gains":101.5,"losses":1136.5,"per_risk":-0.795542,"per_trade":-69,"planned":1301,"pnl":-1035,"profitable":2,"trades":15,"worst_dd":1164.5},
+        "volume_double": {"best_cycle":65.5,"breached":false,"contracts":17,"costs":136,"cycles":0,"gains":77.5,"losses":1086.5,"per_risk":-0.840833,"per_trade":-72.0714,"planned":1200,"pnl":-1009,"profitable":2,"trades":14,"worst_dd":1134.5}
+      },
+      "quality": {
+        "all": {"accepted":12,"auc":0.423903,"brier":0.219714,"eligible_accepted":11,"mae_r":1.144129,"mean_p":0.316515},
+        "eligible": 68,
+        "garch": {"accepted":14,"auc":0.478058,"brier":0.216251,"eligible_accepted":14,"mae_r":1.130608,"mean_p":0.314865},
+        "hmm": {"accepted":13,"auc":0.439776,"brier":0.215888,"eligible_accepted":13,"mae_r":1.135628,"mean_p":0.316127},
+        "kalman": {"accepted":13,"auc":0.45845,"brier":0.215695,"eligible_accepted":13,"mae_r":1.138586,"mean_p":0.319622},
+        "mean": {"accepted":5,"auc":0.3324,"brier":0.211001,"eligible_accepted":4,"mae_r":1.128282,"mean_p":0.312861},
+        "meta": {"accepted":13,"auc":0.487395,"brier":0.213862,"eligible_accepted":13,"mae_r":1.130111,"mean_p":0.317079},
+        "observed_win_rate": 0.291667,
+        "predictions": 72
+      }
+    },
+    "2023-07": {
+      "history": {
+        "all": {"best_cycle":0,"breached":false,"contracts":23,"costs":92,"cycles":0,"gains":0,"losses":994,"per_risk":-0.925512,"per_trade":-90.3636,"planned":1074,"pnl":-994,"profitable":0,"trades":11,"worst_dd":1024},
+        "all_double": {"best_cycle":0,"breached":false,"contracts":22,"costs":176,"cycles":0,"gains":0,"losses":1038.5,"per_risk":-0.928476,"per_trade":-94.4091,"planned":1118.5,"pnl":-1038.5,"profitable":0,"trades":11,"worst_dd":1060.5},
+        "both": {"best_cycle":341.5,"breached":false,"contracts":24,"costs":192,"cycles":0,"gains":430,"losses":1117.5,"per_risk":-0.533566,"per_trade":-52.8846,"planned":1288.5,"pnl":-687.5,"profitable":1,"trades":13,"worst_dd":841.5},
+        "cash": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "double": {"best_cycle":142.5,"breached":false,"contracts":24,"costs":192,"cycles":0,"gains":231,"losses":1087.5,"per_risk":-0.664726,"per_trade":-65.8846,"planned":1288.5,"pnl":-856.5,"profitable":1,"trades":13,"worst_dd":878.5},
+        "garch": {"best_cycle":367,"breached":false,"contracts":28,"costs":112,"cycles":0,"gains":584,"losses":971.5,"per_risk":-0.287356,"per_trade":-27.6786,"planned":1348.5,"pnl":-387.5,"profitable":3,"trades":14,"worst_dd":920.5},
+        "garch_double": {"best_cycle":351,"breached":false,"contracts":28,"costs":224,"cycles":0,"gains":560,"losses":1059.5,"per_risk":-0.342006,"per_trade":-35.6786,"planned":1460.5,"pnl":-499.5,"profitable":3,"trades":14,"worst_dd":976.5},
+        "hmm": {"best_cycle":154.5,"breached":false,"contracts":26,"costs":104,"cycles":0,"gains":351.5,"losses":946,"per_risk":-0.476744,"per_trade":-45.7308,"planned":1247,"pnl":-594.5,"profitable":2,"trades":13,"worst_dd":781},
+        "hmm_double": {"best_cycle":142.5,"breached":false,"contracts":26,"costs":208,"cycles":0,"gains":331.5,"losses":1030,"per_risk":-0.517024,"per_trade":-53.7308,"planned":1351,"pnl":-698.5,"profitable":2,"trades":13,"worst_dd":833},
+        "impact": {"best_cycle":152.5,"breached":false,"contracts":24,"costs":124,"cycles":0,"gains":237,"losses":1025.5,"per_risk":-0.646047,"per_trade":-60.6538,"planned":1220.5,"pnl":-788.5,"profitable":1,"trades":13,"worst_dd":816.5},
+        "kalman": {"best_cycle":154.5,"breached":false,"contracts":26,"costs":104,"cycles":0,"gains":239,"losses":1052.5,"per_risk":-0.653151,"per_trade":-62.5769,"planned":1245.5,"pnl":-813.5,"profitable":1,"trades":13,"worst_dd":887.5},
+        "kalman_double": {"best_cycle":142.5,"breached":false,"contracts":26,"costs":208,"cycles":0,"gains":231,"losses":1148.5,"per_risk":-0.679881,"per_trade":-70.5769,"planned":1349.5,"pnl":-917.5,"profitable":1,"trades":13,"worst_dd":951.5},
+        "late": {"best_cycle":353.5,"breached":false,"contracts":24,"costs":96,"cycles":0,"gains":438,"losses":1029.5,"per_risk":-0.496017,"per_trade":-45.5,"planned":1192.5,"pnl":-591.5,"profitable":1,"trades":13,"worst_dd":793.5},
+        "mean": {"best_cycle":0,"breached":false,"contracts":7,"costs":28,"cycles":0,"gains":0,"losses":409,"per_risk":-1,"per_trade":-102.25,"planned":409,"pnl":-409,"profitable":0,"trades":4,"worst_dd":439},
+        "meta": {"best_cycle":154.5,"breached":false,"contracts":24,"costs":96,"cycles":0,"gains":239,"losses":999.5,"per_risk":-0.637736,"per_trade":-58.5,"planned":1192.5,"pnl":-760.5,"profitable":1,"trades":13,"worst_dd":790.5},
+        "no_events": {"best_cycle":154.5,"breached":false,"contracts":22,"costs":88,"cycles":0,"gains":239,"losses":912.5,"per_risk":-0.609227,"per_trade":-56.125,"planned":1105.5,"pnl":-673.5,"profitable":1,"trades":12,"worst_dd":747.5},
+        "price": {"best_cycle":306.5,"breached":false,"contracts":91,"costs":364,"cycles":0,"gains":2500.5,"losses":3206,"per_risk":-0.15172,"per_trade":-11.5656,"planned":4650,"pnl":-705.5,"profitable":19,"trades":61,"worst_dd":1304.5},
+        "price_double": {"best_cycle":255.5,"breached":false,"contracts":64,"costs":512,"cycles":0,"gains":1671,"losses":2468.5,"per_risk":-0.235181,"per_trade":-15.95,"planned":3391,"pnl":-797.5,"profitable":15,"trades":50,"worst_dd":1344},
+        "ready_price": {"best_cycle":243.5,"breached":false,"contracts":84,"costs":336,"cycles":0,"gains":2030.5,"losses":3071.5,"per_risk":-0.238215,"per_trade":-18.2632,"planned":4370,"pnl":-1041,"profitable":17,"trades":57,"worst_dd":1347.5},
+        "ready_price_both": {"best_cycle":796,"breached":false,"contracts":87,"costs":696,"cycles":0,"gains":2509.5,"losses":3283.5,"per_risk":-0.163222,"per_trade":-14.6038,"planned":4742,"pnl":-774,"profitable":17,"trades":53,"worst_dd":1135},
+        "ready_price_double": {"best_cycle":314.5,"breached":false,"contracts":76,"costs":608,"cycles":0,"gains":1891,"losses":2926,"per_risk":-0.246106,"per_trade":-19.5283,"planned":4205.5,"pnl":-1035,"profitable":17,"trades":53,"worst_dd":1274},
+        "ready_price_impact": {"best_cycle":358.5,"breached":false,"contracts":83,"costs":400,"cycles":0,"gains":2003.5,"losses":2985,"per_risk":-0.226648,"per_trade":-17.5268,"planned":4330.5,"pnl":-981.5,"profitable":17,"trades":56,"worst_dd":1290.5},
+        "ready_price_late": {"best_cycle":618.5,"breached":false,"contracts":86,"costs":344,"cycles":0,"gains":2043.5,"losses":3038.5,"per_risk":-0.23924,"per_trade":-19.1346,"planned":4159,"pnl":-995,"profitable":16,"trades":52,"worst_dd":1177.5},
+        "ready_price_no_events": {"best_cycle":397,"breached":false,"contracts":93,"costs":372,"cycles":0,"gains":2303.5,"losses":3306.5,"per_risk":-0.209242,"per_trade":-17.5965,"planned":4793.5,"pnl":-1003,"profitable":17,"trades":57,"worst_dd":1222.5},
+        "ready_volume": {"best_cycle":190.5,"breached":false,"contracts":23,"costs":92,"cycles":0,"gains":365,"losses":1250.5,"per_risk":-0.575187,"per_trade":-49.1944,"planned":1539.5,"pnl":-885.5,"profitable":4,"trades":18,"worst_dd":1153},
+        "ready_volume_both": {"best_cycle":90,"breached":false,"contracts":22,"costs":176,"cycles":0,"gains":354.5,"losses":1286.5,"per_risk":-0.587827,"per_trade":-51.7778,"planned":1585.5,"pnl":-932,"profitable":5,"trades":18,"worst_dd":1101},
+        "ready_volume_double": {"best_cycle":186.5,"breached":false,"contracts":20,"costs":160,"cycles":0,"gains":333,"losses":1176.5,"per_risk":-0.59297,"per_trade":-52.7188,"planned":1422.5,"pnl":-843.5,"profitable":4,"trades":16,"worst_dd":1091},
+        "ready_volume_impact": {"best_cycle":190.5,"breached":false,"contracts":23,"costs":102,"cycles":0,"gains":363,"losses":1258.5,"per_risk":-0.577928,"per_trade":-49.75,"planned":1549.5,"pnl":-895.5,"profitable":4,"trades":18,"worst_dd":1161},
+        "ready_volume_late": {"best_cycle":193.5,"breached":false,"contracts":24,"costs":96,"cycles":0,"gains":385.5,"losses":1261,"per_risk":-0.54753,"per_trade":-48.6389,"planned":1599,"pnl":-875.5,"profitable":5,"trades":18,"worst_dd":1124.5},
+        "ready_volume_no_events": {"best_cycle":95,"breached":false,"contracts":23,"costs":92,"cycles":0,"gains":365,"losses":1163,"per_risk":-0.549587,"per_trade":-49.875,"planned":1452,"pnl":-798,"profitable":4,"trades":16,"worst_dd":1099.5},
+        "stacked": {"best_cycle":0,"breached":false,"contracts":2,"costs":8,"cycles":0,"gains":0,"losses":104,"per_risk":-1,"per_trade":-104,"planned":104,"pnl":-104,"profitable":0,"trades":1,"worst_dd":134},
+        "strong": {"best_cycle":306.5,"breached":false,"contracts":91,"costs":364,"cycles":0,"gains":2500.5,"losses":3206,"per_risk":-0.15172,"per_trade":-11.5656,"planned":4650,"pnl":-705.5,"profitable":19,"trades":61,"worst_dd":1304.5},
+        "strong_double": {"best_cycle":255.5,"breached":false,"contracts":64,"costs":512,"cycles":0,"gains":1671,"losses":2468.5,"per_risk":-0.235181,"per_trade":-15.95,"planned":3391,"pnl":-797.5,"profitable":15,"trades":50,"worst_dd":1344},
+        "unknown": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "volume": {"best_cycle":190.5,"breached":false,"contracts":22,"costs":88,"cycles":0,"gains":365,"losses":1175.5,"per_risk":-0.553431,"per_trade":-47.6765,"planned":1464.5,"pnl":-810.5,"profitable":4,"trades":17,"worst_dd":1150.5},
+        "volume_double": {"best_cycle":186.5,"breached":false,"contracts":20,"costs":160,"cycles":0,"gains":333,"losses":1180,"per_risk":-0.593969,"per_trade":-52.9375,"planned":1426,"pnl":-847,"profitable":4,"trades":16,"worst_dd":1171}
+      },
+      "placebo": {"distinct_pnl":840,"draws":1000,"forced_picks":1,"matched_candidates":13,"pnl_trades_contracts":[[-785.04,13,24],[-75.25,13,25],[714.16,13,25]]},
+      "quality": {
+        "all": {"accepted":12,"auc":0.43083,"brier":0.220311,"eligible_accepted":11,"mae_r":1.173479,"mean_p":0.3133},
+        "eligible": 74,
+        "garch": {"accepted":14,"auc":0.473518,"brier":0.217416,"eligible_accepted":14,"mae_r":1.162151,"mean_p":0.311896},
+        "hmm": {"accepted":13,"auc":0.437945,"brier":0.217163,"eligible_accepted":13,"mae_r":1.166952,"mean_p":0.31319},
+        "kalman": {"accepted":13,"auc":0.453755,"brier":0.216875,"eligible_accepted":13,"mae_r":1.169079,"mean_p":0.316054},
+        "mean": {"accepted":5,"auc":0.345059,"brier":0.211904,"eligible_accepted":4,"mae_r":1.161437,"mean_p":0.312719},
+        "meta": {"accepted":13,"auc":0.471937,"brier":0.21537,"eligible_accepted":13,"mae_r":1.162177,"mean_p":0.314029},
+        "observed_win_rate": 0.294872,
+        "predictions": 78
+      },
+      "versus": {
+        "ready_price": {"avoided":30,"common_sizing_delta":-31,"gain_given_up":1911,"kept":11,"loss_saved":2377,"missed":16,"new":2,"new_net":-154.5,"skipped_flat":0},
+        "ready_volume": {"avoided":13,"common_sizing_delta":0,"gain_given_up":365,"kept":1,"loss_saved":1146.5,"missed":4,"new":12,"new_net":-656.5,"skipped_flat":0},
+        "volume": {"avoided":12,"common_sizing_delta":0,"gain_given_up":365,"kept":1,"loss_saved":1071.5,"missed":4,"new":12,"new_net":-656.5,"skipped_flat":0}
+      }
+    },
+    "2025-01": {
+      "history": {
+        "all": {"best_cycle":205.5,"breached":false,"contracts":21,"costs":84,"cycles":0,"gains":965,"losses":913.5,"per_risk":0.039343,"per_trade":3.9615,"planned":1309,"pnl":51.5,"profitable":4,"trades":13,"worst_dd":781},
+        "all_double": {"best_cycle":181.5,"breached":false,"contracts":18,"costs":144,"cycles":0,"gains":787.5,"losses":870.5,"per_risk":-0.068005,"per_trade":-6.3846,"planned":1220.5,"pnl":-83,"profitable":4,"trades":13,"worst_dd":654},
+        "both": {"best_cycle":143.5,"breached":false,"contracts":18,"costs":144,"cycles":0,"gains":589.5,"losses":996,"per_risk":-0.317454,"per_trade":-29.0357,"planned":1280.5,"pnl":-406.5,"profitable":3,"trades":14,"worst_dd":809},
+        "cash": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "double": {"best_cycle":181.5,"breached":false,"contracts":18,"costs":144,"cycles":0,"gains":787.5,"losses":930.5,"per_risk":-0.111675,"per_trade":-10.2143,"planned":1280.5,"pnl":-143,"profitable":4,"trades":14,"worst_dd":612},
+        "garch": {"best_cycle":205.5,"breached":false,"contracts":22,"costs":88,"cycles":0,"gains":1025.5,"losses":973.5,"per_risk":0.037942,"per_trade":3.7143,"planned":1370.5,"pnl":52,"profitable":4,"trades":14,"worst_dd":750},
+        "garch_double": {"best_cycle":181.5,"breached":false,"contracts":19,"costs":152,"cycles":0,"gains":844,"losses":930.5,"per_risk":-0.067263,"per_trade":-6.1786,"planned":1286,"pnl":-86.5,"profitable":4,"trades":14,"worst_dd":612},
+        "hmm": {"best_cycle":315,"breached":false,"contracts":18,"costs":72,"cycles":0,"gains":965,"losses":864,"per_risk":0.080191,"per_trade":7.7692,"planned":1259.5,"pnl":101,"profitable":4,"trades":13,"worst_dd":750},
+        "hmm_double": {"best_cycle":303,"breached":false,"contracts":15,"costs":120,"cycles":0,"gains":787.5,"losses":809,"per_risk":-0.01855,"per_trade":-1.6538,"planned":1159,"pnl":-21.5,"profitable":4,"trades":13,"worst_dd":612},
+        "impact": {"best_cycle":199.5,"breached":false,"contracts":21,"costs":102,"cycles":0,"gains":963,"losses":989.5,"per_risk":-0.019106,"per_trade":-1.8929,"planned":1387,"pnl":-26.5,"profitable":4,"trades":14,"worst_dd":760},
+        "kalman": {"best_cycle":205.5,"breached":false,"contracts":19,"costs":76,"cycles":0,"gains":1025.5,"losses":771.5,"per_risk":0.217373,"per_trade":21.1667,"planned":1168.5,"pnl":254,"profitable":4,"trades":12,"worst_dd":548},
+        "kalman_double": {"best_cycle":181.5,"breached":false,"contracts":17,"costs":136,"cycles":0,"gains":844,"losses":780,"per_risk":0.056363,"per_trade":5.3333,"planned":1135.5,"pnl":64,"profitable":4,"trades":12,"worst_dd":461.5},
+        "late": {"best_cycle":167.5,"breached":false,"contracts":21,"costs":84,"cycles":0,"gains":601.5,"losses":1096.5,"per_risk":-0.361578,"per_trade":-35.3571,"planned":1369,"pnl":-495,"profitable":3,"trades":14,"worst_dd":933.5},
+        "mean": {"best_cycle":645.5,"breached":false,"contracts":23,"costs":92,"cycles":0,"gains":1238,"losses":944.5,"per_risk":0.190646,"per_trade":18.3438,"planned":1539.5,"pnl":293.5,"profitable":6,"trades":16,"worst_dd":808},
+        "meta": {"best_cycle":205.5,"breached":false,"contracts":21,"costs":84,"cycles":0,"gains":965,"losses":973.5,"per_risk":-0.006209,"per_trade":-0.6071,"planned":1369,"pnl":-8.5,"profitable":4,"trades":14,"worst_dd":750},
+        "no_events": {"best_cycle":205.5,"breached":false,"contracts":18,"costs":72,"cycles":0,"gains":705.5,"losses":788,"per_risk":-0.077103,"per_trade":-7.5,"planned":1070,"pnl":-82.5,"profitable":3,"trades":11,"worst_dd":564.5},
+        "price": {"best_cycle":1033,"breached":false,"contracts":61,"costs":244,"cycles":0,"gains":3221,"losses":2757.5,"per_risk":0.105737,"per_trade":10.3,"planned":4383.5,"pnl":463.5,"profitable":16,"trades":45,"worst_dd":993.5},
+        "price_double": {"best_cycle":579,"breached":false,"contracts":53,"costs":424,"cycles":0,"gains":2384,"losses":2562,"per_risk":-0.045794,"per_trade":-4.3415,"planned":3887,"pnl":-178,"profitable":14,"trades":41,"worst_dd":855},
+        "ready_price": {"best_cycle":1033,"breached":false,"contracts":40,"costs":160,"cycles":0,"gains":2639.5,"losses":1477.5,"per_risk":0.428229,"per_trade":41.5,"planned":2713.5,"pnl":1162,"profitable":12,"trades":28,"worst_dd":808},
+        "ready_price_both": {"best_cycle":750.5,"breached":false,"contracts":35,"costs":280,"cycles":0,"gains":1808.5,"losses":1532,"per_risk":0.110181,"per_trade":10.2407,"planned":2509.5,"pnl":276.5,"profitable":10,"trades":27,"worst_dd":788.5},
+        "ready_price_double": {"best_cycle":762,"breached":false,"contracts":35,"costs":280,"cycles":0,"gains":2001.5,"losses":1466.5,"per_risk":0.21319,"per_trade":19.8148,"planned":2509.5,"pnl":535,"profitable":11,"trades":27,"worst_dd":741},
+        "ready_price_impact": {"best_cycle":1029,"breached":false,"contracts":40,"costs":188,"cycles":0,"gains":2631.5,"losses":1497.5,"per_risk":0.413642,"per_trade":40.5,"planned":2741.5,"pnl":1134,"profitable":12,"trades":28,"worst_dd":818},
+        "ready_price_late": {"best_cycle":1002.5,"breached":false,"contracts":40,"costs":160,"cycles":0,"gains":2262.5,"losses":1600.5,"per_risk":0.243965,"per_trade":23.6429,"planned":2713.5,"pnl":662,"profitable":11,"trades":28,"worst_dd":901},
+        "ready_price_no_events": {"best_cycle":606.5,"breached":false,"contracts":35,"costs":140,"cycles":0,"gains":2145,"losses":1224,"per_risk":0.414026,"per_trade":40.0435,"planned":2224.5,"pnl":921,"profitable":10,"trades":23,"worst_dd":622.5},
+        "ready_volume": {"best_cycle":0,"breached":false,"contracts":2,"costs":8,"cycles":0,"gains":0,"losses":119,"per_risk":-1,"per_trade":-119,"planned":119,"pnl":-119,"profitable":0,"trades":1,"worst_dd":119},
+        "ready_volume_both": {"best_cycle":0,"breached":false,"contracts":1,"costs":8,"cycles":0,"gains":0,"losses":63.5,"per_risk":-1,"per_trade":-63.5,"planned":63.5,"pnl":-63.5,"profitable":0,"trades":1,"worst_dd":67.5},
+        "ready_volume_double": {"best_cycle":0,"breached":false,"contracts":1,"costs":8,"cycles":0,"gains":0,"losses":63.5,"per_risk":-1,"per_trade":-63.5,"planned":63.5,"pnl":-63.5,"profitable":0,"trades":1,"worst_dd":63.5},
+        "ready_volume_impact": {"best_cycle":0,"breached":false,"contracts":2,"costs":10,"cycles":0,"gains":0,"losses":121,"per_risk":-1,"per_trade":-121,"planned":121,"pnl":-121,"profitable":0,"trades":1,"worst_dd":121},
+        "ready_volume_late": {"best_cycle":0,"breached":false,"contracts":2,"costs":8,"cycles":0,"gains":0,"losses":119,"per_risk":-1,"per_trade":-119,"planned":119,"pnl":-119,"profitable":0,"trades":1,"worst_dd":135},
+        "ready_volume_no_events": {"best_cycle":0,"breached":false,"contracts":2,"costs":8,"cycles":0,"gains":0,"losses":119,"per_risk":-1,"per_trade":-119,"planned":119,"pnl":-119,"profitable":0,"trades":1,"worst_dd":119},
+        "stacked": {"best_cycle":0,"breached":false,"contracts":2,"costs":8,"cycles":0,"gains":0,"losses":119,"per_risk":-1,"per_trade":-119,"planned":119,"pnl":-119,"profitable":0,"trades":1,"worst_dd":119},
+        "strong": {"best_cycle":1033,"breached":false,"contracts":60,"costs":240,"cycles":0,"gains":3221,"losses":2634.5,"per_risk":0.13766,"per_trade":13.3295,"planned":4260.5,"pnl":586.5,"profitable":16,"trades":44,"worst_dd":870.5},
+        "strong_double": {"best_cycle":579,"breached":false,"contracts":53,"costs":424,"cycles":0,"gains":2384,"losses":2562,"per_risk":-0.045794,"per_trade":-4.3415,"planned":3887,"pnl":-178,"profitable":14,"trades":41,"worst_dd":855},
+        "unknown": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "volume": {"best_cycle":209.5,"breached":false,"contracts":7,"costs":28,"cycles":0,"gains":332.5,"losses":473.5,"per_risk":-0.210448,"per_trade":-23.5,"planned":670,"pnl":-141,"profitable":2,"trades":6,"worst_dd":684},
+        "volume_double": {"best_cycle":324.5,"breached":false,"contracts":4,"costs":32,"cycles":0,"gains":324.5,"losses":177.5,"per_risk":0.384817,"per_trade":36.75,"planned":382,"pnl":147,"profitable":2,"trades":4,"worst_dd":314}
+      },
+      "placebo": {"distinct_pnl":831,"draws":1000,"forced_picks":3,"matched_candidates":14,"pnl_trades_contracts":[[-215,14,21],[566,14,21],[1388.14,14,21]]},
+      "quality": {
+        "all": {"accepted":17,"auc":0.378151,"brier":0.284921,"eligible_accepted":13,"mae_r":1.504894,"mean_p":0.369169},
+        "eligible": 28,
+        "garch": {"accepted":17,"auc":0.37535,"brier":0.274029,"eligible_accepted":14,"mae_r":1.498818,"mean_p":0.378993},
+        "hmm": {"accepted":17,"auc":0.428571,"brier":0.278992,"eligible_accepted":13,"mae_r":1.494895,"mean_p":0.373183},
+        "kalman": {"accepted":16,"auc":0.40056,"brier":0.272095,"eligible_accepted":12,"mae_r":1.486731,"mean_p":0.375888},
+        "mean": {"accepted":19,"auc":0.385154,"brier":0.263263,"eligible_accepted":16,"mae_r":1.475667,"mean_p":0.374104},
+        "meta": {"accepted":18,"auc":0.403361,"brier":0.270138,"eligible_accepted":14,"mae_r":1.488206,"mean_p":0.379161},
+        "observed_win_rate": 0.447368,
+        "predictions": 38
+      },
+      "versus": {
+        "ready_price": {"avoided":6,"common_sizing_delta":0,"gain_given_up":1674.5,"kept":14,"loss_saved":504,"missed":8,"new":0,"new_net":0,"skipped_flat":0},
+        "ready_volume": {"avoided":0,"common_sizing_delta":0,"gain_given_up":0,"kept":1,"loss_saved":0,"missed":0,"new":13,"new_net":110.5,"skipped_flat":0},
+        "volume": {"avoided":3,"common_sizing_delta":0,"gain_given_up":332.5,"kept":1,"loss_saved":354.5,"missed":2,"new":13,"new_net":110.5,"skipped_flat":0}
+      }
+    },
+    "2025-02": {
+      "history": {
+        "all": {"best_cycle":205.5,"breached":false,"contracts":32,"costs":128,"cycles":0,"gains":1343.5,"losses":1351,"per_risk":-0.003924,"per_trade":-0.375,"planned":1911.5,"pnl":-7.5,"profitable":6,"trades":20,"worst_dd":986},
+        "all_double": {"best_cycle":181.5,"breached":false,"contracts":29,"costs":232,"cycles":0,"gains":1150,"losses":1336,"per_risk":-0.099625,"per_trade":-9.3,"planned":1867,"pnl":-186,"profitable":6,"trades":20,"worst_dd":895},
+        "both": {"best_cycle":189.5,"breached":false,"contracts":33,"costs":264,"cycles":0,"gains":1064,"losses":1519.5,"per_risk":-0.218727,"per_trade":-19.8043,"planned":2082.5,"pnl":-455.5,"profitable":6,"trades":23,"worst_dd":930},
+        "cash": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "double": {"best_cycle":419.5,"breached":false,"contracts":33,"costs":264,"cycles":0,"gains":1391,"losses":1353,"per_risk":0.018247,"per_trade":1.6522,"planned":2082.5,"pnl":38,"profitable":8,"trades":23,"worst_dd":687},
+        "garch": {"best_cycle":378.5,"breached":false,"contracts":37,"costs":148,"cycles":0,"gains":1576,"losses":1434,"per_risk":0.067299,"per_trade":6.4545,"planned":2110,"pnl":142,"profitable":7,"trades":22,"worst_dd":806.5},
+        "garch_double": {"best_cycle":295.5,"breached":false,"contracts":32,"costs":256,"cycles":0,"gains":1323.5,"losses":1353,"per_risk":-0.014847,"per_trade":-1.3409,"planned":1987,"pnl":-29.5,"profitable":7,"trades":22,"worst_dd":687},
+        "hmm": {"best_cycle":510.5,"breached":false,"contracts":35,"costs":140,"cycles":0,"gains":1647.5,"losses":1324.5,"per_risk":0.154398,"per_trade":14.6818,"planned":2092,"pnl":323,"profitable":8,"trades":22,"worst_dd":806.5},
+        "hmm_double": {"best_cycle":419.5,"breached":false,"contracts":30,"costs":240,"cycles":0,"gains":1391,"losses":1231.5,"per_risk":0.081336,"per_trade":7.25,"planned":1961,"pnl":159.5,"profitable":8,"trades":22,"worst_dd":687},
+        "impact": {"best_cycle":451.5,"breached":false,"contracts":36,"costs":178,"cycles":0,"gains":1588.5,"losses":1390,"per_risk":0.092541,"per_trade":8.6304,"planned":2145,"pnl":198.5,"profitable":8,"trades":23,"worst_dd":815},
+        "kalman": {"best_cycle":205.5,"breached":false,"contracts":32,"costs":128,"cycles":0,"gains":1404,"losses":1333,"per_risk":0.037467,"per_trade":3.55,"planned":1895,"pnl":71,"profitable":6,"trades":20,"worst_dd":753},
+        "kalman_double": {"best_cycle":181.5,"breached":false,"contracts":29,"costs":232,"cycles":0,"gains":1206.5,"losses":1311.5,"per_risk":-0.056818,"per_trade":-5.25,"planned":1848,"pnl":-105,"profitable":6,"trades":20,"worst_dd":702.5},
+        "late": {"best_cycle":280.5,"breached":false,"contracts":38,"costs":152,"cycles":0,"gains":1147,"losses":1650,"per_risk":-0.228481,"per_trade":-21.8696,"planned":2201.5,"pnl":-503,"profitable":6,"trades":23,"worst_dd":973.5},
+        "mean": {"best_cycle":645.5,"breached":false,"contracts":44,"costs":176,"cycles":0,"gains":1920.5,"losses":1622,"per_risk":0.115295,"per_trade":11.0556,"planned":2589,"pnl":298.5,"profitable":10,"trades":27,"worst_dd":965.5},
+        "meta": {"best_cycle":510.5,"breached":false,"contracts":38,"costs":152,"cycles":0,"gains":1647.5,"losses":1434,"per_risk":0.096979,"per_trade":9.2826,"planned":2201.5,"pnl":213.5,"profitable":8,"trades":23,"worst_dd":806.5},
+        "no_events": {"best_cycle":510.5,"breached":false,"contracts":35,"costs":140,"cycles":0,"gains":1388,"losses":1248.5,"per_risk":0.073325,"per_trade":6.975,"planned":1902.5,"pnl":139.5,"profitable":7,"trades":20,"worst_dd":621},
+        "price": {"best_cycle":1033,"breached":false,"contracts":82,"costs":328,"cycles":0,"gains":3903.5,"losses":3435,"per_risk":0.086232,"per_trade":8.3661,"planned":5433,"pnl":468.5,"profitable":20,"trades":56,"worst_dd":993.5},
+        "price_double": {"best_cycle":579,"breached":false,"contracts":72,"costs":576,"cycles":0,"gains":2987.5,"losses":3217.5,"per_risk":-0.046729,"per_trade":-4.4231,"planned":4922,"pnl":-230,"profitable":18,"trades":52,"worst_dd":925},
+        "ready_price": {"best_cycle":1033,"breached":false,"contracts":61,"costs":244,"cycles":0,"gains":3322,"losses":2155,"per_risk":0.310125,"per_trade":29.9231,"planned":3763,"pnl":1167,"profitable":16,"trades":39,"worst_dd":965.5},
+        "ready_price_both": {"best_cycle":750.5,"breached":false,"contracts":54,"costs":432,"cycles":0,"gains":2283,"losses":2288.5,"per_risk":-0.001552,"per_trade":-0.1447,"planned":3544.5,"pnl":-5.5,"profitable":13,"trades":38,"worst_dd":1070.5},
+        "ready_price_double": {"best_cycle":762,"breached":false,"contracts":54,"costs":432,"cycles":0,"gains":2605,"losses":2122,"per_risk":0.136267,"per_trade":12.7105,"planned":3544.5,"pnl":483,"profitable":15,"trades":38,"worst_dd":925},
+        "ready_price_impact": {"best_cycle":1029,"breached":false,"contracts":59,"costs":284,"cycles":0,"gains":3257,"losses":2119,"per_risk":0.305873,"per_trade":29.1795,"planned":3720.5,"pnl":1138,"profitable":16,"trades":39,"worst_dd":976},
+        "ready_price_late": {"best_cycle":1002.5,"breached":false,"contracts":54,"costs":216,"cycles":0,"gains":2577,"losses":2148.5,"per_risk":0.125457,"per_trade":11.5811,"planned":3415.5,"pnl":428.5,"profitable":14,"trades":37,"worst_dd":1134.5},
+        "ready_price_no_events": {"best_cycle":606.5,"breached":false,"contracts":54,"costs":216,"cycles":0,"gains":2827.5,"losses":1785.5,"per_risk":0.329956,"per_trade":31.5758,"planned":3158,"pnl":1042,"profitable":14,"trades":33,"worst_dd":780},
+        "ready_volume": {"best_cycle":152,"breached":false,"contracts":8,"costs":32,"cycles":0,"gains":225,"losses":356.5,"per_risk":-0.286805,"per_trade":-26.3,"planned":458.5,"pnl":-131.5,"profitable":1,"trades":5,"worst_dd":296.5},
+        "ready_volume_both": {"best_cycle":128.5,"breached":false,"contracts":7,"costs":56,"cycles":0,"gains":205.5,"losses":313,"per_risk":-0.251756,"per_trade":-21.5,"planned":427,"pnl":-107.5,"profitable":1,"trades":5,"worst_dd":304.5},
+        "ready_volume_double": {"best_cycle":136,"breached":false,"contracts":7,"costs":56,"cycles":0,"gains":213,"losses":313,"per_risk":-0.234192,"per_trade":-20,"planned":427,"pnl":-100,"profitable":1,"trades":5,"worst_dd":304.5},
+        "ready_volume_impact": {"best_cycle":146,"breached":false,"contracts":8,"costs":40,"cycles":0,"gains":219,"losses":358.5,"per_risk":-0.299035,"per_trade":-27.9,"planned":466.5,"pnl":-139.5,"profitable":1,"trades":5,"worst_dd":296.5},
+        "ready_volume_late": {"best_cycle":144.5,"breached":false,"contracts":8,"costs":32,"cycles":0,"gains":217.5,"losses":356.5,"per_risk":-0.303162,"per_trade":-27.8,"planned":458.5,"pnl":-139,"profitable":1,"trades":5,"worst_dd":301},
+        "ready_volume_no_events": {"best_cycle":152,"breached":false,"contracts":8,"costs":32,"cycles":0,"gains":225,"losses":356.5,"per_risk":-0.286805,"per_trade":-26.3,"planned":458.5,"pnl":-131.5,"profitable":1,"trades":5,"worst_dd":296.5},
+        "stacked": {"best_cycle":152,"breached":false,"contracts":8,"costs":32,"cycles":0,"gains":225,"losses":356.5,"per_risk":-0.286805,"per_trade":-26.3,"planned":458.5,"pnl":-131.5,"profitable":1,"trades":5,"worst_dd":296.5},
+        "strong": {"best_cycle":1033,"breached":false,"contracts":81,"costs":324,"cycles":0,"gains":3903.5,"losses":3312,"per_risk":0.111394,"per_trade":10.7545,"planned":5310,"pnl":591.5,"profitable":20,"trades":55,"worst_dd":965.5},
+        "strong_double": {"best_cycle":579,"breached":false,"contracts":72,"costs":576,"cycles":0,"gains":2987.5,"losses":3217.5,"per_risk":-0.046729,"per_trade":-4.4231,"planned":4922,"pnl":-230,"profitable":18,"trades":52,"worst_dd":925},
+        "unknown": {"best_cycle":0,"breached":false,"contracts":0,"costs":0,"cycles":0,"gains":0,"losses":0,"per_risk":null,"per_trade":null,"planned":0,"pnl":0,"profitable":0,"trades":0,"worst_dd":0},
+        "volume": {"best_cycle":209.5,"breached":false,"contracts":13,"costs":52,"cycles":0,"gains":557.5,"losses":711,"per_risk":-0.152055,"per_trade":-15.35,"planned":1009.5,"pnl":-153.5,"profitable":3,"trades":10,"worst_dd":842.5},
+        "volume_double": {"best_cycle":324.5,"breached":false,"contracts":10,"costs":80,"cycles":0,"gains":537.5,"losses":427,"per_risk":0.148223,"per_trade":13.8125,"planned":745.5,"pnl":110.5,"profitable":3,"trades":8,"worst_dd":488.5}
+      },
+      "quality": {
+        "all": {"accepted":24,"auc":0.343537,"brier":0.281229,"eligible_accepted":20,"mae_r":1.494876,"mean_p":0.380503},
+        "eligible": 39,
+        "garch": {"accepted":25,"auc":0.357143,"brier":0.269795,"eligible_accepted":22,"mae_r":1.482186,"mean_p":0.388637},
+        "hmm": {"accepted":26,"auc":0.401361,"brier":0.274088,"eligible_accepted":22,"mae_r":1.480472,"mean_p":0.384651},
+        "kalman": {"accepted":24,"auc":0.369048,"brier":0.270215,"eligible_accepted":20,"mae_r":1.477504,"mean_p":0.384655},
+        "mean": {"accepted":30,"auc":0.365646,"brier":0.257404,"eligible_accepted":27,"mae_r":1.452082,"mean_p":0.378882},
+        "meta": {"accepted":27,"auc":0.37415,"brier":0.266413,"eligible_accepted":23,"mae_r":1.472969,"mean_p":0.388692},
+        "observed_win_rate": 0.428571,
+        "predictions": 49
+      }
+    }
+  },
+  "plans": {
+    "all": {
+      "gate": "all",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "all_double": {
+      "gate": "all",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "both": {
+      "gate": "meta",
+      "policy": {"cost":2,"delay":1,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "cash": {
+      "gate": "price",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"cash","skip_events":false,"threshold":1.25}
+    },
+    "double": {
+      "gate": "meta",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "garch": {
+      "gate": "garch",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "garch_double": {
+      "gate": "garch",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "hmm": {
+      "gate": "hmm",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "hmm_double": {
+      "gate": "hmm",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "impact": {
+      "gate": "meta",
+      "policy": {"cost":1,"delay":0,"impact":true,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "kalman": {
+      "gate": "kalman",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "kalman_double": {
+      "gate": "kalman",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "late": {
+      "gate": "meta",
+      "policy": {"cost":1,"delay":1,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "mean": {
+      "gate": "mean",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "meta": {
+      "gate": "meta",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "no_events": {
+      "gate": "meta",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":true,"threshold":0}
+    },
+    "price": {
+      "gate": "price",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "price_double": {
+      "gate": "price",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "ready_price": {
+      "gate": "ready",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "ready_price_both": {
+      "gate": "ready",
+      "policy": {"cost":2,"delay":1,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "ready_price_double": {
+      "gate": "ready",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "ready_price_impact": {
+      "gate": "ready",
+      "policy": {"cost":1,"delay":0,"impact":true,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "ready_price_late": {
+      "gate": "ready",
+      "policy": {"cost":1,"delay":1,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "ready_price_no_events": {
+      "gate": "ready",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":true,"threshold":0}
+    },
+    "ready_volume": {
+      "gate": "ready",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":1.25}
+    },
+    "ready_volume_both": {
+      "gate": "ready",
+      "policy": {"cost":2,"delay":1,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":1.25}
+    },
+    "ready_volume_double": {
+      "gate": "ready",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":1.25}
+    },
+    "ready_volume_impact": {
+      "gate": "ready",
+      "policy": {"cost":1,"delay":0,"impact":true,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":1.25}
+    },
+    "ready_volume_late": {
+      "gate": "ready",
+      "policy": {"cost":1,"delay":1,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":1.25}
+    },
+    "ready_volume_no_events": {
+      "gate": "ready",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":true,"threshold":1.25}
+    },
+    "stacked": {
+      "gate": "meta",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":1.25}
+    },
+    "strong": {
+      "gate": "strong",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "strong_double": {
+      "gate": "strong",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "unknown": {
+      "gate": "meta",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"funded","signal":"reclaim","skip_events":false,"threshold":0}
+    },
+    "volume": {
+      "gate": "price",
+      "policy": {"cost":1,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":1.25}
+    },
+    "volume_double": {
+      "gate": "price",
+      "policy": {"cost":2,"delay":0,"impact":false,"mode":"adaptive","signal":"reclaim","skip_events":false,"threshold":1.25}
+    }
+  },
+  "primary": ["2023-07","2025-01"],
+  "protocol": "709b08e56c7bb77f6db74824defcf19759fd1ec4",
+  "simulation": {
+    "5": {
+      "counts": {
+        "2023-07": {
+          "double": {"breach":0,"dd_p95":1274.03,"eight_or_more":0,"freeze":0,"loss":4956,"one_or_more":0,"pnl_p05_p50_p95":[-1211.53,-883.75,-277.47],"ten_or_more":0},
+          "meta": {"breach":0,"dd_p95":1216.5,"eight_or_more":0,"freeze":0,"loss":4927,"one_or_more":0,"pnl_p05_p50_p95":[-1153.03,-798.75,-202.9],"ten_or_more":0},
+          "ready_price": {"breach":0,"dd_p95":1768.6,"eight_or_more":0,"freeze":186,"loss":4500,"one_or_more":0,"pnl_p05_p50_p95":[-1528.02,-923.5,422.5],"ten_or_more":0},
+          "ready_volume": {"breach":0,"dd_p95":1288.03,"eight_or_more":0,"freeze":0,"loss":4460,"one_or_more":0,"pnl_p05_p50_p95":[-1182.5,-837.75,360.6],"ten_or_more":0}
+        },
+        "2025-01": {
+          "double": {"breach":0,"dd_p95":1135,"eight_or_more":0,"freeze":0,"loss":2949,"one_or_more":0,"pnl_p05_p50_p95":[-1060.53,-138.5,857.05],"ten_or_more":0},
+          "meta": {"breach":0,"dd_p95":1205,"eight_or_more":0,"freeze":1,"loss":2496,"one_or_more":0,"pnl_p05_p50_p95":[-1105,0,1142.05],"ten_or_more":0},
+          "ready_price": {"breach":0,"dd_p95":1204.55,"eight_or_more":0,"freeze":0,"loss":769,"one_or_more":0,"pnl_p05_p50_p95":[-728.22,1135.5,3170.65],"ten_or_more":0},
+          "ready_volume": {"breach":0,"dd_p95":357,"eight_or_more":0,"freeze":0,"loss":3284,"one_or_more":0,"pnl_p05_p50_p95":[-357,-119,0],"ten_or_more":0}
+        }
+      },
+      "difference": {"cash":[-2271.68,-2125.06,-767.25,753.85,1076.85],"ready_price":[-3859.78,-3313.55,-1061.5,561.04,895.47],"ready_volume":[-2232.85,-1767.5,43,1742.01,2069.55]},
+      "paths": 5000
+    },
+    "10": {
+      "counts": {
+        "2023-07": {
+          "double": {"breach":0,"dd_p95":1310,"eight_or_more":0,"freeze":0,"loss":4932,"one_or_more":0,"pnl_p05_p50_p95":[-1255,-900,-227],"ten_or_more":0},
+          "meta": {"breach":0,"dd_p95":1250.03,"eight_or_more":0,"freeze":0,"loss":4881,"one_or_more":0,"pnl_p05_p50_p95":[-1185.5,-816.5,-149.47],"ten_or_more":0},
+          "ready_price": {"breach":0,"dd_p95":1725,"eight_or_more":0,"freeze":113,"loss":4597,"one_or_more":0,"pnl_p05_p50_p95":[-1486.62,-938,238.13],"ten_or_more":0},
+          "ready_volume": {"breach":0,"dd_p95":1327,"eight_or_more":0,"freeze":0,"loss":4425,"one_or_more":0,"pnl_p05_p50_p95":[-1210.5,-841,383.03],"ten_or_more":0}
+        },
+        "2025-01": {
+          "double": {"breach":0,"dd_p95":1145.5,"eight_or_more":0,"freeze":0,"loss":2989,"one_or_more":0,"pnl_p05_p50_p95":[-1049.55,-157,831.13],"ten_or_more":0},
+          "meta": {"breach":0,"dd_p95":1215,"eight_or_more":0,"freeze":0,"loss":2520,"one_or_more":0,"pnl_p05_p50_p95":[-1079.72,-8.5,1076.5],"ten_or_more":0},
+          "ready_price": {"breach":0,"dd_p95":1239.55,"eight_or_more":0,"freeze":1,"loss":915,"one_or_more":0,"pnl_p05_p50_p95":[-842.15,1145.25,3543.5],"ten_or_more":0},
+          "ready_volume": {"breach":0,"dd_p95":357,"eight_or_more":0,"freeze":0,"loss":3431,"one_or_more":0,"pnl_p05_p50_p95":[-357,-119,0],"ten_or_more":0}
+        }
+      },
+      "difference": {"cash":[-2287.67,-2127.04,-782.75,716.02,1040.54],"ready_price":[-4239.67,-3654.69,-1086.5,686.5,1010.68],"ready_volume":[-2221.2,-1725.1,28.75,1696.56,2070.93]},
+      "paths": 5000
+    }
+  }
+}

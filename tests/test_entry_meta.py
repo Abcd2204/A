@@ -1,10 +1,13 @@
 from datetime import date
+import json
+from pathlib import Path
 
 import pytest
 
 from data.validation import calendar
 from prop.entry_meta import COLUMNS, Forecast, Observation, filters, forecast, walk
 from scripts.breakout_diagnostics import matched
+from scripts.entry_audit import read, review, saved
 from scripts.entry_scoring import audit, delta, scoring
 from scripts.entry_study import boot, historical, tapes
 
@@ -87,3 +90,14 @@ def test_attribution_distinguishes_skips_and_sizing():
     r = delta(old, new)
     assert r["loss_saved"] == 20 and r["gain_given_up"] == 30
     assert r["new_net"] == 80 and r["common_sizing_delta"] == -5
+
+
+def test_check_archive_and_reject_future_dates():
+    counts = saved()
+    assert sum(x["predictions"] for x in counts.values()) == 116
+    rows = read("entries-v1.csv")
+    r = next(r for r in rows if r["p_win"])
+    r["train_through"] = r["day"]
+    summary = json.loads(Path("experiments/entries-v1.json").read_text(encoding="utf8"))
+    with pytest.raises(ValueError, match="Training date"):
+        review(rows, read("breakout-v1.csv"), summary)
