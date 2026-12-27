@@ -9,6 +9,7 @@ from prop.micro_proxy import FailureExit, Idea, path
 from prop.vwap_replay import adjusted_budget
 from scripts.loss_attribution import attribution, comparisons
 from scripts.loss_study import historical, paired
+from scripts.loss_subsets import comparison
 
 
 def bar(price):
@@ -97,3 +98,17 @@ def test_portfolio_replay_and_frozen_attribution():
     assert summary["original_losses"] == history["baseline"]["pnl"]
     checks = paired({"test": (days, tapes)}, width=10, draws=4)
     assert checks["paired"]["exit"]["both_better_count"] == 4
+
+
+def test_equal_count_audit_uses_one_lot_and_both_periods():
+    rows = [
+        dict(day="2023-08-01", baseline_qty=2, baseline_net=30, half_qty=1, half_net=15),
+        dict(day="2023-09-15", baseline_qty=1, baseline_net=-20, half_qty=0, half_net=0),
+        dict(day="2025-02-03", baseline_qty=1, baseline_net=-5, half_qty=1, half_net=-5),
+    ]
+    summary = comparison(rows)
+    assert summary["subsets"] == 2 and summary["at_least_half"] == 1
+    assert summary["median"] == -7.5 and summary["half_without_top_win"] == -5
+    rows[0]["half_net"] = 12
+    with pytest.raises(ValueError):
+        comparison(rows)

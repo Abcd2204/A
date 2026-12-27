@@ -8,6 +8,7 @@ on:
       - 'prop/vwap_replay.py'
       - 'scripts/loss_study.py'
       - 'scripts/loss_attribution.py'
+      - 'scripts/loss_subsets.py'
       - 'tests/test_loss_controls.py'
       - '.github/workflows/loss.yml'
       - 'experiments/loss-v1.*'
@@ -42,6 +43,7 @@ jobs:
           assert Path("var/loss.csv").read_text() == Path("experiments/loss-v1.csv").read_text()
           print("All policies, attribution, resamples and ledger entries matched.")
           PY
+          uv run --frozen python -m scripts.loss_subsets
       - uses: actions/upload-artifact@v4
         with:
           name: mnq-loss-controls
