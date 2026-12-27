@@ -6,6 +6,14 @@ QuantFlow is a local US equity and ETF research platform with cash-account repla
 
 [Verification record](PROGRESS.md) · [Capital and evidence](RESEARCH_METHODOLOGY.md) · [Data rights and coverage](DATA_LIMITATIONS.md) · [Risk policy](RISK_POLICY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_PLAN.md)
 
+## Walk-forward entry quality
+
+[中文入場分析](docs/entry-quality-zh-HK.md) · [Frozen design](docs/entry-quality-protocol.md) · [Forecast ledger](experiments/entries-v1.csv) · [Results](experiments/entries-v1.json)
+
+The new logistic meta-label rule retained the $125 maximum planned risk and replaced the 1.25 relative-volume requirement. It lost $769 on 27 entries compared with $951.50 lost on 23 original entries. Prediction errors exceeded the historical win-rate reference in both disjoint periods. Reject this model. Additional Kalman, hidden Markov and GARCH inputs failed the net profitability screen.
+
+Use `python -m scripts.entry_audit` for a standard-library-only check of the archived ledger. After setup, run `uv run --frozen python -m scripts.entry_study` for the full replay with public data access.
+
 ## Failed-breakout loss controls
 
 [中文減虧分析](docs/loss-controls-zh-HK.md) · [Frozen protocol](docs/loss-controls-protocol.md) · [Trade comparison](experiments/loss-v1.csv) · [Results](experiments/loss-v1.json)
@@ -53,7 +61,7 @@ The independent research module combines monthly Markov state estimates, trend a
 Use a clean checkout on a workstation or dedicated server. Install Git, CPython 3.12, Node.js 24 with npm and [uv](https://docs.astral.sh/uv/). A first install needs network access to PyPI and npm. After setup the demo and tests work offline. Run commands from the repository root. On Windows use x64 Python and install the Microsoft Visual C++ runtime required by XGBoost.
 
 ```sh
-git clone --branch qf/mnq-loss-controls https://github.com/Abcd2204/A.git QuantFlow
+git clone --branch qf/mnq-entry-quality https://github.com/Abcd2204/A.git QuantFlow
 cd QuantFlow
 python -m pip install uv==0.12.23
 ```
