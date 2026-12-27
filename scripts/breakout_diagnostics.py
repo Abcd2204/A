@@ -40,7 +40,10 @@ def decisions(days, tape, trace, fills):
         }
 
 
-def matched(days, tape, draws=1000):
+def matched(days, tape, draws=1000, *, chosen=None):
+    """Retrospective only. Match time and full-budget capacity on the supplied tape."""
+    if chosen is not None and len(chosen) != len(tape):
+        raise ValueError("Unaligned acceptance mask")
     groups = defaultdict(list)
     for i, c in enumerate(tape):
         t = c.evidence.trigger if c.evidence else None
@@ -50,7 +53,8 @@ def matched(days, tape, draws=1000):
                 groups[(571 + t.slot) // 60, q].append(i)
     plan = []
     for indices in groups.values():
-        n = sum(tape[i].evidence.trigger.relative >= 1.25 for i in indices)
+        n = sum((tape[i].evidence.trigger.relative >= 1.25 if chosen is None else chosen[i])
+                for i in indices)
         if n:
             plan.append((indices, n))
     if not plan:
