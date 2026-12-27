@@ -1,0 +1,51 @@
+name: Five-minute first-breakout and decision audit
+on:
+  push:
+    branches: [qf/mnq-signal-audit]
+    paths:
+      - 'prop/breakout.py'
+      - 'prop/vwap_replay.py'
+      - 'scripts/breakout_study.py'
+      - 'scripts/audit_pressure.py'
+      - 'scripts/breakout_diagnostics.py'
+      - 'tests/test_breakout.py'
+      - '.github/workflows/breakout.yml'
+      - 'experiments/breakout-v1.*'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.12.23
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen python -m pytest -q tests/test_breakout.py tests/test_opening_pressure.py tests/test_vwap.py tests/test_cycles.py tests/test_regime.py
+      - name: Run sealed-year-excluded study
+        run: uv run --frozen python -m scripts.breakout_study
+      - name: Check saved experiment and ledger
+        if: ${{ hashFiles('experiments/breakout-v1.json') != '' }}
+        run: |
+          uv run --frozen python - <<'PY'
+          from pathlib import Path
+          import json
+          a = json.loads(Path("var/breakout.json").read_text())
+          b = json.loads(Path("experiments/breakout-v1.json").read_text())
+          assert a == b
+          assert Path("var/breakout.csv").read_text() == Path("experiments/breakout-v1.csv").read_text()
+          print("All policies, bounds, resamples and ledger entries matched.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnq-breakout
+          path: |
+            var/breakout.json
+            var/breakout.csv
+          if-no-files-found: error

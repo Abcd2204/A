@@ -68,8 +68,9 @@ def execute(account, day, ticket, policy, capacity=None):
     return outcome, "fill", (qty, budget, entry, fee)
 
 
-def replay(days, tape, policy, events=frozenset(), sample=None, randoms=None, capacities=None):
-    if sample is not None and (capacities is not None or policy.skip_events):
+def replay(days, tape, policy, events=frozenset(), sample=None, randoms=None, capacities=None,
+           *, trace=None):
+    if sample is not None and (capacities is not None or policy.skip_events or trace is not None):
         raise ValueError("Calendar-specific policies require an original history")
     acct = Account()
     counts, sizes, audit, changes = Counter(), Counter(), [], []
@@ -104,6 +105,8 @@ def replay(days, tape, policy, events=frozenset(), sample=None, randoms=None, ca
                     "equity": acct.equity + result.net, "event": day in events,
                 })
         if sample is None:
+            if trace is not None:
+                trace[day] = (status, risk_budget(acct, day))
             counts[status] += 1
             changes.append(result.net)
         acct.settle(day, result)

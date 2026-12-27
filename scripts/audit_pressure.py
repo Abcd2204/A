@@ -4,12 +4,13 @@ from itertools import batched
 import numpy as np
 
 
-def net_envelope(bars):
+def net_envelope(bars, *, slots=None):
     """Enumerate each legal quantity, with no account history or margin constraint."""
     a = np.asarray(bars, dtype=float)
     result = {"base": 0., "double": 0., "late": 0., "both": 0., "single": 0.}
-    for hour in range(10, 16):
-        first = hour * 60 + 1 - (9 * 60 + 31)
+    if slots is None:
+        slots = range(30, 331, 60)
+    for first in slots:
         if first >= len(a) - 1:
             break
         observed = a[first - 30:first - 1]
