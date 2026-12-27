@@ -104,10 +104,10 @@ def historical(days, sides, events):
     rows, trades = {}, {}
     for label, (side, policy) in PLANS.items():
         rows[label], trades[label] = replay(days, sides[side], policy, events)
-    for label, row in rows.items():
-        if label == "positive":
-            row["metrics"] = metrics(row, trades[label], days, rows["timed"]["daily"])
-            row["attribution"] = attribute(trades[label])
+    main = rows["positive"]
+    main["metrics"] = metrics(main, trades["positive"], days, rows["timed"]["daily"])
+    main["attribution"] = attribute(trades["positive"])
+    for row in rows.values():
         del row["daily"]
     return rows, trades["positive"]
 
