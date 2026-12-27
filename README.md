@@ -6,6 +6,14 @@ QuantFlow is a local US equity and ETF research platform with cash-account repla
 
 [Verification record](PROGRESS.md) · [Capital and evidence](RESEARCH_METHODOLOGY.md) · [Data rights and coverage](DATA_LIMITATIONS.md) · [Risk policy](RISK_POLICY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_PLAN.md)
 
+## Failed-breakout loss controls
+
+[中文減虧分析](docs/loss-controls-zh-HK.md) · [Frozen protocol](docs/loss-controls-protocol.md) · [Trade comparison](experiments/loss-v1.csv) · [Results](experiments/loss-v1.json)
+
+Halving available risk per trade reduced net losses from $951.50 to $95.50 across two separate half-years. The worse intraday drawdown fell from $1,150.50 to $323.50. Trading fell from 23 entries to ten, with only one entry in the second period. The paired change in net profit remains uncertain. Keep the signal rejected and the account flat.
+
+Run `python -m scripts.loss_subsets` offline for the equal-count diagnostic. After installation, run `uv run --frozen python -m scripts.loss_study` to replay all controls with the public historical source. These research options leave all trading defaults unchanged.
+
 ## First-break signal audit
 
 [中文訊號解析](docs/breakout-zh-HK.md) · [Frozen protocol](docs/breakout-protocol.md) · [Daily decisions](experiments/breakout-v1.csv) · [All results](experiments/breakout-v1.json)
@@ -45,7 +53,7 @@ The independent research module combines monthly Markov state estimates, trend a
 Use a clean checkout on a workstation or dedicated server. Install Git, CPython 3.12, Node.js 24 with npm and [uv](https://docs.astral.sh/uv/). A first install needs network access to PyPI and npm. After setup the demo and tests work offline. Run commands from the repository root. On Windows use x64 Python and install the Microsoft Visual C++ runtime required by XGBoost.
 
 ```sh
-git clone --branch qf/mnq-signal-audit https://github.com/Abcd2204/A.git QuantFlow
+git clone --branch qf/mnq-loss-controls https://github.com/Abcd2204/A.git QuantFlow
 cd QuantFlow
 python -m pip install uv==0.12.23
 ```
