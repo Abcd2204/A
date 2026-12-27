@@ -49,9 +49,16 @@ def select(session, policy, draw=None):
     return ticket, "ready"
 
 
-def execute(account, day, ticket, policy, capacity=None):
+def adjusted_budget(account, day, risk_scale):
+    # Scale the available amount only downward, including remaining loss headroom.
+    if type(risk_scale) not in (float, int) or risk_scale not in (0.5, 1.0):
+        raise ValueError("Invalid research risk scale")
+    return risk_budget(account, day) * risk_scale
+
+
+def execute(account, day, ticket, policy, capacity=None, *, risk_scale=1.):
     """Fix contracts before consulting any fill or realized path."""
-    budget = risk_budget(account, day)
+    budget = adjusted_budget(account, day, risk_scale)
     width = ticket.trigger.width
     qty = size(width, budget, policy.cost, mode=policy.mode,
                capacity=capacity, impact=policy.impact)
@@ -69,7 +76,7 @@ def execute(account, day, ticket, policy, capacity=None):
 
 
 def replay(days, tape, policy, events=frozenset(), sample=None, randoms=None, capacities=None,
-           *, trace=None):
+           *, trace=None, risk_scale=1.):
     if sample is not None and (capacities is not None or policy.skip_events or trace is not None):
         raise ValueError("Calendar-specific policies require an original history")
     acct = Account()
@@ -87,7 +94,8 @@ def replay(days, tape, policy, events=frozenset(), sample=None, randoms=None, ca
             cap = capacities.get(day) if capacities is not None else None
             if capacities is not None and cap is None:
                 raise ValueError("Incomplete capacity history")
-            result, status, detail = execute(acct, day, ticket, policy, cap)
+            result, status, detail = execute(acct, day, ticket, policy, cap,
+                                             risk_scale=risk_scale)
             if sample is None and result.traded:
                 qty, budget, entry, fee = detail
                 trigger = ticket.trigger
@@ -106,7 +114,7 @@ def replay(days, tape, policy, events=frozenset(), sample=None, randoms=None, ca
                 })
         if sample is None:
             if trace is not None:
-                trace[day] = (status, risk_budget(acct, day))
+                trace[day] = (status, adjusted_budget(acct, day, risk_scale))
             counts[status] += 1
             changes.append(result.net)
         acct.settle(day, result)

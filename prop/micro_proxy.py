@@ -64,8 +64,21 @@ def setup(bars, rule, delay=0):
     return Idea(bars[index][0], tuple(bars[index:-1]), bars[-1][0], width)
 
 
-def path(idea, multiplier=1):
-    """Return the full path until stop or timed exit. No same-bar trailing updates."""
+@dataclass(frozen=True)
+class FailureExit:
+    level: float
+    closes: int = 2
+    extra_delay: int = 0
+
+    def __post_init__(self):
+        if (not isfinite(self.level) or self.level <= 0
+                or type(self.closes) is not int or self.closes not in (1, 2, 3)
+                or type(self.extra_delay) is not int or self.extra_delay not in (0, 1)):
+            raise ValueError("Invalid failure exit")
+
+
+def path(idea, multiplier=1, *, failure=None, audit=None):
+    """Stops always remain active. A discretionary exit uses a later opening print."""
     if multiplier not in (1, 2):
         raise ValueError("Unsupported cost test")
     entry = idea.entry
@@ -74,9 +87,12 @@ def path(idea, multiplier=1):
     stop = entry - idea.width
     best, worst, drop = 0., -costs, costs
     fill = idea.exit
+    reason, end = "time", len(idea.bars)
+    streak, pending, confirmed = 0, None, None
     for i, (op, hi, lo, close) in enumerate(idea.bars):
-        if op <= stop:
-            fill = op
+        if op <= stop or i == pending:
+            reason = "gap" if op <= stop else "failure"
+            fill, end = op, i
             break
         # Ambiguous bar order: include the high before the low for drawdown,
         # but do not move a stop using a high from the same bar.
@@ -85,11 +101,20 @@ def path(idea, multiplier=1):
         worst = min(worst, trough)
         drop = max(drop, best-trough)
         if lo <= stop:
-            fill = stop
+            fill, end, reason = stop, i, "stop"
             break
+        if failure is not None and pending is None:
+            streak = streak + 1 if close < failure.level else 0
+            if streak == failure.closes:
+                confirmed = i
+                pending = i + 2 + failure.extra_delay
         # Lock in part of an extended move from the next bar onward.
         if i >= 14 and close >= entry + 2*idea.width:
             stop = max(stop, min(x[2] for x in idea.bars[i-14:i+1]))
+    if audit is not None:
+        if reason == "time" and fill <= stop:
+            reason = "gap"
+        audit.update(exit_bar=end, exit_price=fill, reason=reason, confirmation_bar=confirmed)
     pnl = (fill-entry)*POINT-costs
     return Outcome(pnl, max(pnl,best), min(worst,pnl), max(drop,best-pnl))
 
