@@ -7,6 +7,7 @@ from prop.breakout import Candidate, grid, inspect, prepare, scan
 from prop.vwap_replay import Policy, replay
 from scripts.breakout_diagnostics import clock, envelope, labels, matched
 from scripts.breakout_study import boot, explain, historical
+from scripts.signal_viewer import build
 
 
 def bars():
@@ -91,3 +92,21 @@ def test_idle_and_explanation_without_network(tmp_path):
     assert "1.25" in explain(date(2023, 7, 3), path)["explanation"]
     with pytest.raises(ValueError):
         explain(date(2024, 1, 2), path)
+
+
+def test_saved_signal_reports(tmp_path):
+    trade = explain(date(2023, 7, 20))
+    assert trade["entry_et"] == "11:06" and float(trade["net"]) == -104
+    assert explain(date(2023, 8, 10))["status"] == "risk_or_capacity"
+    assert explain(date(2023, 7, 12))["status"] == "volume"
+    viewer = build(destination=tmp_path / "signals.html").read_text(encoding="utf8")
+    assert "2023-07-20" in viewer and "__DECISIONS__" not in viewer
+    assert viewer.count('"status":') == 248
+    assert "<script src" not in viewer
+
+
+def test_signal_viewer_escapes_script_data(tmp_path):
+    source = tmp_path / "audit.csv"
+    source.write_text("status,day\nfill,</script>\n")
+    viewer = build(source, tmp_path / "index.html").read_text(encoding="utf8")
+    assert viewer.count("</script>") == 1

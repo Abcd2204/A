@@ -6,6 +6,7 @@ on:
       - 'prop/breakout.py'
       - 'prop/vwap_replay.py'
       - 'scripts/breakout_study.py'
+      - 'scripts/signal_viewer.*'
       - 'scripts/audit_pressure.py'
       - 'scripts/breakout_diagnostics.py'
       - 'tests/test_breakout.py'
@@ -42,10 +43,22 @@ jobs:
           assert Path("var/breakout.csv").read_text() == Path("experiments/breakout-v1.csv").read_text()
           print("All policies, bounds, resamples and ledger entries matched.")
           PY
+      - name: Verify interactive offline explanations
+        if: ${{ hashFiles('experiments/breakout-v1.csv') != '' }}
+        run: |
+          uv run --frozen python -m scripts.breakout_study --explain 2023-07-20
+          uv run --frozen python -m scripts.signal_viewer
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/var/signals.html#2023-07-20" > var/check.html
+          grep -Fq '2023-07-20　模擬成交' var/check.html
+          grep -Fq '−$104.00' var/check.html
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/var/signals.html#2023-08-10" > var/skip.html
+          grep -Fq '2023-08-10　風險超額' var/skip.html
+          grep -Fq '每張含成本 $146.5' var/skip.html
       - uses: actions/upload-artifact@v4
         with:
           name: mnq-breakout
           path: |
             var/breakout.json
             var/breakout.csv
+            var/signals.html
           if-no-files-found: error

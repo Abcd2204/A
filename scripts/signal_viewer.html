@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-HK"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>QuantFlow ｜ 首次突破逐日覆核</title>
+<style>
+:root{color-scheme:dark;--accent:#58e6c1;--dim:#a5b6c8;--edge:#2a3a49}
+*{box-sizing:border-box}
+body{margin:0;background:#0a121d;color:#f0f4fa;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:26px 18px}
+header,.line,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{font-size:14px;color:var(--accent);letter-spacing:.08em}
+header b{font-size:19px;letter-spacing:-.03em}
+h1{font-size:clamp(23px,4vw,34px);margin:24px 0 2px}
+h2{font-size:18px;margin:0}p{margin:5px 0 16px;color:var(--dim)}
+section{border:1px solid var(--edge);background:#111e2b;padding:18px;margin:18px 0;border-radius:14px}
+small,label,footer{color:var(--dim);font-size:14px}
+select,button{cursor:pointer;color:inherit;font:inherit;border:1px solid #465c70;border-radius:7px;background:#162738;padding:7px 11px;min-height:44px}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--accent)}
+nav{justify-content:flex-start;gap:8px}
+nav label{display:grid;gap:4px;min-width:135px}
+nav div{align-self:flex-end;display:flex;gap:6px}
+nav small{align-self:flex-end;margin:0 0 9px auto}
+#summary{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 20px}
+#summary button{display:grid;text-align:left;font-size:14px;padding:10px 12px}
+#summary b{font-size:22px;color:var(--accent)}
+#summary [aria-pressed=true]{border-color:var(--accent);background:#193c40}
+#summary i{height:3px;background:var(--accent);margin:6px 0 0}
+article{display:grid;grid-template-columns:115px 1fr auto;align-items:center;gap:10px;border-top:1px solid var(--edge);padding:16px 0}
+article strong{font-size:16px}
+article span{color:var(--dim)}
+article b{color:var(--accent)}
+#result{font-size:22px}
+.bad{color:#ff9694}.good{color:var(--accent)}
+#days{display:flex;gap:2px;height:50px;align-items:center;margin:10px 0;background:linear-gradient(transparent 49%,#566373 49%,#566373 51%,transparent 51%)}
+#days button{flex:1;min-height:5px;padding:0;border-radius:1px;border:none;background:#536276}
+#days .down{background:#e68384;align-self:center}
+#days .up{background:var(--accent)}
+#days [aria-current=true]{outline:2px solid white;outline-offset:1px}
+#ledger{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%;text-align:right;white-space:nowrap}
+td,th{border-bottom:1px solid var(--edge);padding:5px 9px}
+th{color:var(--dim);font-weight:500}td:first-child,th:first-child{text-align:left}
+td button{font-size:14px;border:0;background:none;min-height:35px;padding:0;color:var(--accent);text-decoration:underline}
+summary{cursor:pointer}
+@media(max-width:650px){#summary{grid-template-columns:repeat(2,1fr)}#summary button:last-child{grid-column:span 2}
+article{grid-template-columns:1fr auto}article span{grid-row:2;grid-column:1/-1}nav small{margin-left:0}section{padding:14px}#days{gap:1px}}
+</style></head><body><main>
+<header><b>QuantFlow</b><span>離線研究　/　NQ 代理資料　/　非即時訊號</span></header>
+<h1>首次突破，為何入場或放棄？</h1>
+<p>美東時間每五分鐘觀察一次。每日只考慮首次突破，未通過就停止當日搜尋。</p>
+<div class="line"><h2>兩段歷史樣本</h2><small id="total"></small></div>
+<div id="summary" aria-label="依決策篩選"></div>
+<nav>
+<label>決策類型<select id="filter"><option value="">全部交易日</option></select></label>
+<label>交易日期<select id="date"></select></label>
+<div><button id="prev" aria-label="上一日">←</button><button id="next" aria-label="下一日">→</button></div>
+<small id="counter"></small>
+</nav>
+<section aria-live="polite">
+<div class="line"><h2 id="title"></h2><strong id="result"></strong></div>
+<p id="info"></p><div id="steps"></div>
+<small>模型使用分鐘棒時間標籤。兩段各以 50,000 美元開始，最多 125 美元計劃風險。成交屬模擬，沒有核實購買力。</small>
+</section>
+<section><div class="line"><h2>逐日淨盈虧</h2><small>按目前篩選顯示，單位為美元</small></div>
+<div id="days"></div><small>綠色向上為盈利，紅色向下為虧損，灰色為零。白框標示所選日。兩段日期不連續。</small>
+<details><summary>檢視篩選後紀錄</summary><div id="ledger"><table><thead><tr><th>日期</th><th>判斷</th><th>量比</th><th>張數</th><th>淨盈虧</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section>
+<footer>NO VALIDATED EDGE　｜　此策略沒有已驗證的盈利優勢。價格為歷史 NQ 代理，套用 MNQ 點值及模擬費用，沒有下單功能。</footer>
+</main>
+<script>
+"use strict";
+const data=__DECISIONS__;
+const $=id=>document.getElementById(id);
+const names={no_setup:"未突破",warmup:"歷史不足",volume:"量能不足",risk_or_capacity:"風險超額",fill:"模擬成交"};
+const fmt=n=>(+n).toLocaleString("en-US",{maximumFractionDigits:4});
+const pnl=n=>(n>0?"+":n<0?"−":"")+"$"+Math.abs(n).toFixed(2);
+const node=(kind,parent,value)=>{const e=document.createElement(kind);parent.append(e);if(value!=null)e.textContent=value;return e};
+let shown=[],index=0;
+$("total").textContent=data.length+" 天　合計 "+pnl(data.reduce((s,r)=>s+Number(r.net),0));
+for(const [k,label] of Object.entries(names)){
+ const n=data.filter(r=>r.status===k).length;
+ if(!n)continue;
+ $("filter").add(new Option(label,k));
+ const b=node("button",$("summary"),label);b.dataset.key=k;
+ node("b",b,n+" 天");node("i",b).style.width=(100*n/data.length)+"%";
+ b.onclick=()=>{$("filter").value=$("filter").value===k?"":k;filter()};
+}
+function step(title,text,value){
+ const el=node("article",$("steps"));node("strong",el,title);node("span",el,text);node("b",el,value)
+}
+function render(i){
+ index=(i+shown.length)%shown.length;
+ $("date").selectedIndex=index;
+ const r=shown[index];
+ $("counter").textContent=(index+1)+" / "+shown.length;
+ $("title").textContent=r.day+"　"+names[r.status];
+ $("result").textContent=r.status==="fill"?pnl(+r.net):"空倉";
+ $("result").className=+r.net<0?"bad":+r.net>0?"good":"";
+ $("info").textContent=r.decision_et?"首次突破時間 "+r.decision_et+" ET":"當日所有檢查時間均未升穿前高。";
+ $("steps").replaceChildren();
+ if(r.close)step("01　突破","收盤 "+fmt(r.close)+"，前 20 分鐘最高 "+fmt(r.prior_high),"+"+fmt(r.close-r.prior_high)+" 點");
+ if(r.median_20)step("02　量能","近五分鐘 "+fmt(r.volume_5m)+" ÷ 同時段中位數 "+fmt(r.median_20)+"，門檻 1.25 倍",(+r.rvol).toFixed(3)+" 倍");
+ else if(r.status==="warmup")step("02　量能","須有 20 個可比交易日",r.history_n+" / 20");
+ if(["fill","risk_or_capacity"].includes(r.status)){
+ const unit=2*r.stop_points+4;
+ step("03　倉位","止損 "+fmt(r.stop_points)+" 點，每張含成本 $"+fmt(unit)+"，可用 $"+fmt(r.budget),r.qty+" 張");
+ }
+ if(r.status==="fill")step("04　成交",r.entry_et+" ET 入場，計劃風險 $"+fmt(r.planned)+"，來回成本 $"+fmt(r.cost),"已平倉");
+ Array.from($("days").children).forEach((e,j)=>e.setAttribute("aria-current",String(j===index)));
+}
+function filter(day){
+ const key=$("filter").value;
+ shown=data.filter(r=>!key||r.status===key);
+ for(const b of $("summary").children)b.setAttribute("aria-pressed",String(b.dataset.key===key));
+ for(const el of ["date","days","rows"])$(el).replaceChildren();
+ const max=Math.max(1,...shown.map(r=>Math.abs(r.net)));
+ shown.forEach((r,i)=>{
+   $("date").add(new Option(r.day,r.day));
+   const b=node("button",$("days"));b.title=r.day+" "+pnl(r.net);b.setAttribute("aria-label",b.title);b.tabIndex=-1;
+   const h=Math.max(5,Math.abs(r.net)*24/max);b.style.height=h+"px";
+   b.className=r.net>0?"up":r.net<0?"down":"";
+   b.style.transform="translateY("+(-Math.sign(r.net)*h/2)+"px)";
+   b.onclick=()=>render(i);
+   const tr=node("tr",$("rows"));node("button",node("td",tr),r.day).onclick=()=>{render(i);$("date").focus()};
+   for(const v of [names[r.status],r.rvol||"—",r.qty,pnl(r.net)])node("td",tr,v);
+ });
+ render(Math.max(0,shown.findIndex(r=>r.day===day)));
+}
+$("date").onchange=()=>render($("date").selectedIndex);
+$("filter").onchange=()=>filter();
+$("prev").onclick=()=>render(index-1);
+$("next").onclick=()=>render(index+1);
+filter(location.hash.slice(1)||data.find(r=>r.status==="fill").day);
+</script></body></html>
