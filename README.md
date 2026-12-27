@@ -6,6 +6,14 @@ QuantFlow is a local US equity and ETF research platform with cash-account repla
 
 [Verification record](PROGRESS.md) · [Capital and evidence](RESEARCH_METHODOLOGY.md) · [Data rights and coverage](DATA_LIMITATIONS.md) · [Risk policy](RISK_POLICY.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](DEVELOPMENT_PLAN.md)
 
+## Opening pressure and ten-session feasibility
+
+[中文回測及可達性分析](docs/opening-pressure-zh-HK.md) · [Frozen protocol](docs/opening-pressure-protocol.md) · [Results](experiments/opening-pressure-v1.json) · [Trade ledger](experiments/opening-pressure-v1.csv)
+
+The early-strength, late-entry rule lost $1,305 across two disjoint half-years on a public NQ proxy. Even choosing the best of the six entry times or cash with hindsight, while retaining the standard stops, modeled costs and $125 sizing budget, the best complete ten-session upper bounds were $2,762 and $2,086. No long-only signal restricted to those same rules could have delivered $3,000 in those windows. The bound is diagnostic only. The target is unverified under other conditions.
+
+After setup, run `uv run --frozen python -m scripts.opening_pressure_study` with public source access. A separate implementation checks all 300 net bounds before the script writes the results. No account authorization or order submission is involved.
+
 ## Multi-contract MNQ and VWAP study
 
 [中文回測報告](docs/mnq-vwap-zh-HK.md) · [Historical and bootstrap results](experiments/mnq-vwap-v1.json) · [Trade ledger](experiments/mnq-vwap-v1.csv) · [Diagnostics](experiments/mnq-vwap-review-v1.json) · [Original research plan](docs/phase1/README.md)
@@ -29,7 +37,7 @@ The independent research module combines monthly Markov state estimates, trend a
 Use a clean checkout on a workstation or dedicated server. Install Git, CPython 3.12, Node.js 24 with npm and [uv](https://docs.astral.sh/uv/). A first install needs network access to PyPI and npm. After setup the demo and tests work offline. Run commands from the repository root. On Windows use x64 Python and install the Microsoft Visual C++ runtime required by XGBoost.
 
 ```sh
-git clone --branch qf/mnq-vwap-position-sizing https://github.com/Abcd2204/A.git QuantFlow
+git clone --branch qf/mnq-opening-pressure https://github.com/Abcd2204/A.git QuantFlow
 cd QuantFlow
 python -m pip install uv==0.12.23
 ```
