@@ -1,0 +1,49 @@
+name: Walk-forward entry quality audit
+on:
+  push:
+    branches: [qf/mnq-entry-quality]
+    paths:
+      - 'prop/entry_meta.py'
+      - 'scripts/entry_*.py'
+      - 'scripts/breakout_diagnostics.py'
+      - 'tests/test_entry_meta.py'
+      - '.github/workflows/entry.yml'
+      - 'experiments/entries-v1.*'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.12.23
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen python -m pytest -q tests/test_entry_meta.py tests/test_loss_controls.py tests/test_breakout.py tests/test_opening_pressure.py tests/test_vwap.py tests/test_cycles.py tests/test_regime.py
+      - name: Run sealed-year-excluded study
+        run: uv run --frozen python -m scripts.entry_study
+      - name: Check saved experiment and ledger
+        if: ${{ hashFiles('experiments/entries-v1.json') != '' }}
+        run: |
+          uv run --frozen python - <<'PY'
+          from pathlib import Path
+          import json
+          a = json.loads(Path("var/entries.json").read_text())
+          b = json.loads(Path("experiments/entries-v1.json").read_text())
+          assert a == b
+          assert Path("var/entries.csv").read_text() == Path("experiments/entries-v1.csv").read_text()
+          print("All policies, attribution, resamples and ledger entries matched.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnq-entry-quality
+          path: |
+            var/entries.json
+            var/entries.csv
+          if-no-files-found: error
